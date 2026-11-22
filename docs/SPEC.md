@@ -54,7 +54,7 @@ The feed.
 - **Inputs:** one text field, "Filter headlines". Any text; matches case-insensitively against headline and source name; every word typed must match. Empty shows everything. No matches shows "No headlines match" with a button to clear. The current filter is mirrored to `?q=` in the address so a filtered view can be shared.
 - **Logic:**
   - **Sources** are declared in `src/data/sources.ts`: id, name, lane, home page, feed URL, kind (`rss` or `hn`), allowed link hosts, optional `filter: "ai"`, optional per-source `cap`, optional `lab`, optional `titlePrefix`, a one-sentence description, and the date the feed was last verified by hand.
-  - **Fetch:** all sources in parallel, each with an 8 second timeout and a generic feed-reader User-Agent. The body is read as a stream and reading stops once 25 complete `<item>` or `<entry>` blocks have arrived or 3 MB have been read, whichever is first (several feeds carry their whole archive). Only those blocks are parsed. A source that times out, errors or does not parse is recorded as failed and contributes nothing; it never fails the page.
+  - **Fetch:** all sources in parallel, each with an 8 second timeout and a generic feed-reader User-Agent. The body is read as a stream — at most 1.5 MB of the body is read (several feeds carry their whole archive), the `<item>`/`<entry>` blocks are located, and only up to 50 of them (the first and last 25, so oldest-first feeds work too) are parsed; the newest 25 are kept. A source that times out, errors or does not parse is recorded as failed and contributes nothing; it never fails the page.
   - **Normalise each entry:** title (tags stripped, entities decoded, whitespace collapsed, at most 200 characters), link (first `http(s)` link; Atom `rel="alternate"` preferred), published time (`pubDate`, `published`, `updated` or `dc:date`), excerpt (the feed's own summary, cleaned, cut at a word boundary to at most 200 characters with an ellipsis; dropped if under 40 characters or if it repeats the title). Entries without a title, link or parseable date are dropped, as are entries dated more than an hour in the future.
   - **Host check:** an entry is kept only if its link's host equals one of the source's allowed hosts or is a subdomain of one. This is what makes third-party-generated feeds safe to use.
   - **AI filter:** for sources marked `filter: "ai"` (general publications) and for Hacker News, an entry is kept only if its title or excerpt matches the AI term list in `src/data/terms.ts`.
@@ -62,7 +62,7 @@ The feed.
   - **De-duplicate:** by canonical URL (lower-case host, no `www.`, no fragment, no `utm_*`, `ref`, `source`, `fbclid`, `gclid` parameters, no trailing slash), then by identical normalised title. When two entries collide the one from the higher-priority lane wins (Official, Research, Press, Analysis, Releases, Community), then the earlier one.
   - **Tag:** each item gets zero or more topics and labs by the keyword rules in `src/data/topics.ts` and `src/data/labs.ts`, matched against title and excerpt. An item from a lab's own source always carries that lab. Every Releases item carries the open-source topic.
   - **Window and caps:** items older than 30 days are dropped. The front page shows the newest 150 items from the last 7 days with at most 8 per source (3 for sources with a lower `cap`, such as release feeds). Lane, lab and topic pages show up to 100 items from the last 30 days, without the per-source cap on a lane page's own sources.
-  - **Excerpts** are shown on Official, Research, Analysis and Releases items on lane, lab and topic pages. Press and Community items are always headline-only. The front page is headline-only throughout.
+  - **Excerpts** are shown on Official, Research and Analysis items on lane, lab and topic pages. Press, Releases and Community items are always headline-only. The front page is headline-only throughout.
   - **Refresh rule:** the aggregated result is cached for one hour (`'use cache'` with an hourly cache life). Pages are prerendered and revalidated in the background, so a visitor never waits on source feeds.
 - **Outputs:** day headings ("Sunday, 22 November"; days are UTC), rows of headline, source name, lane label, time (UTC in the HTML, rewritten in the browser to a relative time such as "3h ago" with the local date as a tooltip), optional HN points link, optional excerpt. A line under the tabs says when the feed was last refreshed and how many sources answered.
 - **Edge cases:**
@@ -88,7 +88,7 @@ The feed.
 
 | Data | Where it comes from | Stored as | Refreshed |
 |---|---|---|---|
-| Source list (about 75 feeds) | Each feed URL fetched and parsed on 2026-11-22; see the lanes below | `src/data/sources.ts` | By hand; status shown live on `/sources` |
+| Source list (77 sources) | Each feed URL fetched and parsed on 2026-11-22; see the lanes below | `src/data/sources.ts` | By hand; status shown live on `/sources` |
 | Feed items | The sources' RSS/Atom feeds and the HN Search API (`hn.algolia.com/api/v1/search_by_date`), no keys | Not stored; aggregated in memory | Hourly cache |
 | Fallback snapshot | `pnpm snapshot` runs the same aggregation and writes the result | `src/data/snapshot.json` | When the command is run |
 | Labs (12) | Written for this site from the labs' own pages | `src/data/labs.ts` | By hand |
@@ -98,14 +98,14 @@ The feed.
 
 **Sources by lane** (final list and URLs live in `src/data/sources.ts`):
 
-- **Official:** OpenAI News, Google DeepMind, Google The Keyword (AI), Anthropic News*, Anthropic Engineering*, Meta AI*, xAI News*, Mistral AI, Microsoft Azure AI blog, The Official Microsoft Blog (AI filter), Engineering at Meta (AI filter), Hugging Face, NVIDIA Blog (AI filter), AWS Machine Learning Blog, Together AI, Ollama, Replicate, GitHub Blog AI & ML, Cloudflare Blog AI.
+- **Official:** OpenAI News, Google DeepMind, Google The Keyword (AI), Anthropic News*, Anthropic Engineering*, Mistral AI, Microsoft Azure AI blog, The Official Microsoft Blog (AI filter), Engineering at Meta (AI filter), Hugging Face, NVIDIA Blog (AI filter), AWS Machine Learning Blog, Together AI, Ollama, Replicate, GitHub Blog AI & ML, Cloudflare Blog AI.
 - **Research:** Google Research, Microsoft Research, Apple Machine Learning Research, Anthropic Research*, Berkeley AI Research, MIT News (AI), Allen Institute for AI, METR, AI Alignment Forum, Epoch AI, CSET.
-- **Press:** TechCrunch AI, The Verge AI, Ars Technica AI, Wired AI, MIT Technology Review AI, The Register AI/ML, The Guardian AI, The Decoder, IEEE Spectrum AI, InfoQ AI/ML, SiliconANGLE AI, ZDNET (AI filter), 404 Media (AI filter), Quanta Magazine (AI filter), VentureBeat AI†.
+- **Press:** TechCrunch AI, The Verge AI, Ars Technica AI, Wired AI, MIT Technology Review AI, The Register AI/ML (AI filter), The Guardian AI, The Decoder, IEEE Spectrum AI, InfoQ AI/ML (AI filter), SiliconANGLE AI, ZDNET (AI filter), 404 Media (AI filter), Quanta Magazine (AI filter), VentureBeat AI†.
 - **Analysis:** Import AI, Interconnects, One Useful Thing, Ahead of AI, AI as Normal Technology, Don't Worry About the Vase, Marcus on AI, Last Week in AI, Understanding AI, Transformer, Exponential View (AI filter), Hyperdimensional, Dwarkesh Podcast, ChinAI, AI Safety Newsletter, Ben's Bites, Simon Willison†, Latent Space†, The Gradient†, Eugene Yan†.
-- **Releases** (GitHub release feeds): Ollama, Transformers, vLLM, Open WebUI, MLX LM, Claude Code, Codex CLI, Gemini CLI, LangChain, Model Context Protocol, Diffusers, Unsloth, OpenAI Agents SDK.
+- **Releases** (GitHub release feeds; nightly, alpha, beta and release-candidate builds are skipped): Ollama, Transformers, vLLM, Open WebUI, MLX LM, Claude Code, Codex CLI, Gemini CLI, LangChain, Model Context Protocol, Diffusers, Unsloth, OpenAI Agents SDK.
 - **Community:** Hacker News (stories above 150 points matching the AI terms).
 
-\* The lab has no feed of its own. The feed is generated by the open-source project Olshansk/rss-feeds; the host check restricts it to the lab's domain, and the Sources page says so.
+\* Anthropic has no feed of its own. These feeds are generated by the open-source project Olshansk/rss-feeds; the host check restricts them to anthropic.com, and the Sources page says so. The same project's Meta AI and xAI feeds were tried and dropped during the build: both had stopped updating (last entries July and September 2026). Meta is followed through Engineering at Meta, xAI and DeepSeek through other sources' coverage.
 † Could not be fetched from the build machine's network on 2026-11-22. Kept only if it answers from Vercel after the first deployment; otherwise removed before hand-off.
 
 ## 5. Content at launch

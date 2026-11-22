@@ -3,33 +3,33 @@
 Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a commit, and a push. Tick items as they are finished; this file is how an interrupted run knows where to pick up.
 
 ## M0 · Scaffold
-- [ ] Scaffold with `npx create-next-app@latest` into the repository; untouched scaffold builds
-- [ ] Install the companion skills (`install_skills.py`); `skills-lock.json` present
-- [ ] Read the bundled framework docs listed in the build guide, then the React companion skills
-- [ ] `agent-browser` CLI available; `next dev` running and `next-dev-loop` preflight passes
-- [ ] `src/site.config.ts` with name, `https://agifans.com`, language, nav, empty monetization IDs
-- [ ] Remove scaffold leftovers; `CLAUDE.md` with project conventions
-- [ ] Commit: scaffold
+- [x] Scaffold with `npx create-next-app@latest` into the repository; untouched scaffold builds
+- [x] Install the companion skills (`install_skills.py`); `skills-lock.json` present
+- [x] Read the bundled framework docs listed in the build guide, then the React companion skills
+- [x] `agent-browser` CLI available; `next dev` running and `next-dev-loop` preflight passes
+- [x] `src/site.config.ts` with name, `https://agifans.com`, language, nav, empty monetization IDs
+- [x] Remove scaffold leftovers; `CLAUDE.md` with project conventions
+- [x] Commit: scaffold
 
 ## M1 · Identity and layout
-- [ ] Theme tokens (paper, ink, accent, light and dark) and fonts (Newsreader, IBM Plex Sans, IBM Plex Mono)
-- [ ] Header with fan wordmark and nav, mobile menu, footer, page container, prose styles
-- [ ] Favicon, app icon, Open Graph image
-- [ ] Commit: layout and identity
+- [x] Theme tokens (paper, ink, accent, light and dark) and fonts (Newsreader, IBM Plex Sans, IBM Plex Mono)
+- [x] Header with fan wordmark and nav, mobile menu, footer, page container, prose styles
+- [x] Favicon, app icon, Open Graph image
+- [x] Commit: layout and identity
 
 ## M2 · Core feature: the feed
-- [ ] `src/data/sources.ts`, `terms.ts`, `topics.ts`, `labs.ts` (source list, AI terms, tagging rules)
-- [ ] `src/lib/` pure logic: text cleaning, URL canonicalisation, entry extraction and parsing, host check, AI filter, tagging, de-duplication, HN merge, caps, day grouping
-- [ ] Tests covering the ten worked examples in the spec and the edge cases
-- [ ] Every source checked through the project's own parser; dead or empty ones fixed or dropped
-- [ ] Cached aggregation with per-source timeout, failure isolation and snapshot fallback; `pnpm snapshot`
-- [ ] Front page: day groups, lane tabs, refresh line, side panel
-- [ ] Client tools: headline filter with `?q=`, relative times, new-since-last-visit marker
-- [ ] Lane pages (official, press, research, analysis, releases, community) with excerpts
-- [ ] Labs hub and lab pages; topics hub and topic pages
-- [ ] Sources directory with live status; `/sources.opml`; `/feed.xml`
-- [ ] Verified in the running app with `next-dev-loop`, and by hand against the worked examples
-- [ ] Commit: feed works
+- [x] `src/data/sources.ts`, `terms.ts`, `topics.ts`, `labs.ts` (source list, AI terms, tagging rules)
+- [x] `src/lib/` pure logic: text cleaning, URL canonicalisation, entry extraction and parsing, host check, AI filter, tagging, de-duplication, HN merge, caps, day grouping
+- [x] Tests covering the ten worked examples in the spec and the edge cases
+- [x] Every source checked through the project's own parser; dead or empty ones fixed or dropped
+- [x] Cached aggregation with per-source timeout, failure isolation and snapshot fallback; `pnpm snapshot`
+- [x] Front page: day groups, lane tabs, refresh line, side panel
+- [x] Client tools: headline filter with `?q=`, relative times, new-since-last-visit marker
+- [x] Lane pages (official, press, research, analysis, releases, community) with excerpts
+- [x] Labs hub and lab pages; topics hub and topic pages
+- [x] Sources directory with live status; `/sources.opml`; `/feed.xml`
+- [x] Verified in the running app with `next-dev-loop`, and by hand against the worked examples
+- [x] Commit: feed works
 
 ## M3 · Content
 - [ ] Guide loading (frontmatter, Markdown rendering), guide template, guides hub
