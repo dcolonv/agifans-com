@@ -77,11 +77,11 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] Vercel project created and linked; repository connected
 - [x] Production deployment succeeded
 - [x] Sources marked † in the spec confirmed from Vercel or removed
-- [ ] `site_check.py` against the production alias: no errors
-- [ ] Domain and `www` attached; DNS records obtained
-- [ ] Web Analytics enabled
+- [x] `site_check.py` against the production alias: no errors
+- [x] Domain and `www` attached; DNS records obtained
+- [x] Web Analytics enabled
 
 ## M8 · Hand off
-- [ ] `docs/MONETIZATION.md`
-- [ ] `docs/LAUNCH.md` with live URL, DNS records, what to do next, content roadmap
-- [ ] Final commit pushed; Git-triggered deployment confirmed
+- [x] `docs/MONETIZATION.md`
+- [x] `docs/LAUNCH.md` with live URL, DNS records, what to do next, content roadmap
+- [x] Final commit pushed; Git-triggered deployment confirmed
