@@ -564,17 +564,6 @@ export const sources: Source[] = [
     verified: V,
     filter: "ai",
   },
-  {
-    id: "venturebeat-ai",
-    name: "VentureBeat",
-    lane: "press",
-    site: "https://venturebeat.com/category/ai/",
-    feed: "https://venturebeat.com/category/ai/feed/",
-    kind: "rss",
-    hosts: ["venturebeat.com"],
-    description: "VentureBeat’s AI section: enterprise adoption, models and tooling.",
-    verified: V,
-  },
 
   // ───────────────────────── Analysis: independent writers and newsletters
   {
@@ -778,17 +767,6 @@ export const sources: Source[] = [
     kind: "rss",
     hosts: ["latent.space"],
     description: "A newsletter and podcast for AI engineers, by swyx and Alessio Fanelli.",
-    verified: V,
-  },
-  {
-    id: "the-gradient",
-    name: "The Gradient",
-    lane: "analysis",
-    site: "https://thegradient.pub/",
-    feed: "https://thegradient.pub/rss/",
-    kind: "rss",
-    hosts: ["thegradient.pub"],
-    description: "Essays and interviews on AI research and its implications.",
     verified: V,
   },
   {

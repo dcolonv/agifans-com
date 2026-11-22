@@ -74,9 +74,9 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] Commit and push: ready to deploy
 
 ## M7 · Publish
-- [ ] Vercel project created and linked; repository connected
-- [ ] Production deployment succeeded
-- [ ] Sources marked † in the spec confirmed from Vercel or removed
+- [x] Vercel project created and linked; repository connected
+- [x] Production deployment succeeded
+- [x] Sources marked † in the spec confirmed from Vercel or removed
 - [ ] `site_check.py` against the production alias: no errors
 - [ ] Domain and `www` attached; DNS records obtained
 - [ ] Web Analytics enabled
