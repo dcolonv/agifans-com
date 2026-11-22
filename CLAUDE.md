@@ -28,7 +28,7 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 - Feed items show headline, source, time and link. Press and Community items never show an excerpt. Never store or republish article text.
 - Commercial links go through `<AffiliateLink id>` (or `[text](aff:id)` in a guide) and nowhere else.
 - Every page builds its metadata with `pageMeta()` from `src/lib/seo.ts` so it has its own canonical and the share image.
-- A new guide, lab or topic is picked up by the sitemap and by the 404 rewrites in `next.config.ts` automatically. A new top-level page must be added to `src/app/sitemap.ts`.
+- A new guide, lab or topic is picked up by the sitemap and by the 404 rewrites in `next.config.ts` automatically. The rewrite list is read when the server starts, so restart `pnpm dev` after adding a guide or it will answer 404. A new top-level page must be added to `src/app/sitemap.ts`.
 - Content rules: `docs/SPEC.md` §5. Nothing invented; every specific claim links to a primary source.
 
 ## Companion skills

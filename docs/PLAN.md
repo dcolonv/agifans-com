@@ -32,38 +32,38 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] Commit: feed works
 
 ## M3 · Content
-- [ ] Guide loading (frontmatter, Markdown rendering), guide template, guides hub
-- [ ] Guide 1: How to follow AI news without drowning
-- [ ] Guide 2: What is AGI? The definitions the labs actually use
-- [ ] Guide 3: What is an LLM? A plain-language explanation
-- [ ] Guide 4: How to read a model release announcement
-- [ ] Guide 5: AI benchmarks explained
-- [ ] Guide 6: Tokens and context windows
-- [ ] Guide 7: Open weights vs open source
-- [ ] Guide 8: How to run an LLM on your own computer
-- [ ] Guide 9: AI agents and MCP explained
-- [ ] Guide 10: RAG vs fine-tuning vs long context
-- [ ] Guide 11: AI safety vocabulary
-- [ ] Guide 12: AI news RSS feeds: the working list
-- [ ] Guide 13: Where to learn how LLMs work
-- [ ] Glossary (about 45 terms)
-- [ ] Internal links between guides, glossary, labs, topics and the feed
-- [ ] Commit: launch content
+- [x] Guide loading (frontmatter, Markdown rendering), guide template, guides hub
+- [x] Guide 1: How to follow AI news without drowning
+- [x] Guide 2: What is AGI? The definitions the labs actually use
+- [x] Guide 3: What is an LLM? A plain-language explanation
+- [x] Guide 4: How to read a model release announcement
+- [x] Guide 5: AI benchmarks explained
+- [x] Guide 6: Tokens and context windows
+- [x] Guide 7: Open weights vs open source
+- [x] Guide 8: How to run an LLM on your own computer
+- [x] Guide 9: AI agents and MCP explained
+- [x] Guide 10: RAG vs fine-tuning vs long context
+- [x] Guide 11: AI safety vocabulary
+- [x] Guide 12: AI news RSS feeds: the working list
+- [x] Guide 13: Where to learn how LLMs work
+- [x] Glossary (about 45 terms)
+- [x] Internal links between guides, glossary, labs, topics and the feed
+- [x] Commit: launch content
 
 ## M4 · Monetization plumbing
-- [ ] Affiliate registry and `AffiliateLink`; disclosure component on guides 8 and 13
-- [ ] `AdSlot` in the agreed positions, rendering nothing while unconfigured; `ads.txt` route
-- [ ] Sponsor row from `src/data/sponsors.ts`; `/advertise`; newsletter component (off)
-- [ ] Commit: monetization ready, switched off
+- [x] Affiliate registry and `AffiliateLink`; disclosure component on guides 8 and 13
+- [x] `AdSlot` in the agreed positions, rendering nothing while unconfigured; `ads.txt` route
+- [x] Sponsor row from `src/data/sponsors.ts`; `/advertise`; newsletter component (off)
+- [x] Commit: monetization ready, switched off
 
 ## M5 · Trust and search
-- [ ] About, How it works, Contact, Privacy, Terms, Disclosure, and the note on the old site (`/sierra-agi`)
-- [ ] Per-page titles, descriptions, canonicals and share image; sitemap, robots, guides RSS, JSON-LD
-- [ ] Redirects from the old site's URLs
-- [ ] Unknown addresses return 404, including an unknown slug under `/labs/`, `/topics/` and `/guides/`
-- [ ] Analytics component
-- [ ] Verified in the running app with `next-dev-loop`
-- [ ] Commit: trust pages and search plumbing
+- [x] About, How it works, Contact, Privacy, Terms, Disclosure, and the note on the old site (`/sierra-agi`)
+- [x] Per-page titles, descriptions, canonicals and share image; sitemap, robots, guides RSS, JSON-LD
+- [x] Redirects from the old site's URLs
+- [x] Unknown addresses return 404, including an unknown slug under `/labs/`, `/topics/` and `/guides/`
+- [x] Analytics component
+- [x] Verified in the running app with `next-dev-loop`
+- [x] Commit: trust pages and search plumbing
 
 ## M6 · Verify
 - [ ] `lint`, tests, `build` pass; route table has no unintended dynamic pages

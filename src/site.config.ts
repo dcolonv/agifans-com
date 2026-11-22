@@ -18,6 +18,9 @@ export const site = {
   language: "en",
   locale: "en_US",
 
+  /** Date the trust pages (about, privacy, terms…) were last reviewed, YYYY-MM-DD. Shown on those pages and in the sitemap. */
+  lastReviewed: "2026-11-22",
+
   /** Shown on /contact and in the footer. The mailbox has to exist. */
   contactEmail: "hello@agifans.com",
 
