@@ -36,12 +36,12 @@ export default function HowItWorksPage() {
 
       <h3>What is shown</h3>
       <p>
-        For each item: the headline as the publisher wrote it, the publisher&apos;s name, the time it was published, and a link to the original.
-        Items from the Official, Research and Analysis lanes may also show the first part of the publisher&apos;s own summary, cut to at most 200
+        For each item: the headline as the publisher wrote it, the publisher’s name, the time it was published, and a link to the original.
+        Items from the Official, Research and Analysis lanes may also show the first part of the publisher’s own summary, cut to at most 200
         characters. Items from the press, from release feeds and from Hacker News show the headline only.
       </p>
       <p>
-        Article text is never copied, stored or rewritten. {site.name} does not summarise other people&apos;s articles, with or without AI. To read
+        Article text is never copied, stored or rewritten. {site.name} does not summarise other people’s articles, with or without AI. To read
         a story you go to the publisher.
       </p>
 
@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
       <h3>Order</h3>
       <p>
         Newest first, grouped by day in UTC. There is no ranking by popularity, engagement or importance, and no personalisation. So that one
-        prolific source cannot fill the page, each source is limited to a few items in combined views; a lane&apos;s own page shows more.
+        prolific source cannot fill the page, each source is limited to a few items in combined views; a lane’s own page shows more.
       </p>
 
       <h3>Lanes</h3>
@@ -96,10 +96,10 @@ export default function HowItWorksPage() {
 
       <h2 id="guides">The guides and glossary</h2>
       <p>
-        The <Link href="/guides">guides</Link> and <Link href="/glossary">glossary</Link> are this site&apos;s own writing. They were researched and
+        The <Link href="/guides">guides</Link> and <Link href="/glossary">glossary</Link> are this site’s own writing. They were researched and
         written with AI assistance. For every specific claim, such as a definition, a date, a figure or a quotation, the source was fetched and read
-        when the guide was written, and the guide links to it. Preferred sources are primary ones: the paper, the lab&apos;s own documentation or
-        announcement, the standard&apos;s own website.
+        when the guide was written, and the guide links to it. Preferred sources are primary ones: the paper, the lab’s own documentation or
+        announcement, the standard’s own website.
       </p>
       <p>What the guides do not do:</p>
       <ul>
@@ -109,7 +109,7 @@ export default function HowItWorksPage() {
         <li>They do not take a side between labs.</li>
       </ul>
       <p>
-        Each guide shows the date it was last updated. The site&apos;s editor is responsible for them and for fixing anything that is wrong.
+        Each guide shows the date it was last updated. The site’s editor is responsible for them and for fixing anything that is wrong.
       </p>
 
       <h3>Recommendations and commercial links</h3>
@@ -122,11 +122,11 @@ export default function HowItWorksPage() {
       <h2 id="corrections">Corrections and removals</h2>
       <p>
         If something in a guide or the glossary is wrong or out of date, <Link href="/contact">write in</Link> with the page and the problem.
-        Confirmed errors are fixed and the page&apos;s date is updated.
+        Confirmed errors are fixed and the page’s date is updated.
       </p>
       <p>
-        Headlines are shown as their publishers wrote them, so an error in a headline is the publisher&apos;s to correct, and the correction will
-        appear here at the next refresh. If an item is filed under the wrong lab or topic, that is this site&apos;s rule misfiring, and reports are
+        Headlines are shown as their publishers wrote them, so an error in a headline is the publisher’s to correct, and the correction will
+        appear here at the next refresh. If an item is filed under the wrong lab or topic, that is this site’s rule misfiring, and reports are
         useful.
       </p>
       <p>

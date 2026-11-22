@@ -1,7 +1,7 @@
 ---
-title: "AI benchmarks explained: what the scores in the headlines measure"
-description: "What MMLU, GPQA, SWE-bench Verified, ARC-AGI, Humanity's Last Exam, METR time horizons and arena rankings each measure, and what a benchmark score cannot tell you."
-summary: "What MMLU, GPQA, SWE-bench, ARC-AGI, Humanity's Last Exam, METR time horizons and arena rankings measure, and what they cannot tell you."
+title: "AI benchmarks explained: what the scores really measure"
+description: "What MMLU, GPQA, SWE-bench Verified, ARC-AGI, Humanity’s Last Exam, METR time horizons and arena rankings each measure, and what a benchmark score cannot tell you."
+summary: "What MMLU, GPQA, SWE-bench, ARC-AGI, Humanity’s Last Exam, METR time horizons and arena rankings measure, and what they cannot tell you."
 category: "Reading the news"
 order: 2
 published: 2026-11-22
@@ -12,7 +12,7 @@ faq:
   - q: "Can a model cheat on a benchmark?"
     a: "It can benefit from contamination: if test questions or their answers were in the training data, a high score reflects memory, not ability. Some benchmarks keep a private set of questions to guard against this."
   - q: "Which benchmark is the best measure of how good a model is?"
-    a: "None on its own. Each measures one kind of task under one set of conditions. The useful picture comes from several different tests, results reproduced by someone other than the model's maker, and trying the model on your own work."
+    a: "None on its own. Each measures one kind of task under one set of conditions. The useful picture comes from several different tests, results reproduced by someone other than the model’s maker, and trying the model on your own work."
 ---
 
 A benchmark is a fixed set of tasks with a way of scoring the answers. Labs use them to show a new model is better than the last one, which is why the same handful of names appear in every launch post. Each measures something specific and narrow. The table below says what; the rest of this guide says how far to trust the numbers.

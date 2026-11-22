@@ -31,10 +31,11 @@ type Props = {
   tools?: boolean;
   midSlot?: ReactNode;
   emptyText?: string;
+  headingLevel?: 2 | 3;
 };
 
 /** A list of headlines grouped by day. */
-export function FeedList({ feed, items, excerpts = false, showLane = true, tools = true, midSlot, emptyText }: Props) {
+export function FeedList({ feed, items, excerpts = false, showLane = true, tools = true, midSlot, emptyText, headingLevel }: Props) {
   const now = new Date(feed.fetchedAt);
   return (
     <FeedView
@@ -44,6 +45,7 @@ export function FeedList({ feed, items, excerpts = false, showLane = true, tools
       tools={tools}
       midSlot={midSlot}
       emptyText={emptyText}
+      headingLevel={headingLevel}
     />
   );
 }

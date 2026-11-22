@@ -25,7 +25,7 @@ export function Sidebar({ items }: { items: FeedItem[] }) {
               <Link href={`/labs/${lab.id}`} className="quiet-link text-ink">
                 {lab.name}
               </Link>
-              <span className="font-mono text-xs text-muted" title={`${labCounts[lab.id] ?? 0} headlines on this page`}>
+              <span className="font-mono text-xs text-muted tabular-nums" title={`${labCounts[lab.id] ?? 0} headlines on this page`}>
                 {labCounts[lab.id] ?? 0}
               </span>
             </li>
@@ -40,7 +40,7 @@ export function Sidebar({ items }: { items: FeedItem[] }) {
               <Link href={`/topics/${topic.id}`} className="quiet-link text-ink">
                 {topic.name}
               </Link>
-              <span className="font-mono text-xs text-muted" title={`${topicCounts[topic.id] ?? 0} headlines on this page`}>
+              <span className="font-mono text-xs text-muted tabular-nums" title={`${topicCounts[topic.id] ?? 0} headlines on this page`}>
                 {topicCounts[topic.id] ?? 0}
               </span>
             </li>

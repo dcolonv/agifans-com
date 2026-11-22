@@ -45,7 +45,7 @@ export default async function SourcesPage() {
             </p>
             <p>
               The list is yours to take. Import the OPML file into any feed reader to follow every source directly, or subscribe to the combined
-              feed of this site&apos;s front page.
+              feed of this site’s front page.
             </p>
           </>
         }
@@ -133,8 +133,8 @@ export default async function SourcesPage() {
           <a href="https://github.com/Olshansk/rss-feeds" target="_blank" rel="noopener" className="text-link">
             Olshansk/rss-feeds
           </a>
-          , and only links that point to anthropic.com are accepted from it. Meta&apos;s AI blog and xAI have no working feed, so those labs appear
-          here through other sources&apos; coverage.
+          , and only links that point to anthropic.com are accepted from it. Meta’s AI blog and xAI have no working feed, so those labs appear
+          here through other sources’ coverage.
         </p>
         <p>
           Run a publication listed here and want it changed or removed? Or know a source that belongs here?{" "}

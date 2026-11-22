@@ -1,6 +1,6 @@
 ---
-title: "AI safety vocabulary: alignment, evals, red teaming and the labs' frameworks"
-description: "Plain definitions of the AI safety terms in the news (alignment, interpretability, evals, red teaming, jailbreaks) and what the labs' safety frameworks commit to."
+title: "AI safety vocabulary: alignment, evals and red teaming"
+description: "Plain definitions of the AI safety terms in the news (alignment, interpretability, evals, red teaming, jailbreaks) and what the labs’ safety frameworks commit to."
 summary: "Plain definitions of the safety terms in the news, and what the frameworks published by Anthropic, OpenAI and Google DeepMind commit them to."
 category: "Reading the news"
 order: 4
@@ -8,10 +8,10 @@ published: 2026-11-22
 updated: 2026-11-22
 faq:
   - q: "What is the difference between AI safety and AI security?"
-    a: "The terms overlap. Safety usually refers to a system behaving as intended and not causing harm, including through its own flaws. Security usually refers to protecting systems from people trying to misuse or attack them. The UK's government institute changed its name from AI Safety Institute to AI Security Institute in 2025."
+    a: "The terms overlap. Safety usually refers to a system behaving as intended and not causing harm, including through its own flaws. Security usually refers to protecting systems from people trying to misuse or attack them. The UK’s government institute changed its name from AI Safety Institute to AI Security Institute in 2025."
   - q: "What does ASL stand for?"
-    a: "AI Safety Level, a term from Anthropic's Responsible Scaling Policy. Levels are loosely modelled on the biosafety levels used for handling dangerous pathogens: the more capable the model, the stricter the safeguards required."
-  - q: "Are the labs' safety frameworks legally binding?"
+    a: "AI Safety Level, a term from Anthropic’s Responsible Scaling Policy. Levels are loosely modelled on the biosafety levels used for handling dangerous pathogens: the more capable the model, the stricter the safeguards required."
+  - q: "Are the labs’ safety frameworks legally binding?"
     a: "No. They are voluntary commitments that each lab wrote for itself and can revise. Binding rules come from law, such as the EU AI Act."
 ---
 

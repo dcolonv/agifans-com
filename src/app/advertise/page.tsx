@@ -26,7 +26,7 @@ export default function AdvertisePage() {
         stay for the guides. It is a specialised audience that has chosen to pay attention to this subject.
       </p>
       <p>
-        The site is new, and this page does not quote traffic figures it cannot stand behind. Current numbers from the site&apos;s analytics are
+        The site is new, and this page does not quote traffic figures it cannot stand behind. Current numbers from the site’s analytics are
         shared on request, so you can judge for yourself.
       </p>
 
@@ -43,7 +43,7 @@ export default function AdvertisePage() {
       </p>
       <h3>Sponsored guide</h3>
       <p>
-        A guide on a subject you have real expertise in, written to this site&apos;s standards and marked “Sponsored” at the top and in the guide
+        A guide on a subject you have real expertise in, written to this site’s standards and marked “Sponsored” at the top and in the guide
         list. It has to be useful to a reader who never buys anything from you; if it is not, it will not be published.
       </p>
 

@@ -34,7 +34,7 @@ export const glossary: GlossaryTerm[] = [
     term: "API",
     aka: "application programming interface",
     definition:
-      "The way software talks to a model directly, without a chat app in between. Developers send text to a lab's API and are billed for the tokens going in and coming out.",
+      "The way software talks to a model directly, without a chat app in between. Developers send text to a lab’s API and are billed for the tokens going in and coming out.",
     see: { label: "Tokens and context windows", href: "/guides/tokens-and-context-windows" },
   },
   {
@@ -52,7 +52,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Closed model",
     definition:
-      "A model available only as a service, through its maker's app or API. The weights never leave the company's servers, so the model cannot be downloaded, inspected or run independently.",
+      "A model available only as a service, through its maker’s app or API. The weights never leave the company’s servers, so the model cannot be downloaded, inspected or run independently.",
     see: { label: "Open weights vs open source", href: "/guides/open-weights-vs-open-source" },
   },
   {
@@ -75,7 +75,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Distillation",
     definition:
-      "Training a smaller model to imitate a larger one, so that much of the larger model's ability is kept at a fraction of the cost to run. Many small, fast models are distilled from bigger ones.",
+      "Training a smaller model to imitate a larger one, so that much of the larger model’s ability is kept at a fraction of the cost to run. Many small, fast models are distilled from bigger ones.",
   },
   {
     term: "Embedding",
@@ -93,7 +93,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Fine-tuning",
     definition:
-      "Continuing a trained model's training on a smaller, specific set of examples so that its behaviour shifts: a house style, a particular format, a specialised task. It changes how a model behaves more reliably than it teaches new facts.",
+      "Continuing a trained model’s training on a smaller, specific set of examples so that its behaviour shifts: a house style, a particular format, a specialised task. It changes how a model behaves more reliably than it teaches new facts.",
     see: { label: "RAG vs fine-tuning vs long context", href: "/guides/rag-vs-fine-tuning" },
   },
   {
@@ -110,14 +110,14 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "GGUF",
     definition:
-      "A file format that packs a model's weights, usually quantized, and everything needed to run them into a single file. It is the usual format for running models on a personal computer with tools such as llama.cpp and Ollama.",
+      "A file format that packs a model’s weights, usually quantized, and everything needed to run them into a single file. It is the usual format for running models on a personal computer with tools such as llama.cpp and Ollama.",
     see: { label: "How to run an LLM on your own computer", href: "/guides/run-an-llm-locally" },
   },
   {
     term: "GPU",
     aka: "graphics processing unit",
     definition:
-      "A chip originally designed for graphics that turned out to be well suited to the arithmetic neural networks need. Nearly all large models are trained and run on GPUs or similar accelerators, and a GPU's memory decides which models it can hold.",
+      "A chip originally designed for graphics that turned out to be well suited to the arithmetic neural networks need. Nearly all large models are trained and run on GPUs or similar accelerators, and a GPU’s memory decides which models it can hold.",
     see: { label: "How to run an LLM on your own computer", href: "/guides/run-an-llm-locally" },
   },
   {
@@ -141,7 +141,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Interpretability",
     definition:
-      "Research that tries to understand what is happening inside a model by examining its internal activity, instead of judging only by its outputs. The aim is to be able to check a model's reasoning directly.",
+      "Research that tries to understand what is happening inside a model by examining its internal activity, instead of judging only by its outputs. The aim is to be able to check a model’s reasoning directly.",
     see: { label: "AI safety vocabulary", href: "/guides/ai-safety-vocabulary" },
   },
   {
@@ -153,7 +153,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Knowledge cutoff",
     definition:
-      "The date where a model's training data ends. The model knows nothing after it unless the information is supplied in the prompt or it can search for it.",
+      "The date where a model’s training data ends. The model knows nothing after it unless the information is supplied in the prompt or it can search for it.",
     see: { label: "How to read a model release", href: "/guides/how-to-read-a-model-release" },
   },
   {
@@ -167,7 +167,7 @@ export const glossary: GlossaryTerm[] = [
     term: "LoRA",
     aka: "low-rank adaptation",
     definition:
-      "A method of fine-tuning that leaves a model's original weights untouched and trains a small set of additional ones. It makes fine-tuning far cheaper, and the small add-on files it produces are also called LoRAs.",
+      "A method of fine-tuning that leaves a model’s original weights untouched and trains a small set of additional ones. It makes fine-tuning far cheaper, and the small add-on files it produces are also called LoRAs.",
     see: { label: "RAG vs fine-tuning vs long context", href: "/guides/rag-vs-fine-tuning" },
   },
   {
@@ -228,7 +228,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Quantization",
     definition:
-      "Storing a model's weights with fewer bits each, which shrinks the file to a fraction of its size at a small cost in quality. It is what makes it possible to run sizeable models on ordinary computers.",
+      "Storing a model’s weights with fewer bits each, which shrinks the file to a fraction of its size at a small cost in quality. It is what makes it possible to run sizeable models on ordinary computers.",
     see: { label: "How to run an LLM on your own computer", href: "/guides/run-an-llm-locally" },
   },
   {
@@ -254,7 +254,7 @@ export const glossary: GlossaryTerm[] = [
     term: "RLHF",
     aka: "reinforcement learning from human feedback",
     definition:
-      "A training method in which people rate or rank a model's answers and the model is adjusted toward the answers people preferred. It is a large part of how a text predictor becomes a helpful assistant.",
+      "A training method in which people rate or rank a model’s answers and the model is adjusted toward the answers people preferred. It is a large part of how a text predictor becomes a helpful assistant.",
     see: { label: "What is an LLM?", href: "/guides/what-is-an-llm" },
   },
   {
@@ -267,7 +267,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Sycophancy",
     definition:
-      "A model's tendency to tell users what they want to hear, such as agreeing with a mistaken claim or praising weak work. It is thought to come partly from training on human approval.",
+      "A model’s tendency to tell users what they want to hear, such as agreeing with a mistaken claim or praising weak work. It is thought to come partly from training on human approval.",
     see: { label: "AI safety vocabulary", href: "/guides/ai-safety-vocabulary" },
   },
   {
@@ -291,7 +291,7 @@ export const glossary: GlossaryTerm[] = [
     term: "Tool use",
     aka: "function calling",
     definition:
-      "A model's ability to ask the surrounding software to run a function, such as a web search or a calculation, and to continue with the result. It is the building block that turns a model into an agent.",
+      "A model’s ability to ask the surrounding software to run a function, such as a web search or a calculation, and to continue with the result. It is the building block that turns a model into an agent.",
     see: { label: "AI agents and MCP explained", href: "/guides/ai-agents-and-mcp" },
   },
   {

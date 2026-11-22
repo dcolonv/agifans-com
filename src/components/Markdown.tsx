@@ -5,6 +5,33 @@ import remarkGfm from "remark-gfm";
 import { isAffiliateId } from "@/data/affiliates";
 import { AffiliateLink } from "./AffiliateLink";
 
+type MdNode = { type: string; value?: string; children?: MdNode[] };
+
+/**
+ * A small remark plugin: straight quotes in prose become curly ones. Code is
+ * left alone (it lives in `code` and `inlineCode` nodes, not `text` nodes).
+ * Quote state is tracked per block, because a quotation can span several nodes
+ * ("**bold** text").
+ */
+function remarkSmartQuotes() {
+  const BLOCKS = new Set(["paragraph", "heading", "tableCell", "listItem", "blockquote"]);
+  const walk = (node: MdNode, state: { open: boolean }) => {
+    if (node.type === "text" && typeof node.value === "string") {
+      node.value = node.value
+        .replace(/"/g, () => {
+          state.open = !state.open;
+          return state.open ? "“" : "”";
+        })
+        .replace(/(\w)'(?=\w|\s|$|[.,;:!?)])/g, "$1’")
+        .replace(/(^|[\s(\[])'(?=\w)/g, "$1‘");
+      return;
+    }
+    if (!node.children) return;
+    for (const child of node.children) walk(child, BLOCKS.has(child.type) && child.type !== "listItem" ? { open: false } : state);
+  };
+  return (tree: MdNode) => walk(tree, { open: false });
+}
+
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(textOf).join("");
@@ -29,7 +56,7 @@ export function headingId(children: ReactNode): string {
 export function Markdown({ source }: { source: string }) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={[remarkGfm, remarkSmartQuotes]}
       urlTransform={(url) => (url.startsWith("aff:") ? url : defaultUrlTransform(url))}
       components={{
         a({ href = "", children }) {

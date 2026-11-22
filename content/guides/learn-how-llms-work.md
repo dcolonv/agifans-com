@@ -1,5 +1,5 @@
 ---
-title: "Where to learn how LLMs work: courses and books worth the time"
+title: "Where to learn how LLMs work: courses and books"
 description: "The best free videos, essays and courses for understanding large language models, plus three books and two paid courses, chosen for two kinds of reader."
 summary: "The best free videos, essays and courses for understanding LLMs, plus three books and two paid courses, for readers who code and readers who do not."
 category: "Start here"

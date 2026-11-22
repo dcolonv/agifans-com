@@ -13,7 +13,9 @@ export function SiteHeader() {
         <div className="flex items-end justify-between gap-4 border-t-[3px] border-ink pt-4 pb-3">
           <Link href="/" className="wordmark flex items-center gap-2.5 text-ink no-underline" aria-label={`${site.name} home`}>
             <FanMark className="h-8 w-8 shrink-0 text-accent" />
-            <span className="font-serif text-[1.875rem] leading-none font-semibold tracking-tight">{site.name}</span>
+            <span translate="no" className="font-serif text-[1.875rem] leading-none font-semibold tracking-tight">
+              {site.name}
+            </span>
           </Link>
           <p className="label hidden pb-1 text-muted sm:block">{site.tagline}</p>
         </div>

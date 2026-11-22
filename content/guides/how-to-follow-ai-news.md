@@ -10,7 +10,7 @@ faq:
   - q: "How often does the AGI Fans feed update?"
     a: "About once an hour. Every page shows when it was last refreshed and how many of its sources answered."
   - q: "Is there one source that is enough on its own?"
-    a: "No single source is. The closest thing is a pairing: the labs' own announcements for what happened, and one independent analyst you trust for what it means."
+    a: "No single source is. The closest thing is a pairing: the labs’ own announcements for what happened, and one independent analyst you trust for what it means."
   - q: "Do I need to be on social media to keep up?"
     a: "No. Almost everything that matters is published on a blog, a paper server or a code repository first, and those have feeds. Social media adds speed and gossip, and takes a lot of attention in exchange."
 ---
@@ -55,7 +55,7 @@ That is the whole routine. Missing a day costs nothing: anything important will 
 ## Five questions for any AI headline
 
 1. **Who is the source?** A lab about its own product, a reporter with named sources, a researcher about their own paper, or someone repeating one of those?
-2. **Is it available, or only announced?** "Released", "in preview", "coming soon", "in a paper" and "reportedly planning" are five different things. Many announcements describe something you cannot use yet.
+2. **Is it available, or only announced?** "Released", "in preview", "due later this year", "in a paper" and "reportedly planning" are five different things. Many announcements describe something you cannot use yet.
 3. **What was measured, and by whom?** A benchmark score from the lab's own launch post is a claim. The same score reproduced by an outside group is evidence. [AI benchmarks explained](/guides/ai-benchmarks-explained) covers what the common scores do and do not show.
 4. **Compared with what?** "Best ever" against the lab's own previous model is not "best available". Look for which competitors are missing from the chart.
 5. **Who benefits if I believe this?** This applies to the sceptics as much as to the enthusiasts. Criticism is a business too.
@@ -72,7 +72,7 @@ Some words appear in AI headlines far more often than the events they describe:
 
 ## Build your own feed
 
-If you would rather read in your own app, almost every source here has an RSS feed, and the full list is free to take. The [sources page](/sources) shows each feed address and offers them all as one OPML file that any feed reader can import. [AI news RSS feeds: the working list](/guides/ai-news-rss-feeds) explains how, and what to do about the labs that publish no feed.
+If you would rather read in your own app, almost every source here has an RSS feed, and the full list is free to take. The [sources page](/sources) shows each feed address and offers them all as one OPML file that any feed reader can import. [AI news RSS feeds that work](/guides/ai-news-rss-feeds) explains how, and what to do about the labs that publish no feed.
 
 ## What you can safely skip
 

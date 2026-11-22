@@ -57,8 +57,8 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
           {own.length > 0 ? (
             <section aria-labelledby="own">
               <SectionTitle id="own">From {lab.name}</SectionTitle>
-              <p className="mt-1 text-[0.9375rem] text-muted">The lab&apos;s own posts, newest first.</p>
-              <FeedList feed={feed} items={own} excerpts tools={false} />
+              <p className="mt-1 text-[0.9375rem] text-muted">The lab’s own posts, newest first.</p>
+              <FeedList feed={feed} items={own} excerpts tools={false} headingLevel={3} />
             </section>
           ) : null}
 
@@ -71,6 +71,7 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
               feed={feed}
               items={coverage}
               excerpts
+              headingLevel={3}
               emptyText={`Nothing mentioning ${lab.name} in the last 30 days.`}
             />
           </section>

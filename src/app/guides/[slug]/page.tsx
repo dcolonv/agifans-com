@@ -143,7 +143,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         <p className="mt-6 text-[0.9375rem] text-muted">
           Or go back to{" "}
           <Link href="/" className="text-link">
-            today&apos;s headlines
+            today’s headlines
           </Link>
           , browse{" "}
           <Link href="/guides" className="text-link">

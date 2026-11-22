@@ -22,7 +22,7 @@ export default async function TopicsPage() {
         title="Topics"
         intro={
           <p>
-            Seven subjects that most AI news falls into. An item is filed under a topic when its headline matches that topic&apos;s keyword rule,
+            Seven subjects that most AI news falls into. An item is filed under a topic when its headline matches that topic’s keyword rule,
             which each page states in plain words. One item can appear under several topics.
           </p>
         }

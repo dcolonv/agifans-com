@@ -58,7 +58,7 @@ export const lanes: Lane[] = [
       "Reporting from technology and science publications. This is where you find what the labs did not announce: funding rounds, lawsuits, leaks, departures, regulation, and the reaction to a launch from people who do not work at the company.",
       "For press outlets this site shows the headline and nothing else. The reporting belongs to the publication, so every headline goes straight to their article.",
     ],
-    weigh: "Independent of the labs, and the main source for business and policy news. Check the lab's own post for technical detail.",
+    weigh: "Independent of the labs, and the main source for business and policy news. Check the lab’s own post for technical detail.",
     showExcerpts: false,
   },
   {
@@ -66,7 +66,7 @@ export const lanes: Lane[] = [
     name: "Analysis",
     title: "AI analysis and newsletters",
     description:
-      "Independent writers and newsletters on AI: Import AI, Interconnects, One Useful Thing, Simon Willison, Marcus on AI, Don't Worry About the Vase and more.",
+      "Independent writers and newsletters on AI: Import AI, Interconnects, One Useful Thing, Simon Willison, Marcus on AI, Don’t Worry About the Vase and more.",
     intro: [
       "Individual writers and small publications who follow the field closely and say what they think it means. Some are researchers, some engineers, some critics. They disagree with each other, which is the point of reading more than one.",
       "This lane is slower than the others and worth more per item. When a launch or a paper matters, the useful explanation usually shows up here a few days later.",

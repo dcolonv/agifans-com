@@ -41,17 +41,19 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   );
 }
 
-/** Page title block: optional breadcrumb, h1, and a standfirst. */
+/** Page title block: optional breadcrumb, h1, and a standfirst. The standfirst is body content, so it sits outside <header>. */
 export function PageHeader({ title, intro, trail, kicker }: { title: string; intro?: ReactNode; trail?: Crumb[]; kicker?: string }) {
   return (
-    <header className="pt-8 pb-2">
-      {trail ? <Breadcrumbs trail={trail} /> : null}
-      {kicker ? <p className="label mt-4 text-accent">{kicker}</p> : null}
-      <h1 className={`font-serif text-[2rem] leading-[1.12] font-semibold tracking-tight text-balance sm:text-[2.6rem] ${trail || kicker ? "mt-3" : ""}`}>
-        {title}
-      </h1>
+    <div className="pt-8 pb-2">
+      <header>
+        {trail ? <Breadcrumbs trail={trail} /> : null}
+        {kicker ? <p className="label mt-4 text-accent">{kicker}</p> : null}
+        <h1 className={`font-serif text-[2rem] leading-[1.12] font-semibold tracking-tight text-balance sm:text-[2.6rem] ${trail || kicker ? "mt-3" : ""}`}>
+          {title}
+        </h1>
+      </header>
       {intro ? <div className="mt-4 max-w-3xl space-y-3 text-[1.0625rem] leading-relaxed text-muted">{intro}</div> : null}
-    </header>
+    </div>
   );
 }
 

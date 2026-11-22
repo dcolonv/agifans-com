@@ -1,16 +1,16 @@
 ---
 title: "What is AGI? The definitions the labs actually use"
-description: "AGI has no single definition. Here is how OpenAI, Google DeepMind, Anthropic's CEO and the ARC benchmark each define it, and how to read the word in a headline."
-summary: "There is no single definition. How OpenAI, Google DeepMind, Anthropic's CEO and the ARC benchmark each define it, side by side."
+description: "AGI has no single definition. Here is how OpenAI, Google DeepMind, Anthropic’s CEO and the ARC benchmark each define it, and how to read the word in a headline."
+summary: "There is no single definition. How OpenAI, Google DeepMind, Anthropic’s CEO and the ARC benchmark each define it, side by side."
 category: "Start here"
 order: 2
 published: 2026-11-22
 updated: 2026-11-22
 faq:
   - q: "Is ChatGPT an AGI?"
-    a: "It depends on the definition. In Google DeepMind's 2023 taxonomy, chatbots such as ChatGPT were classed as “Emerging AGI”, the lowest of five levels. By OpenAI's charter definition, which requires outperforming humans at most economically valuable work, they were not."
+    a: "It depends on the definition. In Google DeepMind’s 2023 taxonomy, chatbots such as ChatGPT were classed as “Emerging AGI”, the lowest of five levels. By OpenAI’s charter definition, which requires outperforming humans at most economically valuable work, they were not."
   - q: "What is the difference between AGI and superintelligence?"
-    a: "AGI usually means roughly human-level ability across a wide range of tasks. Superintelligence (sometimes ASI) means ability well beyond the best humans. In DeepMind's levels, that is the top row: outperforming 100% of humans."
+    a: "AGI usually means roughly human-level ability across a wide range of tasks. Superintelligence (sometimes ASI) means ability well beyond the best humans. In DeepMind’s levels, that is the top row: outperforming 100% of humans."
   - q: "Has anyone agreed on a test for AGI?"
     a: "No. Proposals include economic measures, percentile comparisons with skilled adults, and benchmarks of how quickly a system learns new skills. Each lab tends to prefer the definition closest to what it is building."
 ---

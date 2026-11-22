@@ -10,7 +10,7 @@ faq:
   - q: "What is the difference between a model card and a system card?"
     a: "Both are documents published with a model that describe how it was built and evaluated. Model card is the older and more general term, from a 2018 research paper. Some labs use system card for a longer report that also covers safety testing of the model as deployed in a product."
   - q: "Why do different sites show different benchmark scores for the same model?"
-    a: "Scores depend on settings: how much reasoning effort was allowed, which tools the model could use, how many attempts it got, and which version of the test was run. A lab's launch post reports its best configuration; independent testers often use different ones."
+    a: "Scores depend on settings: how much reasoning effort was allowed, which tools the model could use, how many attempts it got, and which version of the test was run. A lab’s launch post reports its best configuration; independent testers often use different ones."
   - q: "What does “preview” mean on a model?"
     a: "That the lab has made it available before calling it finished. Preview models can change, carry lower usage limits, and may be withdrawn or renamed when the general release arrives."
 ---

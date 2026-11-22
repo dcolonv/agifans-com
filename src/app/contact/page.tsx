@@ -21,7 +21,7 @@ export default function ContactPage() {
       <ul>
         <li>
           <strong>A mistake in a guide or the glossary.</strong> Say which page and what is wrong, with a source if you have one. Confirmed errors
-          are corrected and the page&apos;s date is updated.
+          are corrected and the page’s date is updated.
         </li>
         <li>
           <strong>A source that should be in the feed.</strong> Send its address. It helps if it has an RSS feed and writes mostly about AI.
@@ -39,7 +39,7 @@ export default function ContactPage() {
 
       <h2>What this address cannot help with</h2>
       <p>
-        {site.name} links to other people&apos;s articles and does not control them. For a correction to a news story, contact the publication
+        {site.name} links to other people’s articles and does not control them. For a correction to a news story, contact the publication
         that wrote it. For help with a product from an AI lab, contact that lab; this site is not affiliated with any of them.
       </p>
 

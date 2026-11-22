@@ -55,6 +55,29 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+a,
+button,
+input,
+summary {
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Long feed pages: let the browser skip laying out day groups that are off screen. */
+.feed-day {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--paper);

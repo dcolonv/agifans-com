@@ -8,7 +8,7 @@ published: 2026-11-22
 updated: 2026-11-22
 faq:
   - q: "How many words is 1,000 tokens?"
-    a: "About 750 words of ordinary English, by OpenAI's rule of thumb that 100 tokens is roughly 75 words. Code, unusual words and other languages can use noticeably more tokens for the same amount of text."
+    a: "About 750 words of ordinary English, by OpenAI’s rule of thumb that 100 tokens is roughly 75 words. Code, unusual words and other languages can use noticeably more tokens for the same amount of text."
   - q: "Does a bigger context window make a model smarter?"
     a: "No. It lets the model take more text into account at once. How well it uses that text is a separate matter, and studies have found that accuracy can fall as the input gets longer."
   - q: "What happens when a conversation exceeds the context window?"

@@ -23,7 +23,7 @@ export default function SierraAgiPage() {
         <a href="https://en.wikipedia.org/wiki/Adventure_Game_Interpreter" target="_blank" rel="noopener">
           Adventure Game Interpreter
         </a>{" "}
-        that Sierra used in the 1980s for games such as King&apos;s Quest, Space Quest and Police Quest. It was the home of PICEDIT, his editor for
+        that Sierra used in the 1980s for games such as King’s Quest, Space Quest and Police Quest. It was the home of PICEDIT, his editor for
         AGI picture resources, of a demo called The Ruby Cast, and of his notes on AGI utilities and history.
       </p>
       <p>
@@ -62,11 +62,11 @@ export default function SierraAgiPage() {
       <p>
         The domain changed hands in 2026. {site.name} is a new, unrelated site about a different AGI, artificial general intelligence: an hourly
         feed of AI news with guides for newcomers. It has no connection with Lance Ewing, with Sierra or with the projects above, and it does not
-        host any of the old site&apos;s files.
+        host any of the old site’s files.
       </p>
       <p>
         If you are curious about the newer meaning of the letters, <Link href="/guides/what-is-agi">What is AGI?</Link> is a short introduction,
-        and the <Link href="/">front page</Link> has today&apos;s news.
+        and the <Link href="/">front page</Link> has today’s news.
       </p>
     </TrustPage>
   );

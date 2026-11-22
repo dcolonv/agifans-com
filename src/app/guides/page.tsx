@@ -26,7 +26,7 @@ export default function GuidesPage() {
         intro={
           <p>
             AI headlines assume a lot. These guides explain the ideas behind them in plain language, and every specific claim links to where it
-            comes from: the paper, the lab&apos;s own documentation, or the standard itself. For single terms, see the{" "}
+            comes from: the paper, the lab’s own documentation, or the standard itself. For single terms, see the{" "}
             <Link href="/glossary" className="text-link">
               glossary
             </Link>

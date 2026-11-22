@@ -25,7 +25,7 @@ export default function PrivacyPage() {
 
       <h3>Page-view statistics</h3>
       <p>
-        {site.name} uses Vercel Web Analytics to count visits: which pages are viewed, the referring site, and the visitor&apos;s country, browser
+        {site.name} uses Vercel Web Analytics to count visits: which pages are viewed, the referring site, and the visitor’s country, browser
         and device type. It does not use cookies and does not follow visitors from one site to another. Vercel describes how it works, including
         how visitors are counted without being identified, in its{" "}
         <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener">
@@ -37,13 +37,13 @@ export default function PrivacyPage() {
       <h3>Server logs</h3>
       <p>
         The site is hosted by Vercel. Like any web host, it processes technical data for each request, such as IP address, time, the page requested
-        and the browser&apos;s user-agent string, in order to deliver the page and protect the service.
+        and the browser’s user-agent string, in order to deliver the page and protect the service.
       </p>
 
       <h3>Stored in your browser</h3>
       <p>
-        To mark headlines that are new since your last visit, the site saves the time of your visit in your browser&apos;s local storage. That
-        value stays on your device, is never sent to the site, and disappears if you clear your browser&apos;s site data. The filter box stores
+        To mark headlines that are new since your last visit, the site saves the time of your visit in your browser’s local storage. That
+        value stays on your device, is never sent to the site, and disappears if you clear your browser’s site data. The filter box stores
         nothing; what you type appears in the page address so that you can share it.
       </p>
 

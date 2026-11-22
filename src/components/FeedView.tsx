@@ -35,6 +35,8 @@ type Props = {
   midSlot?: ReactNode;
   /** Show the filter box and the new-since line. */
   tools?: boolean;
+  /** Heading level of the day headings: 2 at the top of a page, 3 under a section heading. */
+  headingLevel?: 2 | 3;
   emptyText?: string;
 };
 
@@ -137,7 +139,8 @@ function setQuery(value: string) {
 
 // ── component ───────────────────────────────────────────────────────────────
 
-export function FeedView({ groups, renderedAt, showLane = true, midSlot, tools = true, emptyText }: Props) {
+export function FeedView({ groups, renderedAt, showLane = true, midSlot, tools = true, headingLevel = 2, emptyText }: Props) {
+  const DayHeading = headingLevel === 3 ? "h3" : "h2";
   const inputId = useId();
   const renderedMinute = Math.floor(Date.parse(renderedAt) / 60_000);
   const nowMinute = useSyncExternalStore(subscribeMinute, currentMinute, () => renderedMinute);
@@ -226,17 +229,17 @@ export function FeedView({ groups, renderedAt, showLane = true, midSlot, tools =
 
       {visible.map((group, index) => (
         <Fragment key={group.day}>
-          <section aria-labelledby={`day-${group.day}`} className="mt-6 first:mt-4">
-            <h2 id={`day-${group.day}`} className="label flex items-center gap-3 text-muted">
+          <section aria-labelledby={`${inputId}-${group.day}`} className="feed-day mt-6 first:mt-4">
+            <DayHeading id={`${inputId}-${group.day}`} className="label flex items-center gap-3 text-muted">
               <span className="text-ink">{group.label}</span>
               <span className="h-px flex-1 bg-rule" aria-hidden="true" />
-            </h2>
+            </DayHeading>
             <ul className="mt-1 divide-y divide-rule">
               {group.items.map((item) => {
                 const isNew = lastVisit !== null && item.published > lastVisit;
                 return (
                   <li key={item.id} className="grid grid-cols-[2.6rem_1fr] gap-x-2 py-2.5 sm:grid-cols-[3.25rem_1fr]">
-                    <div className="pt-[0.3rem] font-mono text-xs text-muted">
+                    <div className="pt-[0.3rem] font-mono text-xs text-muted tabular-nums">
                       <time dateTime={item.published}>
                         {ago(item.published, nowMinute)}
                         <span className="sr-only"> ago</span>

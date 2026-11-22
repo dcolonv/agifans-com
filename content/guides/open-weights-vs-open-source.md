@@ -1,5 +1,5 @@
 ---
-title: "Open weights vs open source: what \"open\" means in AI"
+title: "Open weights vs open source: what “open” means in AI"
 description: "The difference between open-source, open-weight and closed AI models, what the Open Source AI Definition requires, and what common model licences let you do."
 summary: "The difference between open-source, open-weight and closed models, what the official definition requires, and what the licences really allow."
 category: "Reading the news"
@@ -10,7 +10,7 @@ faq:
   - q: "Is Llama open source?"
     a: "Meta has called its Llama models open source, but the Open Source Initiative has said the Llama licence does not qualify, because it places restrictions on use. Open weights under a custom licence is the more accurate description."
   - q: "Can I use an open-weight model commercially?"
-    a: "It depends entirely on the licence. Models under Apache 2.0 or MIT can be used commercially with few conditions. Custom licences vary: some allow commercial use with an acceptable-use policy attached, some restrict it. Read the licence on the model's page before building on it."
+    a: "It depends entirely on the licence. Models under Apache 2.0 or MIT can be used commercially with few conditions. Custom licences vary: some allow commercial use with an acceptable-use policy attached, some restrict it. Read the licence on the model’s page before building on it."
   - q: "Are open models safer or more dangerous than closed ones?"
     a: "Both arguments are made. Open weights can be inspected and tested by anyone, and cannot be withdrawn or changed by the maker. For the same reason, safeguards built into them can be removed by whoever downloads them."
 ---

@@ -30,7 +30,7 @@ export const labs: Lab[] = [
     name: "OpenAI",
     title: "OpenAI news",
     description:
-      "OpenAI news in one place: the company's own announcements next to press coverage and analysis of ChatGPT, the GPT models, Sora and Codex. Refreshed hourly.",
+      "OpenAI news in one place: the company’s own announcements next to press coverage and analysis of ChatGPT, the GPT models, Sora and Codex. Refreshed hourly.",
     profile: [
       "OpenAI is the San Francisco company behind ChatGPT, the GPT family of models, the Sora video models and the Codex coding agent. It was founded in 2015 as a nonprofit research lab and now also operates a large commercial business selling ChatGPT subscriptions and API access.",
       "Its charter states its mission as ensuring that artificial general intelligence benefits all of humanity, and defines AGI as “highly autonomous systems that outperform humans at most economically valuable work”.",
@@ -49,7 +49,7 @@ export const labs: Lab[] = [
     name: "Anthropic",
     title: "Anthropic news",
     description:
-      "Anthropic and Claude news in one place: the company's announcements, research and engineering posts next to press coverage and analysis. Refreshed hourly.",
+      "Anthropic and Claude news in one place: the company’s announcements, research and engineering posts next to press coverage and analysis. Refreshed hourly.",
     profile: [
       "Anthropic is an AI company based in San Francisco, founded in 2021 by a group of former OpenAI researchers that included siblings Dario and Daniela Amodei. It makes the Claude family of models and the Claude Code coding agent, and describes itself as an AI safety and research company.",
       "It publishes a Responsible Scaling Policy that ties the safeguards it commits to with how capable its models are, and a steady stream of interpretability and alignment research.",
@@ -72,8 +72,8 @@ export const labs: Lab[] = [
     description:
       "Google AI news in one place: Google DeepMind, Gemini, Gemma and Google Research announcements next to press coverage and analysis. Refreshed hourly.",
     profile: [
-      "Google's AI work is led by Google DeepMind, formed in April 2023 when Google merged DeepMind, the London lab it bought in 2014, with its own Google Brain team. It develops the Gemini models, the open Gemma models, and scientific systems such as AlphaFold.",
-      "Google publishes in several places: DeepMind's blog for models and science, the company blog for product launches, and the Google Research blog for papers.",
+      "Google’s AI work is led by Google DeepMind, formed in April 2023 when Google merged DeepMind, the London lab it bought in 2014, with its own Google Brain team. It develops the Gemini models, the open Gemma models, and scientific systems such as AlphaFold.",
+      "Google publishes in several places: DeepMind’s blog for models and science, the company blog for product launches, and the Google Research blog for papers.",
     ],
     publishes: [
       { label: "Google DeepMind blog", url: "https://deepmind.google/blog/", feed: true },
@@ -91,15 +91,15 @@ export const labs: Lab[] = [
     description:
       "Meta AI news in one place: Llama model releases and research from Meta next to press coverage and analysis. Refreshed hourly.",
     profile: [
-      "Meta develops the Llama family of models, whose weights it has released for others to download and run, and the Meta AI assistant built into its apps. Its research lab FAIR was founded in 2013 as Facebook AI Research.",
-      "Because Llama weights are downloadable, Meta's releases matter well beyond its own products: much of the open-model ecosystem builds on them.",
+      "Meta is best known in AI for the Llama family of models, whose weights it released for others to download and run, and for the Meta AI assistant built into its apps. Its research lab FAIR was founded in 2013 as Facebook AI Research.",
+      "Because Llama weights are downloadable, Meta’s releases matter well beyond its own products: much of the open-model ecosystem builds on them.",
     ],
     publishes: [
       { label: "Meta AI blog", url: "https://ai.meta.com/blog/", note: "no RSS feed" },
       { label: "Engineering at Meta", url: "https://engineering.fb.com/", feed: true },
     ],
     howWeFollow:
-      "Meta's AI blog has no RSS feed, so its launch posts are not listed here directly. This page reads the official Engineering at Meta feed, filtered to AI posts, and lists everyone else's coverage of Meta.",
+      "Meta’s AI blog has no RSS feed, so its launch posts are not listed here directly. This page reads the official Engineering at Meta feed, filtered to AI posts, and lists everyone else’s coverage of Meta.",
     exact: ["Meta(?![- ]?(?:learning|data|analysis|prompt|review))", "Llama", "Zuckerberg"],
     guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
   },
@@ -130,6 +130,7 @@ export const labs: Lab[] = [
       "xAI news in one place: Grok model announcements from xAI next to press coverage and analysis. Refreshed hourly.",
     profile: [
       "xAI is the AI company founded by Elon Musk in 2023. It develops the Grok models, which are available in the X app and through an API.",
+      "News about xAI tends to be of three kinds: new versions of Grok and how they score, the very large data centers it is building to train them, and its ties to Elon Musk’s other companies, including the X platform that Grok is built into.",
     ],
     publishes: [{ label: "xAI News", url: "https://x.ai/news", note: "no RSS feed" }],
     howWeFollow: "xAI has no RSS feed, so this page lists coverage from other sources that mentions xAI or Grok.",
@@ -159,7 +160,7 @@ export const labs: Lab[] = [
       "NVIDIA news in one place: AI chip, data center and software announcements from NVIDIA next to press coverage and analysis. Refreshed hourly.",
     profile: [
       "NVIDIA designs the graphics processors (GPUs) that most large AI models are trained and run on, and CUDA, the software platform that lets programs use them. It is headquartered in Santa Clara, California.",
-      "Because nearly every lab depends on its hardware, NVIDIA's product launches, supply and sales figures are read as a gauge of the whole industry.",
+      "Because nearly every lab depends on its hardware, NVIDIA’s product launches, supply and sales figures are read as a gauge of the whole industry.",
     ],
     publishes: [
       { label: "NVIDIA Blog", url: "https://blogs.nvidia.com/", feed: true },
@@ -175,7 +176,7 @@ export const labs: Lab[] = [
     name: "Apple",
     title: "Apple AI news",
     description:
-      "Apple AI news in one place: Apple Intelligence, Siri and Apple's machine learning research next to press coverage and analysis. Refreshed hourly.",
+      "Apple AI news in one place: Apple Intelligence, Siri and Apple’s machine learning research next to press coverage and analysis. Refreshed hourly.",
     profile: [
       "Apple ships AI features on its devices under the name Apple Intelligence, publishes papers on its Machine Learning Research site, and maintains MLX, an open-source framework for running and training models on Apple silicon.",
       "Its approach leans on running models on the device itself, which is why its chips and its research on small, efficient models get attention.",
@@ -211,9 +212,10 @@ export const labs: Lab[] = [
     name: "DeepSeek",
     title: "DeepSeek news",
     description:
-      "DeepSeek news in one place: press coverage and analysis of the Chinese lab's open-weight models. Refreshed hourly.",
+      "DeepSeek news in one place: press coverage and analysis of the Chinese lab’s open-weight models. Refreshed hourly.",
     profile: [
       "DeepSeek is a Chinese AI lab based in Hangzhou. Its open-weight models, in particular the R1 reasoning model released in January 2025, drew worldwide attention for strong results at low cost.",
+      "It matters to the wider story for two reasons. Its releases showed that a lab outside the United States could match much of what the leading closed models did, which sharpened the argument over export controls on AI chips. And because its weights are free to download under a permissive licence, they are widely used as a base for other people’s models and for running AI locally.",
       "DeepSeek publishes weights on Hugging Face and code on GitHub rather than running a news blog, so the items here are coverage from other sources.",
     ],
     publishes: [
@@ -229,7 +231,7 @@ export const labs: Lab[] = [
     name: "Hugging Face",
     title: "Hugging Face news",
     description:
-      "Hugging Face news in one place: posts from the model hub's blog and releases of its libraries next to press coverage. Refreshed hourly.",
+      "Hugging Face news in one place: posts from the model hub’s blog and releases of its libraries next to press coverage. Refreshed hourly.",
     profile: [
       "Hugging Face runs the Hub, the main public repository where open models and datasets are published, and maintains widely used open-source libraries including Transformers and Diffusers.",
       "When a lab releases open weights, the Hub is usually where they appear, which makes Hugging Face the centre of the open-model ecosystem.",

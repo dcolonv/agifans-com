@@ -1,5 +1,5 @@
 ---
-title: "AI news RSS feeds: the working list, and the labs that have none"
+title: "AI news RSS feeds that work, and the labs with none"
 description: "Working RSS feed addresses for OpenAI, Google DeepMind, Mistral, Hugging Face and more, which AI labs have no feed, the workarounds, and an OPML file of them all."
 summary: "Feed addresses that work, the labs that publish none and what to do about them, and one OPML file with every source this site reads."
 category: "Start here"
@@ -8,7 +8,7 @@ published: 2026-11-22
 updated: 2026-11-22
 faq:
   - q: "Does Anthropic have an RSS feed?"
-    a: "Not an official one. When checked on 22 November 2026, the usual feed addresses on anthropic.com returned “not found”. A community project generates feeds from Anthropic's news, research and engineering pages, and Anthropic's GitHub repositories have release feeds."
+    a: "Not an official one. When checked on 22 November 2026, the usual feed addresses on anthropic.com returned “not found”. A community project generates feeds from Anthropic’s news, research and engineering pages, and Anthropic’s GitHub repositories have release feeds."
   - q: "What is an OPML file?"
     a: "A small file that lists feed addresses, grouped into folders. Every feed reader can import one, which adds all the feeds in a single step, and export one, which is how you move between readers."
   - q: "Is RSS still used?"

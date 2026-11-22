@@ -20,10 +20,10 @@ export default function TermsPage() {
         or free of errors.
       </p>
 
-      <h2>Other people&apos;s content</h2>
+      <h2>Other people’s content</h2>
       <p>
-        Headlines, excerpts and the articles they link to belong to their publishers. {site.name} shows a headline, the publisher&apos;s name, the
-        time and, for some sources, a short excerpt of the publisher&apos;s own summary, and sends readers to the original. It does not host or
+        Headlines, excerpts and the articles they link to belong to their publishers. {site.name} shows a headline, the publisher’s name, the
+        time and, for some sources, a short excerpt of the publisher’s own summary, and sends readers to the original. It does not host or
         reproduce articles. Names and trademarks of labs, companies and publications belong to their owners and are used only to identify them.
         The site is not affiliated with or endorsed by any of them.
       </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
         Publishers who want their feed removed or shown differently can ask through the <Link href="/contact">contact page</Link>.
       </p>
 
-      <h2>This site&apos;s own content</h2>
+      <h2>This site’s own content</h2>
       <p>
         The guides, glossary, page texts and design are the work of {site.name} and are protected by copyright. You may quote short passages with
         a link back. Please do not republish whole guides without permission.

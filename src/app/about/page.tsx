@@ -70,7 +70,7 @@ export default function AboutPage() {
         not people who cheer for it uncritically. The feed carries the sceptics alongside the enthusiasts on purpose.
       </p>
       <p>
-        Until 2026 this address was home to a different AGI: a fan site for Sierra&apos;s Adventure Game Interpreter. If that is what you were
+        Until 2026 this address was home to a different AGI: a fan site for Sierra’s Adventure Game Interpreter. If that is what you were
         looking for, <Link href="/sierra-agi">this note</Link> says where it went.
       </p>
 
