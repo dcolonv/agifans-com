@@ -6,10 +6,10 @@ The idea and the reasons for it are in [IDEA.md](IDEA.md). This document says ex
 
 ## 1. Identity
 
-- **Name and wordmark:** "AGI Fans", set in the serif display face next to a small three-blade fan mark (a pun the name invites; it turns once on hover unless the visitor prefers reduced motion). Tagline: "Every AI lab, one feed."
+- **Name and wordmark:** "AGI Fans", set in the serif display face next to a small fan-club pin: a round button badge with a star (fans as in a fan club, not the appliance). The whole mark turns once on hover unless the visitor prefers reduced motion. Tagline: "Every AI lab, one feed."
 - **Voice:** plain, curious, unhyped. Example: "Anthropic publishes no RSS feed, so its posts reach this page through a community-built one, and only links that point to anthropic.com are kept."
 - **Look:** a wire-service front page, dense and text-only, closer to a newspaper's late edition than to a SaaS landing page.
-  - Paper `#FAF7F2` (page), Card `#FFFFFF` (raised panels), Ink `#1B1815` (text), Muted `#5F574E` (metadata), Rule `#E3DCD1` (hairlines), Accent `#B93814` (the one strong colour: the fan mark, "new" markers, active tab, link hover).
+  - Paper `#FAF7F2` (page), Card `#FFFFFF` (raised panels), Ink `#1B1815` (text), Muted `#5F574E` (metadata), Rule `#E3DCD1` (hairlines), Accent `#B93814` (the one strong colour: the pin mark, "new" markers, active tab, link hover).
   - Dark scheme (follows the system setting): Paper `#141210`, Card `#1D1A17`, Ink `#EEE7DC`, Muted `#A89F93`, Rule `#322D28`, Accent `#FF8A5C`.
   - Headlines and long-form text in **Newsreader** (serif); interface text in **IBM Plex Sans**; timestamps, source labels and code in **IBM Plex Mono**. All through `next/font`.
   - No images from other sites. Graphics are inline SVG and CSS.

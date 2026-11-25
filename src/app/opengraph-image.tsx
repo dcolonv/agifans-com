@@ -6,7 +6,7 @@ export const alt = `${site.name}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BLADE = "M16 16C15 9 19 3.6 23.4 6.6 26 8.6 22 14.6 16 16Z";
+const STAR = "M16 7.6L18.23 12.93L23.99 13.4L19.61 17.17L20.94 22.8L16 19.8L11.06 22.8L12.39 17.17L8.01 13.4L13.77 12.93Z";
 
 /** The share image used for every page. */
 export default function OpengraphImage() {
@@ -27,11 +27,9 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           <svg width="120" height="120" viewBox="0 0 32 32">
-            <circle cx="16" cy="16" r="14" fill="none" stroke="#b93814" strokeWidth="2" />
-            <path d={BLADE} fill="#b93814" />
-            <path d={BLADE} fill="#b93814" transform="rotate(120 16 16)" />
-            <path d={BLADE} fill="#b93814" transform="rotate(240 16 16)" />
-            <circle cx="16" cy="16" r="2.2" fill="#faf7f2" stroke="#b93814" strokeWidth="1.2" />
+            <circle cx="16" cy="16" r="14.8" fill="none" stroke="#b93814" strokeWidth="1.6" />
+            <circle cx="16" cy="16" r="12.3" fill="#b93814" />
+            <path d={STAR} fill="#faf7f2" />
           </svg>
           <div style={{ display: "flex", marginLeft: 32, fontSize: 124, fontWeight: 700, letterSpacing: -4 }}>{site.name}</div>
         </div>

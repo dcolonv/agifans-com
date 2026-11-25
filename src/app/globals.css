@@ -144,14 +144,11 @@ a {
   display: none;
 }
 
-/* The fan mark turns once when the wordmark is hovered. */
-.fan-blades {
-  transform-origin: 50% 50%;
-  transform-box: fill-box;
-}
+/* The whole fan mark turns once when the wordmark is hovered. It rotates as one
+   piece about the centre of its square box, so the ring and hub stay put. */
 @media (prefers-reduced-motion: no-preference) {
-  .wordmark:hover .fan-blades,
-  .wordmark:focus-visible .fan-blades {
+  .wordmark:hover .fan-mark,
+  .wordmark:focus-visible .fan-mark {
     animation: fan-spin 0.9s cubic-bezier(0.3, 0.1, 0.2, 1) 1;
   }
 }
