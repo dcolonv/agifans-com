@@ -72,9 +72,9 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-rule pt-6 text-sm text-muted sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-xl space-y-2">
-            <p className="flex items-center gap-2 text-ink">
+            <p className="flex min-h-7 items-center gap-2 text-ink">
               <FanMark className="h-5 w-5 text-accent" />
-              <span className="font-serif text-lg font-semibold">{site.name}</span>
+              <span className="wordmark-text font-serif text-lg font-semibold">{site.name}</span>
             </p>
             <p>
               Headlines link to their original publishers, who own them. {site.name} is an independent site and is not

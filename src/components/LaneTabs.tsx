@@ -5,8 +5,9 @@ import { lanes, type LaneId } from "@/data/lanes";
 export function LaneTabs({ active }: { active: LaneId | "all" }) {
   const tabs = [{ id: "all", name: "All", href: "/" }, ...lanes.map((l) => ({ id: l.id, name: l.name, href: `/${l.id}` }))];
   return (
-    <nav aria-label="Feed lanes" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <ul className="flex gap-2 whitespace-nowrap">
+    // Side padding sits on the list so it also follows the last tab when scrolled to the end.
+    <nav aria-label="Feed lanes" className="no-scrollbar -mx-4 overflow-x-auto sm:mx-0">
+      <ul className="flex w-max gap-2 px-4 whitespace-nowrap sm:px-0">
         {tabs.map((tab) => {
           const isActive = tab.id === active;
           return (

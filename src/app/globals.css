@@ -158,6 +158,17 @@ a {
   }
 }
 
+/* The site name next to the pin. Centring a line of serif text by its box leaves
+   the letters sitting high, because the box keeps more room under the baseline
+   than above the capitals. This moves the text down so the middle of the capitals
+   is on the pin's centre line. The amount was measured for the serif face at
+   line-height 1 (trimming the box with text-box left the capitals half a pixel
+   high, and is not in every browser). Re-measure if the wordmark's font changes. */
+.wordmark-text {
+  line-height: 1;
+  translate: 0 0.12em;
+}
+
 /* Long-form text: guides and trust pages. */
 .prose {
   font-family: var(--font-serif);
