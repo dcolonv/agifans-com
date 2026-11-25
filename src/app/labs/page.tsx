@@ -10,6 +10,11 @@ const { title, description } = HAND_PAGES["/labs"];
 
 export const metadata = handMeta("/labs");
 
+/** The first sentence of a profile, ending in exactly one full stop (a one-sentence profile already has its own). */
+function firstSentence(text: string): string {
+  return `${text.split(". ")[0].replace(/\.$/, "")}.`;
+}
+
 export default async function LabsPage() {
   const feed = await getFeed();
   return (
@@ -48,7 +53,7 @@ export default async function LabsPage() {
                   {lab.name}
                 </Link>
               </h2>
-              <p className="mt-2 text-[0.9375rem] leading-snug text-muted">{lab.profile[0].split(". ")[0]}.</p>
+              <p className="mt-2 text-[0.9375rem] leading-snug text-muted">{firstSentence(lab.profile[0])}</p>
               {latest ? (
                 <p className="mt-3 border-t border-rule pt-3 text-[0.9375rem] leading-snug">
                   <span className="label mb-1 block text-muted">Latest · {latest.sourceName}</span>

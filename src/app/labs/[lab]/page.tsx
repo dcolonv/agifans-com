@@ -36,11 +36,14 @@ function labFaq(lab: Lab): FaqItem[] {
     officialFeeds.length > 0
       ? ` Feed ${officialFeeds.length === 1 ? "address" : "addresses"}: ${officialFeeds.map((s) => `${s.name}, ${s.feed}`).join("; ")}.`
       : "";
+  // "Partly" is for a lab with an official feed for one of its sites and none for another.
+  const someWithout = lab.publishes.some((place) => place.note === "no RSS feed");
+  const short = officialFeeds.length === 0 ? "No." : someWithout ? "Partly." : "Yes.";
   const coverage = `headlines from every other source whose title or summary names ${lab.name} or one of its products, from the last 30 days`;
   return [
     {
       q: `Does ${lab.name} have an RSS feed?`,
-      a: `${lab.howWeFollow}${addresses}`,
+      a: `${short} ${lab.howWeFollow}${addresses}`,
     },
     {
       q: `What counts as ${lab.name} news on this page?`,
