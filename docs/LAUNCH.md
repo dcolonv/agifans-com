@@ -30,6 +30,7 @@ AGI Fans is a front page for people who follow AI: one text-only feed that gathe
 | Labs | `/labs` and 12 lab pages (`/labs/openai`, `/labs/anthropic`, `/labs/google`, …) |
 | Topics | `/topics` and 7 topic pages (`/topics/models`, `/topics/agents`, …) |
 | Sources | `/sources`, `/sources.opml`, `/feed.xml` |
+| For crawlers | `/sitemap.xml`, `/robots.txt`, `/llms.txt` |
 | Guides | 13 at `/guides`, with their own feed at `/guides/feed.xml` |
 | Glossary | `/glossary` |
 | Trust pages | About, How it works, Contact, Privacy, Terms, Disclosure, Advertise |
@@ -38,7 +39,9 @@ AGI Fans is a front page for people who follow AI: one text-only feed that gathe
 ## 3. Changing the site
 
 - **Settings, name, links, IDs:** `src/site.config.ts`
-- **Guides:** add a Markdown file in `content/guides/`; it appears in the hub, sitemap and guides feed
+- **Guides:** add a Markdown file in `content/guides/`; it appears in the hub, sitemap, `llms.txt` and guides feed
+- **A new top-level page, or the title and description of a hub or trust page:** `src/lib/pages.ts`. The sitemap and `/llms.txt` are both built from that list
+- **Which AI crawlers `robots.txt` names, and whether training crawlers are allowed:** `src/data/crawlers.ts` and `allowAiTraining` in `src/site.config.ts` (section 6)
 - **Feed sources:** `src/data/sources.ts`. After adding one run `pnpm sources:check <id>` to see what it returns, then `pnpm snapshot`
 - **Topic and lab keyword rules, lab profiles:** `src/data/topics.ts`, `src/data/labs.ts`, `src/data/terms.ts`
 - **Glossary:** `src/data/glossary.ts`
@@ -52,6 +55,7 @@ AGI Fans is a front page for people who follow AI: one text-only feed that gathe
 - [ ] Create the mailbox `hello@agifans.com` (or change `contactEmail` in `src/site.config.ts`)
 - [ ] Add the site to Google Search Console (choose "Domain", verify with the DNS record it gives you) and submit `https://agifans.com/sitemap.xml`
 - [ ] Do the same in Bing Webmaster Tools; it can import from Search Console
+- [ ] Work through "Not measured yet" in section 6: the search and AI-search checks that need a live domain
 - [ ] Read the guides, then follow [MONETIZATION.md](MONETIZATION.md)
 
 ## 5. Things to know
@@ -87,9 +91,104 @@ AGI Fans is a front page for people who follow AI: one text-only feed that gathe
 - **Outbound links.** The checker confirmed that none of the site's outbound links are dead. About 90 could not be verified automatically because those sites refuse automated checks (OpenAI, Anthropic's docs, Amazon and others). Most of those were fetched one at a time with a browser-like request while the guides were written; Amazon's search pages could not be fetched at all.
 - **When developing:** restart `pnpm dev` after adding a guide, or it answers 404 until you do. The production build is not affected.
 - **Tooling:** the installed Vercel CLI is 28.2.5, which is too old for current commands; the run used `npx vercel@latest`. Update with `npm i -g vercel@latest`. Nothing was installed on this machine during the run (the `agent-browser` CLI was already present).
-- Agent skills for this project are in `.claude/skills/` and recorded in `skills-lock.json`; on a fresh clone restore them with `npx skills experimental_install`
+- Agent skills for this project are in `.claude/skills/` and recorded in `skills-lock.json`; on a fresh clone restore them with `npx skills experimental_install`. Three were added for the search audit: `seo`, `seo-audit` and `seo-geo`. The figures in `seo-geo` ("+40% visibility" and the like) come from one 2023 study and from unsourced claims; treat it as a checklist, not as measurements
 
-## 6. Content roadmap
+## 6. Search audit
+
+On 2026-11-25 the site was audited for search engines and for AI search (ChatGPT search, Perplexity, Google's AI answers, Claude), against a local production build and, for crawler access, the live `vercel.app` address. The `seo`, `seo-audit` and `seo-geo` agent skills were the checklists. The site had passed the crawler check at launch, so this pass looked at what that check cannot judge.
+
+### Scores
+
+Lighthouse 13.6, local production build, before → after:
+
+| Page | SEO | Agentic browsing |
+|---|---|---|
+| `/` | 100 → 100 | 100 → 100 |
+| `/official` (a lane) | 100 → 100 | 100 → 100 |
+| `/labs/openai` (a lab) | 100 → 100 | 100 → 100 |
+| `/guides/what-is-agi` (a guide) | 100 → 100 | 100 → 100 |
+
+- "Agentic browsing" is a category this Lighthouse version added: whether an assistant can read the page's structure, and whether `/llms.txt` is well formed. Its `llms.txt` check was "not applicable" before (no file) and passes now.
+- Site checker (`site_check.py`): 52 pages, 0 errors, 0 warnings, before and after. Unknown addresses under `/labs/`, `/topics/` and `/guides/` answer 404 on the first request.
+- A lab run of the other Lighthouse categories on the front page and one guide: performance 95 and 100, accessibility 100, best practices 96. The one failed check is the analytics script, which only exists on Vercel.
+- These scores say the technical checks pass. They do not predict rankings or citations, and they were not repeated on the live address because these changes were not deployed when they were measured.
+
+### What was fixed
+
+Thirteen findings, none of them blocking.
+
+Search:
+
+1. **Titles that named the site twice.** Five pages rendered as "About AGI Fans | AGI Fans" and similar. Hub and trust pages now take their title from one list (`src/lib/pages.ts`), which knows when to leave the suffix off.
+2. **Hub headings that said nothing.** The `h1` of five hubs was a bare "Topics", "Guides", "Sources", "Glossary", "The labs". Each now names its subject, as its title does ("AI news by topic", "AI glossary").
+3. **The sources page title** carried none of the words people search with. It is now "AI news sources: every feed, with RSS and OPML". The guide keeps "AI news RSS feeds"; the two link to each other.
+4. **Two pages that looked like one.** The Releases lane was titled "Open-source AI releases", which read like the open-models topic page. It is now "Open-source AI tool releases", which is what it lists.
+5. **Lane pages linked nowhere useful.** They are linked from every page and passed nothing on. Each now links to the two guides that help with it and to the nearest topic pages.
+6. **A front page with one paragraph of its own.** Feed pages are mostly other sites' headlines, which search engines treat as thin unless the page adds something. The front page now ends with a short "About AGI Fans" section: what it is, how often it updates, where headlines come from, that nothing is rewritten, who runs it.
+7. **A doubled full stop** on three lab cards ("...in Anthropic..").
+8. **Structured data with gaps.** The publisher is now one `Organization` that points to the editorial policy, the corrections section and the disclosure page, and it is on the About page too. Hub pages list their own sub-pages. Pages that show the feed carry the refresh time. Other publishers' headlines are still not marked up as this site's articles, on purpose.
+
+AI search:
+
+9. **No `/llms.txt`.** There is one now: a plain-text summary of the site for AI assistants, with how to cite it (link the publisher for a news story, this site for a guide) and every page with a one-line description. It is generated from the same list as the sitemap, so the two cannot drift, and it is linked from the footer. It is a proposal, not a standard that every AI product reads; it is cheap, and no substitute for pages a crawler can read.
+10. **`robots.txt` said nothing about AI crawlers.** It still allows everything, and now names the nine AI crawlers in their own groups (next part).
+11. **Lab pages did not answer the question people bring to them.** "Does Anthropic have an RSS feed?" is now asked and answered in a sentence on each lab page, from the same data the page is built from.
+12. **Nothing said how sources are chosen.** The How it works page now does.
+13. **Five guides, small edits.** Headings became the question asked ("What is a token?", "What is MCP?", "When will AGI arrive?"), the benchmark guide's sub-headings name their benchmarks, and the safety vocabulary guide opens with definitions. No facts were added or changed.
+
+### Your decision: crawlers that collect training data
+
+`robots.txt` names three kinds of AI crawler, taken from OpenAI's, Anthropic's, Perplexity's and Google's own documentation on 2026-11-25 (links in `src/data/crawlers.ts`; the names change, so reread those pages before relying on the list):
+
+| Kind | Names | What blocking would do |
+|---|---|---|
+| Search | `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot` | Take the site out of answers in ChatGPT search, Claude and Perplexity, or make it rarer there |
+| Fetching a page a person asked about | `ChatGPT-User`, `Claude-User`, `Perplexity-User` | Stop an assistant opening a page for its user. OpenAI and Perplexity say these may not follow `robots.txt` at all |
+| Training | `GPTBot`, `ClaudeBot`, `Google-Extended` | Ask that the site's text is not used to train models |
+
+All nine are allowed, and nothing else is blocked either. Whether to keep the training group allowed is yours to decide, and it is one line: `allowAiTraining` in `src/site.config.ts`. Set it to `false` and `robots.txt` disallows those three and nobody else.
+
+- Blocking the training group does not remove the site from Google Search, ChatGPT search, Claude or Perplexity. Those use the other names.
+- One exception, from Google's page: `Google-Extended` also covers grounding in the Gemini apps, so blocking it can take the site out of answers there.
+- What is at stake is small: the site's own text is 13 guides and a glossary. The headlines belong to their publishers.
+- `robots.txt` is a request. The companies named say they honour it; others may not.
+
+### Looked at and left alone
+
+- **Outbound links** stay ordinary followed links to the publishers (that is the honest signal for an aggregator), feed addresses on the sources page stay `nofollow`, and affiliate links keep `sponsored nofollow`.
+- **No duplicate addresses.** There is no pagination and no date archive. The headline filter adds `?q=`, and every page's canonical ignores it.
+- **`/sierra-agi` stays indexable**, because the old site's addresses redirect to it.
+- **Microsoft's crawler gets a different response.** Next.js sends `bingbot` (and a few others) a fully rendered page instead of the cached one. The content is the same; it is the framework's doing and was left as it is.
+- **Nothing was invented to satisfy a checklist.** The skills ask for named authors with credentials, expert quotes, statistics, ratings and review markup. The site has none of these, so none were added. The gap is real: a named publisher (`publisherName`) and a person who has read the guides are the two things that would most raise trust, and only you can supply them.
+- **Not added:** Markdown copies of each page (the `llms.txt` proposal suggests them) and tools for agents to call. The pages are plain server-rendered HTML and the site has no actions to offer, so neither is needed.
+
+### Not measured yet
+
+A new site has no data for most of what an audit asks. These are not passes; they are tasks for after DNS is pointed and the changes are deployed.
+
+- [ ] **Deploy, then repeat the checks on agifans.com:** `python3 <skill-dir>/scripts/site_check.py https://agifans.com --external`, and Lighthouse's SEO category on the front page and one guide.
+- [ ] **Crawler access on the real domain.** `curl -s -o /dev/null -w '%{http_code}\n' -A "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://agifans.com/` should print 200. All nine names got 200 and the full HTML on the `vercel.app` address on 2026-11-25. That test fakes the name from one machine; it cannot see a rule that checks where a crawler comes from. If Vercel's firewall or bot protection is ever switched on for the project, check that it does not block these crawlers, because a firewall overrides `robots.txt`.
+- [ ] **Google Search Console** (after adding the site, section 4): submit the sitemap, then request indexing once for the front page and three or four guides. Asking again does not speed it up.
+- [ ] **Bing Webmaster Tools:** add the site and submit `https://agifans.com/sitemap.xml` (it can import from Search Console). Bing keeps its own index, separate from Google's, and Microsoft's Copilot answers from it.
+- [ ] **Three to four weeks later, indexing:** in Search Console's Pages report, compare indexed pages with the 52 in the sitemap. Watch the lane, lab and topic pages: if they sit under "Crawled, currently not indexed", Google finds them too thin, and the fix is more text of the site's own on those pages, not more headlines. Search `site:agifans.com` on Google and on Bing as a quick look.
+- [ ] **Structured data, by eye:** paste one address of each kind (front page, a lab page, a guide, the glossary) into https://search.google.com/test/rich-results and https://validator.schema.org/ and read the warnings.
+- [ ] **Speed for real visitors:** https://pagespeed.web.dev/ shows field data only once there is traffic. Until then the lab numbers above are all there is.
+- [ ] **Rankings:** once Search Console shows impressions, look for queries where a page sits at positions 8 to 20 and improve that page (the method is in `.claude/skills/seo-audit/references/rankings-push.md`). Change one thing, wait three to four weeks, then judge.
+- [ ] **Links:** none yet. The sources page, the OPML file and the RSS guide are what people link to in "how I keep up with AI" threads.
+- [ ] **AI answers, by hand, once a month.** Ask each question below in ChatGPT (with search), Perplexity, Google (the AI answer above the results), Claude (with web search) and Copilot. Write down the date, whether agifans.com was cited, which page, and anything said about the site that is wrong. The same question can get a different answer the next time, so one answer proves little; compare month with month.
+  1. What is AGI Fans?
+  2. Does Anthropic have an RSS feed?
+  3. Where can I get an OPML file of AI news feeds?
+  4. What is the difference between open weights and open source in AI?
+  5. What is a context window?
+  6. What is SWE-bench Verified?
+  7. How do OpenAI and Google DeepMind define AGI?
+  8. What is MCP in AI?
+  9. RAG or fine-tuning: when is each one used?
+  10. Is there an AI news feed that shows what the labs publish themselves?
+- [ ] **Visits from AI products:** in Vercel Analytics, look at referrers for `chatgpt.com`, `perplexity.ai`, `gemini.google.com`, `claude.ai` and `copilot.microsoft.com`.
+
+## 7. Content roadmap
 
 The next guides worth writing, in order of expected value. All follow the rules in `docs/SPEC.md` §5: explain what stays true, link every claim to a primary source, name no "best" model.
 
@@ -116,7 +215,7 @@ The next guides worth writing, in order of expected value. All follow the rules 
 
 Also: grow the glossary toward 100 terms, and add labs (Perplexity, Cohere, Alibaba's Qwen team and others) as entries in `src/data/labs.ts`.
 
-## 7. Feature roadmap
+## 8. Feature roadmap
 
 - **Story clustering.** Group several outlets' coverage of one event under one headline ("also covered by…"). The most useful upgrade to the feed, and the hardest to get right without a model.
 - **Per-lane and per-lab RSS feeds.** Cheap to add on top of `/feed.xml`.

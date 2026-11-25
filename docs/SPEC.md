@@ -36,7 +36,7 @@ Every URL the site launches with.
 | `/feed.xml` | Combined RSS | The front page as an RSS 2.0 feed (headline, link, source) | generated, cached 1 hour |
 | `/sources.opml` | OPML | All source feeds as an OPML 2.0 file for feed readers | generated, static |
 | `/guides/feed.xml` | Guides RSS | The site's own articles | generated, static |
-| `/sitemap.xml` `/robots.txt` `/ads.txt` | Machine-readable | `ads.txt` answers 404 until an ad ID is set | generated |
+| `/sitemap.xml` `/robots.txt` `/llms.txt` `/ads.txt` | Machine-readable | `sitemap.xml` and `llms.txt` (a plain-text summary of the site for AI assistants) are generated from one list of pages. `robots.txt` allows every crawler and names the AI ones. `ads.txt` answers 404 until an ad ID is set | generated |
 
 **Navigation:** Feed · Labs · Topics · Guides · Glossary · Sources. Feed pages add a row of lane tabs (All, Official, Press, Research, Analysis, Releases, Community) that scrolls sideways on a phone.
 
@@ -143,7 +143,7 @@ Plus the glossary (about 45 terms), twelve lab profiles, seven topic description
   - Sources and guide 12: "AI news RSS feeds", "OpenAI RSS feed", "Anthropic RSS feed", "AI blogs OPML".
   - Guides: "what is AGI", "AGI definition OpenAI", "what is an LLM", "what is a context window", "what is a token in AI", "open weights vs open source", "how to run an LLM locally", "what is MCP", "what is an AI agent", "RAG vs fine-tuning", "what is SWE-bench", "what is ARC-AGI", "how to keep up with AI news", "what is AI alignment", "how to learn LLMs".
   - Glossary: "<term> meaning AI".
-- **Structured data by page type:** `WebSite` and `Organization` on the front page; `CollectionPage` and `BreadcrumbList` on lane, lab, topic, hub and sources pages; `Article` and `BreadcrumbList` on guides, with `FAQPage` only where a visible questions section exists; `DefinedTermSet` on the glossary. No ratings or reviews anywhere.
+- **Structured data by page type:** `WebSite`, `Organization` and `FAQPage` (the visible "About AGI Fans" questions) on the front page; `CollectionPage` and `BreadcrumbList` on lane, lab, topic, hub and sources pages, with the refresh time as `dateModified` where the page shows the feed, an `ItemList` of the site's own sub-pages on the labs, topics and guides hubs, and `FAQPage` for the two visible questions on each lab page; `Article` and `BreadcrumbList` on guides, with `FAQPage` only where a visible questions section exists; `DefinedTermSet` on the glossary; `Organization` and `AboutPage` on the About page. Headlines from other publishers are not marked up. No ratings or reviews anywhere.
 - **Redirects from the domain's old URLs** (permanent, to `/sierra-agi`): `/picedit`, `/the-ruby-cast`, `/history`, `/links`, `/files`, `/utilities`, `/welcome`, `/home`, `/projects`, `/projects/*`, `/projects-1`, `/projects-1/*`, `/news`, `/news/*`. The old `/contact` path is now this site's contact page.
 - **Unknown addresses** answer 404, including unknown slugs under `/labs/`, `/topics/` and `/guides/` (rewrite pattern from the build guide, generated from the same data files).
 

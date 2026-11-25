@@ -18,6 +18,8 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 - `src/data/lanes.ts`, `topics.ts`, `labs.ts`, `terms.ts`: lane texts, topic and lab keyword rules, the AI term list.
 - `src/data/glossary.ts`, `affiliates.ts`, `sponsors.ts`: glossary terms, the only registry of commercial links, sponsor entries.
 - `src/lib/`: pure feed logic (`parse`, `text`, `url`, `tagging`, `aggregate`, `select`, `xml`) with tests in `feed-logic.test.ts`. `feed.ts` is the cached entry point pages use.
+- `src/lib/pages.ts`: the one list of every indexable page. `sitemap.xml` and `/llms.txt` (`src/lib/llms.ts`) are both generated from it, and hub and trust pages take their title and description from its `HAND_PAGES`. Tests in `site-files.test.ts`.
+- `src/data/crawlers.ts`: the AI crawlers named in `/robots.txt`, with the vendor page each name was read from. `allowAiTraining` in `src/site.config.ts` decides whether the training crawlers stay allowed.
 - `content/guides/*.md`: guides. The file name is the slug. Frontmatter: title, description, summary, category, order, published, updated, affiliates, faq.
 - `src/app/`: routes. Each lane has a small route file that renders `components/LanePage`.
 
@@ -27,8 +29,9 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 - The feed is cached with `'use cache'` and the `feed` cache profile in `next.config.ts` (refresh about hourly). Do not add `export const revalidate` or `dynamic`; Cache Components is on and they fail the build.
 - Feed items show headline, source, time and link. Press and Community items never show an excerpt. Never store or republish article text.
 - Commercial links go through `<AffiliateLink id>` (or `[text](aff:id)` in a guide) and nowhere else.
-- Every page builds its metadata with `pageMeta()` from `src/lib/seo.ts` so it has its own canonical and the share image.
-- A new guide, lab or topic is picked up by the sitemap and by the 404 rewrites in `next.config.ts` automatically. The rewrite list is read when the server starts, so restart `pnpm dev` after adding a guide or it will answer 404. A new top-level page must be added to `src/app/sitemap.ts`.
+- Every page builds its metadata with `pageMeta()` from `src/lib/seo.ts` (hub and trust pages through `handMeta("/path")`, which reads `HAND_PAGES`) so it has its own canonical and the share image. A title that already contains the site name sets `absoluteTitle`, or the name is printed twice.
+- A new guide, lab or topic is picked up by the sitemap, by `/llms.txt` and by the 404 rewrites in `next.config.ts` automatically. The rewrite list is read when the server starts, so restart `pnpm dev` after adding a guide or it will answer 404. A new top-level page must be added to `HAND_PAGES` and `sitePages()` in `src/lib/pages.ts`.
+- Structured data comes from the helpers in `src/lib/seo.ts` and describes only what is visible on the page. A visible question-and-answer block (`<Faq>`, or `faq` in a guide's frontmatter) is paired with `faqLd()` given the same items. Other publishers' headlines are never marked up as this site's articles.
 - Content rules: `docs/SPEC.md` §5. Nothing invented; every specific claim links to a primary source.
 
 ## Companion skills
