@@ -36,7 +36,7 @@ export default async function TopicPage({ params }: PageProps<"/topics/[topic]">
     <Wide>
       <JsonLd
         data={[
-          collectionLd(topic.title, topic.description, `/topics/${topic.id}`),
+          collectionLd(topic.title, topic.description, `/topics/${topic.id}`, { dateModified: feed.fetchedAt }),
           breadcrumbLd([
             ["Topics", "/topics"],
             [topic.name, `/topics/${topic.id}`],

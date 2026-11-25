@@ -2,13 +2,12 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Wide } from "@/components/Page";
 import { GUIDE_CATEGORIES, guides } from "@/lib/guides";
-import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
+import { HAND_PAGES } from "@/lib/pages";
+import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
 
-const title = "AI guides: the background behind the headlines";
-const description =
-  "Plain-language guides to the ideas AI news assumes you know: AGI, LLMs, tokens, benchmarks, open weights, agents, RAG, safety terms and how to follow it all.";
+const { title, description } = HAND_PAGES["/guides"];
 
-export const metadata = pageMeta({ title, description, path: "/guides" });
+export const metadata = handMeta("/guides");
 
 const CATEGORY_INTRO: Record<(typeof GUIDE_CATEGORIES)[number], string> = {
   "Start here": "New to following AI? These set you up: a routine, the vocabulary, and the two questions everyone asks first.",
@@ -19,10 +18,17 @@ const CATEGORY_INTRO: Record<(typeof GUIDE_CATEGORIES)[number], string> = {
 export default function GuidesPage() {
   return (
     <Wide>
-      <JsonLd data={[collectionLd(title, description, "/guides"), breadcrumbLd([["Guides", "/guides"]])]} />
+      <JsonLd
+        data={[
+          collectionLd(title, description, "/guides", {
+            ownPages: guides.map((guide) => ({ name: guide.title, path: `/guides/${guide.slug}` })),
+          }),
+          breadcrumbLd([["Guides", "/guides"]]),
+        ]}
+      />
       <PageHeader
         trail={[{ label: "Guides" }]}
-        title="Guides"
+        title="AI guides"
         intro={
           <p>
             AI headlines assume a lot. These guides explain the ideas behind them in plain language, and every specific claim links to where it

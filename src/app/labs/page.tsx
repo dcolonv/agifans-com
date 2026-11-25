@@ -3,25 +3,32 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Wide } from "@/components/Page";
 import { labs } from "@/data/labs";
 import { getFeed } from "@/lib/feed";
-import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
+import { HAND_PAGES } from "@/lib/pages";
+import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
 
-const title = "AI labs: news by company";
-const description =
-  "Follow one AI lab at a time: OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, xAI, Mistral, NVIDIA and more. Each page pairs the lab's own posts with coverage.";
+const { title, description } = HAND_PAGES["/labs"];
 
-export const metadata = pageMeta({ title, description, path: "/labs" });
+export const metadata = handMeta("/labs");
 
 export default async function LabsPage() {
   const feed = await getFeed();
   return (
     <Wide>
-      <JsonLd data={[collectionLd(title, description, "/labs"), breadcrumbLd([["Labs", "/labs"]])]} />
+      <JsonLd
+        data={[
+          collectionLd(title, description, "/labs", {
+            dateModified: feed.fetchedAt,
+            ownPages: labs.map((lab) => ({ name: lab.title, path: `/labs/${lab.id}` })),
+          }),
+          breadcrumbLd([["Labs", "/labs"]]),
+        ]}
+      />
       <PageHeader
         trail={[{ label: "Labs" }]}
-        title="The labs"
+        title={title}
         intro={
           <p>
-            Twelve labs and companies that set the pace in AI. Each page has a short profile, where the lab publishes, what it has posted itself,
+            {labs.length} labs and companies that set the pace in AI. Each page has a short profile, where the lab publishes, what it has posted itself,
             and what everyone else is writing about it. Items are matched to a lab by the names of the company and its products; the rules are on the{" "}
             <Link href="/how-it-works" className="text-link">
               how it works

@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
 import { sources } from "@/data/sources";
-import { pageMeta } from "@/lib/seo";
-import { site } from "@/site.config";
+import { handMeta, organizationLd } from "@/lib/seo";
+import { absoluteUrl, site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "About AGI Fans",
-  description:
-    "AGI Fans is an independent AI news feed: headlines from the labs, the press and open source in one place, with guides for newcomers. Who it is for and how it is made.",
-  path: "/about",
-});
+export const metadata = handMeta("/about");
 
 export default function AboutPage() {
   const publisher = site.publisherName || "an independent publisher";
@@ -17,6 +12,17 @@ export default function AboutPage() {
     <TrustPage
       title="About AGI Fans"
       path="/about"
+      ld={[
+        organizationLd(),
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: `About ${site.name}`,
+          url: absoluteUrl("/about"),
+          inLanguage: site.language,
+          mainEntity: { "@id": organizationLd()["@id"] },
+        },
+      ]}
       lead="A front page for people who want to keep up with AI without checking twenty sites, and without being told what to think about it."
     >
       <h2>What this is</h2>

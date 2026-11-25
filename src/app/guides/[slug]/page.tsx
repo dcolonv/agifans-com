@@ -8,7 +8,7 @@ import { Breadcrumbs, Narrow } from "@/components/Page";
 import { SponsorRow } from "@/components/SponsorRow";
 import { sponsors } from "@/data/sponsors";
 import { formatDate, guideBySlug, guides } from "@/lib/guides";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, faqLd, pageMeta, publisherRef } from "@/lib/seo";
 import { today } from "@/lib/today";
 import { absoluteUrl, site } from "@/site.config";
 
@@ -53,21 +53,10 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
     inLanguage: site.language,
     mainEntityOfPage: absoluteUrl(`/guides/${guide.slug}`),
     image: absoluteUrl("/opengraph-image"),
-    author: { "@type": "Organization", name: site.name, url: absoluteUrl("/about") },
-    publisher: { "@type": "Organization", name: site.name, url: absoluteUrl("/"), logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") } },
+    // Written by the site, not by a named person: the publisher is the author, and the About page says who that is.
+    author: { ...publisherRef(), url: absoluteUrl("/about") },
+    publisher: publisherRef(),
   };
-  const faqLd =
-    guide.faq.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: guide.faq.map((item) => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }
-      : null;
 
   return (
     <Narrow>
@@ -78,7 +67,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             ["Guides", "/guides"],
             [guide.title, `/guides/${guide.slug}`],
           ]),
-          ...(faqLd ? [faqLd] : []),
+          ...(guide.faq.length > 0 ? [faqLd(guide.faq)] : []),
         ]}
       />
       <article>

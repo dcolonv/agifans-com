@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Contact",
-  description: "How to reach AGI Fans: corrections, source suggestions, requests from publishers, and advertising enquiries.",
-  path: "/contact",
-});
+export const metadata = handMeta("/contact");
 
 export default function ContactPage() {
   const mail = `mailto:${site.contactEmail}`;

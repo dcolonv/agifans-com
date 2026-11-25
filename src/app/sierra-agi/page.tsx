@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Looking for the old agifans.com? Sierra AGI and PICEDIT",
-  description:
-    "Until 2026 agifans.com was Lance Ewing's site about Sierra's Adventure Game Interpreter and the PICEDIT picture editor. Where that work can be found now.",
-  path: "/sierra-agi",
-});
+export const metadata = handMeta("/sierra-agi");
 
 export default function SierraAgiPage() {
   return (

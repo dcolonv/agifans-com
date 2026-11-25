@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Terms of use",
-  description:
-    "The terms for using AGI Fans: what the site provides, who owns the headlines it links to, how you may use its feeds, and the limits of its responsibility.",
-  path: "/terms",
-});
+export const metadata = handMeta("/terms");
 
 export default function TermsPage() {
   return (

@@ -2,14 +2,13 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Wide } from "@/components/Page";
 import { glossary, termId } from "@/data/glossary";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { HAND_PAGES } from "@/lib/pages";
+import { breadcrumbLd, handMeta } from "@/lib/seo";
 import { absoluteUrl, site } from "@/site.config";
 
-const title = "AI glossary: the terms in the headlines";
-const description =
-  "Short, plain definitions of the AI terms that appear in the news: AGI, LLM, token, context window, RAG, MCP, open weights, quantization, alignment and more.";
+const { description } = HAND_PAGES["/glossary"];
 
-export const metadata = pageMeta({ title, description, path: "/glossary" });
+export const metadata = handMeta("/glossary");
 
 export default function GlossaryPage() {
   const letters = [...new Set(glossary.map((entry) => entry.term[0].toUpperCase()))];
@@ -42,7 +41,7 @@ export default function GlossaryPage() {
       />
       <PageHeader
         trail={[{ label: "Glossary" }]}
-        title="Glossary"
+        title="AI glossary"
         intro={
           <p>
             {glossary.length} terms that AI headlines use without explaining, each in two or three sentences. Where a term needs more than that, the

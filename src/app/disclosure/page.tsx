@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
 import { sponsors } from "@/data/sponsors";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Disclosure: how AGI Fans makes money",
-  description:
-    "How AGI Fans is funded: which affiliate programmes, advertising and sponsorship are active right now, how paid links are marked, and what money cannot buy here.",
-  path: "/disclosure",
-});
+export const metadata = handMeta("/disclosure");
 
 export default function DisclosurePage() {
   const m = site.monetization;

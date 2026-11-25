@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { anyAffiliateActive } from "@/lib/affiliate";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Privacy policy",
-  description:
-    "What AGI Fans collects about visitors: cookieless page-view statistics and standard server logs. No accounts, no tracking cookies, no sale of data.",
-  path: "/privacy",
-});
+export const metadata = handMeta("/privacy");
 
 export default function PrivacyPage() {
   const ads = Boolean(site.monetization.adsenseClient);

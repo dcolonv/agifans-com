@@ -1,15 +1,10 @@
 import Link from "next/link";
 import { TrustPage } from "@/components/TrustPage";
 import { sources } from "@/data/sources";
-import { pageMeta } from "@/lib/seo";
+import { handMeta } from "@/lib/seo";
 import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: "Advertise on AGI Fans",
-  description:
-    "Sponsor AGI Fans: a labelled sponsor line on an hourly AI news feed read by developers and AI enthusiasts, or support for the guides. Placements and rules.",
-  path: "/advertise",
-});
+export const metadata = handMeta("/advertise");
 
 export default function AdvertisePage() {
   const mail = `mailto:${site.contactEmail}?subject=${encodeURIComponent("Sponsoring AGI Fans")}`;

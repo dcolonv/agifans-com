@@ -6,14 +6,13 @@ import { sources, type Source } from "@/data/sources";
 import type { SourceStatus } from "@/lib/aggregate";
 import { getFeed } from "@/lib/feed";
 import { formatDate } from "@/lib/guides";
-import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
+import { HAND_PAGES } from "@/lib/pages";
+import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
 import { displayHost } from "@/lib/url";
 
-const title = "Sources: every feed behind AGI Fans";
-const description =
-  "The full list of AI news sources this site reads, with each one's RSS feed address, grouped by kind. Download them all as an OPML file for your own feed reader.";
+const { title, description } = HAND_PAGES["/sources"];
 
-export const metadata = pageMeta({ title, description, path: "/sources" });
+export const metadata = handMeta("/sources");
 
 function statusText(source: Source, status: SourceStatus | undefined): { text: string; ok: boolean } {
   if (!status) return { text: "Not checked yet", ok: true };
@@ -32,10 +31,10 @@ export default async function SourcesPage() {
 
   return (
     <Wide>
-      <JsonLd data={[collectionLd(title, description, "/sources"), breadcrumbLd([["Sources", "/sources"]])]} />
+      <JsonLd data={[collectionLd(title, description, "/sources", { dateModified: feed.fetchedAt }), breadcrumbLd([["Sources", "/sources"]])]} />
       <PageHeader
         trail={[{ label: "Sources" }]}
-        title="Sources"
+        title="AI news sources"
         intro={
           <>
             <p>

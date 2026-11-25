@@ -3,26 +3,33 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Wide } from "@/components/Page";
 import { topics } from "@/data/topics";
 import { getFeed } from "@/lib/feed";
-import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
+import { HAND_PAGES } from "@/lib/pages";
+import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
 import { topicItems } from "@/lib/select";
 
-const title = "AI news by topic";
-const description =
-  "AI news sorted by subject: model releases, agents and coding tools, open models and local AI, safety, policy and law, chips and compute, business and funding.";
+const { title, description } = HAND_PAGES["/topics"];
 
-export const metadata = pageMeta({ title, description, path: "/topics" });
+export const metadata = handMeta("/topics");
 
 export default async function TopicsPage() {
   const feed = await getFeed();
   return (
     <Wide>
-      <JsonLd data={[collectionLd(title, description, "/topics"), breadcrumbLd([["Topics", "/topics"]])]} />
+      <JsonLd
+        data={[
+          collectionLd(title, description, "/topics", {
+            dateModified: feed.fetchedAt,
+            ownPages: topics.map((topic) => ({ name: topic.title, path: `/topics/${topic.id}` })),
+          }),
+          breadcrumbLd([["Topics", "/topics"]]),
+        ]}
+      />
       <PageHeader
         trail={[{ label: "Topics" }]}
-        title="Topics"
+        title={title}
         intro={
           <p>
-            Seven subjects that most AI news falls into. An item is filed under a topic when its headline matches that topic’s keyword rule,
+            The {topics.length} subjects that most AI news falls into. An item is filed under a topic when its headline matches that topic’s keyword rule,
             which each page states in plain words. One item can appear under several topics.
           </p>
         }
