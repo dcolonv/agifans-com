@@ -33,7 +33,7 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 
 ## Companion skills
 
-The project uses the agent skills listed in `skills-lock.json` (React and Next.js practice, design review, browser testing). They live in `.claude/skills/`, which is not committed. On a fresh clone restore them with `npx skills experimental_install`.
+The project uses the agent skills listed in `skills-lock.json`: `vercel-react-best-practices`, `vercel-composition-patterns` and `next-dev-loop` (React and Next.js practice), `web-design-guidelines` (design review), `agent-browser` (browser testing), `ai-sdk`, and `seo` and `seo-audit` (search: building pages a crawler can read, and auditing the finished site). They live in `.claude/skills/`, which is not committed. On a fresh clone restore them with `npx skills experimental_install`.
 
 ## Checks before pushing
 
