@@ -97,6 +97,11 @@ export function SiteFooter() {
                 Sources OPML
               </a>
             </li>
+            <li>
+              <a href="/llms.txt" className="quiet-link" title="A plain-text summary of this site for AI assistants">
+                llms.txt
+              </a>
+            </li>
           </ul>
         </div>
       </div>
