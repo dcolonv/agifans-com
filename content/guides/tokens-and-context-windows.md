@@ -5,7 +5,7 @@ summary: "What a token is, how many words fit in a context window, and how token
 category: "Under the hood"
 order: 1
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-25
 faq:
   - q: "How many words is 1,000 tokens?"
     a: "About 750 words of ordinary English, by OpenAI’s rule of thumb that 100 tokens is roughly 75 words. Code, unusual words and other languages can use noticeably more tokens for the same amount of text."
@@ -17,7 +17,7 @@ faq:
 
 A **token** is the unit a language model reads and writes: a word, a piece of a word, or a punctuation mark. A **context window** is the maximum number of tokens a model can take into account at one time. Those two ideas explain most of the numbers in a model announcement, including the price.
 
-## What a token is
+## What is a token?
 
 Models do not process letters or whole words. Text is split into tokens from a fixed vocabulary, built so that common words are a single token and rare words are assembled from fragments. The method most models use descends from byte-pair encoding, adapted for language models in a [2015 paper](https://arxiv.org/abs/1508.07909) on translating rare words.
 
@@ -35,7 +35,7 @@ These are estimates. Three things push the count up:
 
 Every model family has its own tokenizer, so the same text has a different token count on different models. You can see a tokenizer at work in [OpenAI's tokenizer tool](https://platform.openai.com/tokenizer), which colours each token as you type.
 
-## What a context window is
+## What is a context window?
 
 Anthropic's documentation [defines the context window](https://platform.claude.com/docs/en/about-claude/glossary) as “the amount of text a language model can look back on and reference when generating new text”, and distinguishes it from the data the model was trained on. It is the model's working memory for one request.
 

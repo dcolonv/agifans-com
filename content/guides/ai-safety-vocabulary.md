@@ -5,7 +5,7 @@ summary: "Plain definitions of the safety terms in the news, and what the framew
 category: "Reading the news"
 order: 4
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-25
 faq:
   - q: "What is the difference between AI safety and AI security?"
     a: "The terms overlap. Safety usually refers to a system behaving as intended and not causing harm, including through its own flaws. Security usually refers to protecting systems from people trying to misuse or attack them. The UK’s government institute changed its name from AI Safety Institute to AI Security Institute in 2025."
@@ -15,7 +15,9 @@ faq:
     a: "No. They are voluntary commitments that each lab wrote for itself and can revise. Binding rules come from law, such as the EU AI Act."
 ---
 
-AI safety has its own vocabulary, and news stories use it without explanation. This guide defines the terms you will meet most, in plain language, and then describes the three safety frameworks the largest labs have published, since those are what a headline about "safety commitments" usually refers to.
+AI safety is the work of making AI systems do what people intend and of finding out when they do not. Four terms carry most of the news about it: **alignment** is whether a system does what its developers and users intend, **interpretability** is the attempt to see what is happening inside a model, **evals** are tests of what a model can do and how it behaves, and **red teaming** is attacking a system on purpose to find its weaknesses.
+
+This guide defines those and six more terms in plain language, then describes the three safety frameworks the largest labs have published, since those are what a headline about "safety commitments" usually refers to.
 
 ## The core terms
 

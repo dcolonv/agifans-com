@@ -5,7 +5,7 @@ summary: "What an agent is, how tool use works, what the Model Context Protocol 
 category: "Under the hood"
 order: 3
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-25
 faq:
   - q: "What is the difference between a chatbot and an agent?"
     a: "A chatbot answers a message. An agent is given a goal and tools, then decides for itself which steps to take, carries them out, checks the results and continues until it is done or stuck."
@@ -43,7 +43,7 @@ In a workflow, a programmer decided the steps in advance and the model fills in 
 
 How long an agent can work unattended before it goes wrong is one of the most closely watched measurements in the field. [AI benchmarks explained](/guides/ai-benchmarks-explained) describes METR's time-horizon measure and the OSWorld test for computer use.
 
-## What MCP is
+## What is MCP?
 
 Before MCP, connecting a model to a tool meant writing a custom integration for each combination of app and tool. Anthropic [introduced the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol) in November 2024 to replace that with one standard.
 

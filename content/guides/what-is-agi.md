@@ -5,7 +5,7 @@ summary: "There is no single definition. How OpenAI, Google DeepMind, Anthropic�
 category: "Start here"
 order: 2
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-25
 faq:
   - q: "Is ChatGPT an AGI?"
     a: "It depends on the definition. In Google DeepMind’s 2023 taxonomy, chatbots such as ChatGPT were classed as “Emerging AGI”, the lowest of five levels. By OpenAI’s charter definition, which requires outperforming humans at most economically valuable work, they were not."
@@ -72,7 +72,7 @@ These terms are often used as if they were interchangeable. They are not.
 - **AGI** is a capability level, however defined. Whether LLMs alone can reach it is one of the field's main disagreements.
 - **Superintelligence** means capability beyond the best humans, the top level in DeepMind's grid.
 
-## When?
+## When will AGI arrive?
 
 Forecasts differ enormously, and each should be read as one person's or one organisation's view. Amodei wrote in that 2024 essay that powerful AI “could come as early as 2026, though there are also ways it could take much longer”. At the other end, Arvind Narayanan and Sayash Kapoor argue in [AI as Normal Technology](https://knightcolumbia.org/research/ai-as-normal-technology) that AI is better understood as a powerful but ordinary technology whose effects will play out over decades, not as a coming superintelligence.
 

@@ -5,7 +5,7 @@ summary: "What MMLU, GPQA, SWE-bench, ARC-AGI, Humanity’s Last Exam, METR time
 category: "Reading the news"
 order: 2
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-25
 faq:
   - q: "What does it mean when a benchmark is saturated?"
     a: "That the best models score close to the maximum, so the test can no longer tell them apart. MMLU is the usual example. When that happens, researchers build harder tests, which is why new benchmark names keep appearing."
@@ -30,7 +30,7 @@ A benchmark is a fixed set of tasks with a way of scoring the answers. Labs use 
 | OSWorld | Operate a real computer to finish everyday tasks | Academic researchers, 2024 |
 | Arena rankings | Win blind head-to-head votes from human users | Started at UC Berkeley as Chatbot Arena |
 
-### Knowledge and reasoning tests
+### Knowledge and reasoning: MMLU, GPQA and Humanity's Last Exam
 
 **MMLU** ([paper](https://arxiv.org/abs/2009.03300)) is a multiple-choice exam covering 57 subjects, from elementary mathematics to law. When it was published in 2020, the largest GPT-3 model beat random guessing by only about 20 percentage points on average. Today's leading models score so high that the test no longer separates them, the textbook case of a **saturated** benchmark.
 
@@ -38,21 +38,21 @@ A benchmark is a fixed set of tasks with a way of scoring the answers. Labs use 
 
 **Humanity's Last Exam** ([site](https://lastexam.ai/), [paper](https://arxiv.org/abs/2501.14249)) was built in response to saturation: 2,500 questions across more than a hundred subjects, written by specialists, with a private held-back set to detect models that have seen the public questions.
 
-### Coding
+### Coding: SWE-bench and SWE-bench Verified
 
 **SWE-bench** ([paper](https://arxiv.org/abs/2310.06770)) takes 2,294 real issues from 12 popular Python projects on GitHub. The model is given the codebase and the issue and must produce a change that makes the project's own tests pass. Because some of the original tasks were ambiguous or impossible, OpenAI worked with the authors on [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/), 500 tasks checked by human engineers. This is the coding number quoted most often. It measures fixing well-defined bugs in established Python libraries, which is a real skill and a small part of software engineering.
 
-### Agents and autonomy
+### Agents and autonomy: METR time horizons and OSWorld
 
 **METR's time horizon** is a different kind of measure. Instead of a percentage, it asks: how long a task, measured by how long it takes a skilled human, can a model complete on its own with 50% reliability? METR's [March 2025 paper](https://arxiv.org/abs/2503.14499) estimated that this length had been doubling roughly every seven months since 2019, and noted the trend might be speeding up. METR has published [updated estimates](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) since. It is one of the few measures designed not to saturate, since tasks can always get longer.
 
 **OSWorld** ([paper](https://arxiv.org/abs/2404.07972)) has 369 tasks carried out on a real computer: editing a spreadsheet, changing a setting, working across several applications. It measures "computer use" agents.
 
-### Novel problems
+### Novel problems: ARC-AGI
 
 **ARC-AGI** ([overview](https://arcprize.org/arc-agi)) presents grid puzzles where the model must work out a rule from a few examples and apply it. The puzzles are easy for people and are designed so that memorising past puzzles does not help. It rests on the idea that intelligence is the ability to learn new skills, not the number of skills already acquired. As models improved on the first version, harder versions followed; the series is now on its third. [What is AGI?](/guides/what-is-agi) explains the thinking behind it.
 
-### Human preference
+### Human preference: arena rankings
 
 **Arena rankings** come from people, not an answer key. A user asks a question, gets answers from two unnamed models and votes for the better one; many thousands of votes produce a rating for each model. The method is described in the [Chatbot Arena paper](https://arxiv.org/abs/2403.04132). It captures what people prefer, including tone and formatting, which is not the same as what is correct.
 
