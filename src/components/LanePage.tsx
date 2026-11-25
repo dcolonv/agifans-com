@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { FeedList, RefreshLine } from "@/components/Feed";
+import { GuideLinks } from "@/components/GuideLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { LaneTabs } from "@/components/LaneTabs";
-import { PageHeader, SectionTitle, Wide } from "@/components/Page";
+import { PageHeader, Panel, SectionTitle, Wide } from "@/components/Page";
 import { laneById, type LaneId } from "@/data/lanes";
 import { sources } from "@/data/sources";
+import { topicById } from "@/data/topics";
 import { getFeed } from "@/lib/feed";
 import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
 import { laneItems } from "@/lib/select";
@@ -24,7 +26,12 @@ export async function LanePage({ id }: { id: LaneId }) {
 
   return (
     <Wide>
-      <JsonLd data={[collectionLd(lane.title, lane.description, `/${lane.id}`), breadcrumbLd([[lane.name, `/${lane.id}`]])]} />
+      <JsonLd
+        data={[
+          collectionLd(lane.title, lane.description, `/${lane.id}`, { dateModified: feed.fetchedAt }),
+          breadcrumbLd([[lane.name, `/${lane.id}`]]),
+        ]}
+      />
       <PageHeader
         kicker={`${lane.name} lane`}
         title={lane.title}
@@ -79,6 +86,27 @@ export async function LanePage({ id }: { id: LaneId }) {
           .
         </p>
       </section>
+
+      <div className="mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
+        <GuideLinks slugs={lane.guides} title="Guides for reading this lane" />
+        <Panel title="The same news, sorted another way">
+          <ul className="space-y-2.5 text-[0.9375rem]">
+            {lane.topics.map((id) => (
+              <li key={id}>
+                <Link href={`/topics/${id}`} className="text-link">
+                  {topicById[id].title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/labs" className="text-link">
+                News by lab
+              </Link>
+              <span className="text-muted">: one company at a time</span>
+            </li>
+          </ul>
+        </Panel>
+      </div>
     </Wide>
   );
 }

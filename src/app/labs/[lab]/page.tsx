@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Faq } from "@/components/Faq";
 import { FeedList, RefreshLine } from "@/components/Feed";
 import { GuideLinks } from "@/components/GuideLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Panel, SectionTitle, Wide } from "@/components/Page";
-import { labById, labs } from "@/data/labs";
+import { labById, labs, type Lab } from "@/data/labs";
+import { sources } from "@/data/sources";
 import { getFeed } from "@/lib/feed";
-import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
+import { breadcrumbLd, collectionLd, faqLd, pageMeta, type FaqItem } from "@/lib/seo";
 import { labItems } from "@/lib/select";
 
 // Every lab is listed in generateStaticParams and unknown slugs are rewritten to a
@@ -23,6 +25,33 @@ export async function generateMetadata({ params }: PageProps<"/labs/[lab]">) {
   return pageMeta({ title: lab.title, description: lab.description, path: `/labs/${lab.id}` });
 }
 
+/**
+ * The two questions people bring to a lab page, answered from the same data the
+ * page is built from: the lab's entry in labs.ts and its feeds in sources.ts.
+ */
+function labFaq(lab: Lab): FaqItem[] {
+  const ownSources = sources.filter((s) => s.lab === lab.id);
+  const officialFeeds = ownSources.filter((s) => s.kind === "rss" && !s.generated);
+  const addresses =
+    officialFeeds.length > 0
+      ? ` Feed ${officialFeeds.length === 1 ? "address" : "addresses"}: ${officialFeeds.map((s) => `${s.name}, ${s.feed}`).join("; ")}.`
+      : "";
+  const coverage = `headlines from every other source whose title or summary names ${lab.name} or one of its products, from the last 30 days`;
+  return [
+    {
+      q: `Does ${lab.name} have an RSS feed?`,
+      a: `${lab.howWeFollow}${addresses}`,
+    },
+    {
+      q: `What counts as ${lab.name} news on this page?`,
+      a:
+        ownSources.length > 0
+          ? `Two kinds of item: posts from ${lab.name}’s own feeds, listed first, and ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`
+          : `Coverage only: ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`,
+    },
+  ];
+}
+
 export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
   const lab = labById[(await params).lab];
   if (!lab) notFound();
@@ -30,16 +59,21 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
   const feed = await getFeed();
   const { own, coverage } = labItems(feed.items, lab.id);
   const others = labs.filter((l) => l.id !== lab.id);
+  const faq = labFaq(lab);
 
   return (
     <Wide>
       <JsonLd
         data={[
-          collectionLd(lab.title, lab.description, `/labs/${lab.id}`),
+          collectionLd(lab.title, lab.description, `/labs/${lab.id}`, {
+            dateModified: feed.fetchedAt,
+            about: { "@type": "Organization", name: lab.name },
+          }),
           breadcrumbLd([
             ["Labs", "/labs"],
             [lab.name, `/labs/${lab.id}`],
           ]),
+          faqLd(faq),
         ]}
       />
       <PageHeader
@@ -75,6 +109,25 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
               emptyText={`Nothing mentioning ${lab.name} in the last 30 days.`}
             />
           </section>
+
+          <Faq
+            id="questions"
+            title={`Questions about this page`}
+            items={faq}
+            after={
+              <>
+                Every feed address this site reads is on the{" "}
+                <Link href="/sources" className="text-link">
+                  sources page
+                </Link>
+                , and the working feeds of other labs are in{" "}
+                <Link href="/guides/ai-news-rss-feeds" className="text-link">
+                  AI news RSS feeds that work
+                </Link>
+                .
+              </>
+            }
+          />
         </div>
 
         <aside aria-label={`About ${lab.name}`} className="space-y-5">

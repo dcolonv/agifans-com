@@ -19,6 +19,10 @@ export type Lane = {
   weigh: string;
   /** Whether the source's own summary is shown on lane, lab and topic pages. */
   showExcerpts: boolean;
+  /** Slugs of the guides that help a reader with this lane; linked from the lane page. */
+  guides: string[];
+  /** Ids of the topic pages closest to this lane; linked from the lane page. */
+  topics: string[];
 };
 
 export const lanes: Lane[] = [
@@ -34,6 +38,8 @@ export const lanes: Lane[] = [
     ],
     weigh: "Primary source for what was announced. Not a neutral judge of how good it is.",
     showExcerpts: true,
+    guides: ["how-to-read-a-model-release", "what-is-agi"],
+    topics: ["models", "agents"],
   },
   {
     id: "research",
@@ -47,6 +53,8 @@ export const lanes: Lane[] = [
     ],
     weigh: "Closest to the evidence. One paper is a data point, not a conclusion.",
     showExcerpts: true,
+    guides: ["ai-benchmarks-explained", "ai-safety-vocabulary"],
+    topics: ["safety", "models"],
   },
   {
     id: "press",
@@ -60,6 +68,8 @@ export const lanes: Lane[] = [
     ],
     weigh: "Independent of the labs, and the main source for business and policy news. Check the lab’s own post for technical detail.",
     showExcerpts: false,
+    guides: ["how-to-follow-ai-news", "how-to-read-a-model-release"],
+    topics: ["business", "policy"],
   },
   {
     id: "analysis",
@@ -73,11 +83,13 @@ export const lanes: Lane[] = [
     ],
     weigh: "Informed opinion. Each writer has a known point of view; read across them.",
     showExcerpts: true,
+    guides: ["how-to-follow-ai-news", "learn-how-llms-work"],
+    topics: ["safety", "policy"],
   },
   {
     id: "releases",
     name: "Releases",
-    title: "Open-source AI releases",
+    title: "Open-source AI tool releases",
     description:
       "New versions of the open-source tools people use to run and build with LLMs: Ollama, Transformers, vLLM, Open WebUI, MLX, LangChain, coding agents and more.",
     intro: [
@@ -86,6 +98,8 @@ export const lanes: Lane[] = [
     ],
     weigh: "Facts about software that shipped. The headline is the version; the detail is on GitHub.",
     showExcerpts: false,
+    guides: ["run-an-llm-locally", "open-weights-vs-open-source"],
+    topics: ["open-source", "agents"],
   },
   {
     id: "community",
@@ -99,6 +113,8 @@ export const lanes: Lane[] = [
     ],
     weigh: "A popularity signal from one community. Good for discovery, not for verification.",
     showExcerpts: false,
+    guides: ["ai-news-rss-feeds", "how-to-follow-ai-news"],
+    topics: ["agents", "open-source"],
   },
 ];
 

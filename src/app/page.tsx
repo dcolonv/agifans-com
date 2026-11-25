@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
+import { Faq } from "@/components/Faq";
 import { FeedList, RefreshLine } from "@/components/Feed";
 import { JsonLd } from "@/components/JsonLd";
 import { LaneTabs } from "@/components/LaneTabs";
@@ -8,16 +9,37 @@ import { Sidebar } from "@/components/Sidebar";
 import { SponsorRow } from "@/components/SponsorRow";
 import { sources } from "@/data/sources";
 import { getFeed } from "@/lib/feed";
-import { pageMeta } from "@/lib/seo";
+import { faqLd, handMeta, organizationLd, websiteLd, type FaqItem } from "@/lib/seo";
 import { frontPage } from "@/lib/select";
-import { absoluteUrl, site } from "@/site.config";
+import { site } from "@/site.config";
 
-export const metadata = pageMeta({
-  title: `${site.name}: AI and LLM news, every lab in one feed`,
-  absoluteTitle: true,
-  description: site.description,
-  path: "/",
-});
+export const metadata = handMeta("/");
+
+const feedCount = sources.filter((s) => s.kind === "rss").length;
+
+/** What the site is, in the words a visitor or an answer engine would ask. Shown at the foot of the page and as FAQPage data. */
+const ABOUT: FaqItem[] = [
+  {
+    q: `What is ${site.name}?`,
+    a: `${site.name} is a text-only front page for AI news. It gathers headlines from ${sources.length} sources (the AI labs’ own blogs, the technology press, research groups, independent writers, open-source release notes and Hacker News) into one feed, newest first, and links every headline to the original article. There are no accounts and nothing is ranked by popularity.`,
+  },
+  {
+    q: "How often is the feed updated?",
+    a: "About once an hour. Every feed page shows when it was last refreshed and how many sources answered. The front page covers the last seven days; lane, lab and topic pages go back 30 days.",
+  },
+  {
+    q: "Where do the headlines come from?",
+    a: `From ${feedCount} public RSS and Atom feeds and the public Hacker News search API. Sources are added by hand, after their feed has been fetched and read. What they publish then appears automatically, sorted by time.`,
+  },
+  {
+    q: `Does ${site.name} write or summarise the news?`,
+    a: "No. Headlines appear as their publishers wrote them, and article text is never copied, rewritten or summarised, with or without AI. The site’s own writing is the guides and the glossary, where each specific claim links to its source.",
+  },
+  {
+    q: `Who runs ${site.name}?`,
+    a: `${site.name} is run by ${site.publisherName || "an independent publisher"}. It is not affiliated with, funded by or endorsed by any AI lab, company or publication that appears on it.`,
+  },
+];
 
 export default async function HomePage() {
   const feed = await getFeed();
@@ -25,26 +47,7 @@ export default async function HomePage() {
 
   return (
     <Wide>
-      <JsonLd
-        data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: site.name,
-            url: absoluteUrl("/"),
-            description: site.description,
-            inLanguage: site.language,
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: site.name,
-            url: absoluteUrl("/"),
-            logo: absoluteUrl("/icon.svg"),
-            email: site.contactEmail,
-          },
-        ]}
-      />
+      <JsonLd data={[websiteLd(), organizationLd(), faqLd(ABOUT)]} />
 
       <header className="pt-7 pb-5">
         <h1 className="font-serif text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-[2.25rem]">
@@ -88,6 +91,31 @@ export default async function HomePage() {
             </Link>
             .
           </p>
+
+          <div className="mt-14">
+            <Faq
+              id="about-this-site"
+              title={`About ${site.name}`}
+              items={ABOUT}
+              after={
+                <>
+                  More on{" "}
+                  <Link href="/how-it-works" className="text-link">
+                    how the feed is put together
+                  </Link>
+                  , the{" "}
+                  <Link href="/sources" className="text-link">
+                    full list of sources
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/about" className="text-link">
+                    who is behind the site
+                  </Link>
+                  .
+                </>
+              }
+            />
+          </div>
         </div>
         <div className="lg:pt-4">
           <Sidebar items={items} />
