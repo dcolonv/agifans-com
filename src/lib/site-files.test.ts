@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { aiCrawlers, robotsRules } from "@/data/crawlers";
 import { buildLlmsTxt } from "@/lib/llms";
 import { HAND_PAGES, sitePages } from "@/lib/pages";
 import { absoluteUrl, site } from "@/site.config";
 
 /**
- * The machine-readable files: the page list behind the sitemap and /llms.txt.
+ * The machine-readable files: the page list behind the sitemap and /llms.txt,
+ * and the crawler rules behind /robots.txt.
  */
 
 const pages = sitePages();
@@ -79,5 +81,40 @@ describe("llms.txt", () => {
     const linked = [...llms.matchAll(/\]\((https?:[^)]+)\)/g)].map((m) => m[1]);
     expect(linked.length).toBe(known.size);
     for (const url of linked) expect(known.has(url), url).toBe(true);
+  });
+});
+
+describe("robots rules", () => {
+  const closed = ["/not-found-page"];
+
+  it("allows every crawler when training crawlers are allowed", () => {
+    const rules = robotsRules({ allowAiTraining: true, closedPaths: closed });
+    expect(rules[0].userAgent).toBe("*");
+    for (const rule of rules) {
+      expect(rule.allow).toBe("/");
+      // A named group replaces the * group for that crawler, so each one repeats the closed paths.
+      expect(rule.disallow).toEqual(closed);
+    }
+  });
+
+  it("names each AI crawler in exactly one group", () => {
+    const rules = robotsRules({ allowAiTraining: true, closedPaths: closed });
+    const named = rules.flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : [])).sort();
+    expect(named).toEqual(aiCrawlers.map((c) => c.token).sort());
+  });
+
+  it("closes only the training crawlers when the switch is off", () => {
+    const rules = robotsRules({ allowAiTraining: false, closedPaths: closed });
+    const training = aiCrawlers.filter((c) => c.purpose === "training").map((c) => c.token);
+    const blocked = rules.filter((r) => r.disallow === "/");
+    expect(blocked.length).toBe(1);
+    expect(blocked[0].userAgent).toEqual(training);
+    for (const token of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]) {
+      expect(training).not.toContain(token);
+    }
+  });
+
+  it("ships with training crawlers allowed", () => {
+    expect(site.allowAiTraining).toBe(true);
   });
 });

@@ -30,6 +30,13 @@ export const site = {
   /** Sent when fetching source feeds. Generic on purpose; change it if a publisher asks to be able to identify the reader. */
   feedUserAgent: "Mozilla/5.0 (compatible; feed-reader/1.0)",
 
+  /**
+   * May crawlers that collect text for training AI models (GPTBot, ClaudeBot, Google-Extended) read the site?
+   * true allows them; false adds a Disallow for them to /robots.txt. AI search crawlers and assistants fetching
+   * a page for a user stay allowed either way. The list is in src/data/crawlers.ts; the trade-off is in docs/LAUNCH.md.
+   */
+  allowAiTraining: true,
+
   nav: [
     { label: "Feed", href: "/" },
     { label: "Labs", href: "/labs" },
