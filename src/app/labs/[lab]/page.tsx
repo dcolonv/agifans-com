@@ -49,7 +49,7 @@ function labFaq(lab: Lab): FaqItem[] {
       q: `What counts as ${lab.name} news on this page?`,
       a:
         ownSources.length > 0
-          ? `Two kinds of item: posts from ${lab.name}’s own feeds, listed first, and ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`
+          ? `Two kinds of item: ${lab.name}’s own posts, listed first, and ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`
           : `Coverage only: ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`,
     },
   ];
