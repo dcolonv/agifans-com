@@ -26,7 +26,7 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 ## Conventions
 
 - Files in `src/lib` and `src/data` that the command-line scripts import use relative imports with the `.ts` extension and `import type` for types, so plain Node can run them. Everything else uses the `@/` alias.
-- The feed is cached with `'use cache'` and the `feed` cache profile in `next.config.ts` (refresh about hourly). Do not add `export const revalidate` or `dynamic`; Cache Components is on and they fail the build.
+- The feed is cached with the `feed` cache profile in `next.config.ts` (refresh about hourly). The aggregation itself sits behind `'use cache: remote'` in `src/lib/feed.ts` so all pages share one read of the sources; keep it that way, because a read costs about two seconds of CPU and the free plan allows four hours a month. Do not add `export const revalidate` or `dynamic`; Cache Components is on and they fail the build.
 - Feed items show headline, source, time and link. Press and Community items never show an excerpt. Never store or republish article text.
 - Commercial links go through `<AffiliateLink id>` (or `[text](aff:id)` in a guide) and nowhere else.
 - Every page builds its metadata with `pageMeta()` from `src/lib/seo.ts` (hub and trust pages through `handMeta("/path")`, which reads `HAND_PAGES`) so it has its own canonical and the share image. A title that already contains the site name sets `absoluteTitle`, or the name is printed twice.

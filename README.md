@@ -47,7 +47,7 @@ Pushing to `main` deploys to Vercel.
 
 1. `src/lib/aggregate.ts` fetches every source in parallel (8 second timeout each, at most 1.5 MB per feed), and a source that fails is simply left out.
 2. Entries are cleaned, checked against the source's allowed link hosts, filtered for AI terms where the source is a general publication, tagged with topics and labs by keyword rules, and de-duplicated. Hacker News stories that match an existing item are folded into it.
-3. `src/lib/feed.ts` caches the result for about an hour (`'use cache'` with the `feed` profile in `next.config.ts`). Every feed page is prerendered and refreshed in the background.
+3. `src/lib/feed.ts` caches the result for about an hour (the `feed` profile in `next.config.ts`). The aggregation is held once for all pages in the remote cache (`'use cache: remote'`), so the sources are read at most once an hour however many pages refresh. Every feed page is prerendered and refreshed in the background.
 4. The site shows headline, source, time and link. Official, Research and Analysis items may show up to 200 characters of the publisher's own summary. Article text is never stored or shown.
 
 ## Stack

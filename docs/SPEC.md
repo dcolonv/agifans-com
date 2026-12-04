@@ -63,7 +63,7 @@ The feed.
   - **Tag:** each item gets zero or more topics and labs by the keyword rules in `src/data/topics.ts` and `src/data/labs.ts`, matched against title and excerpt. An item from a lab's own source always carries that lab. Every Releases item carries the open-source topic.
   - **Window and caps:** items older than 30 days are dropped. The front page shows the newest 150 items from the last 7 days with at most 8 per source (3 for sources with a lower `cap`, such as release feeds). Lane, lab and topic pages show up to 100 items from the last 30 days, without the per-source cap on a lane page's own sources.
   - **Excerpts** are shown on Official, Research and Analysis items on lane, lab and topic pages. Press, Releases and Community items are always headline-only. The front page is headline-only throughout.
-  - **Refresh rule:** the aggregated result is cached for one hour (`'use cache'` with an hourly cache life). Pages are prerendered and revalidated in the background, so a visitor never waits on source feeds.
+  - **Refresh rule:** the aggregated result is cached for one hour (`'use cache: remote'` with an hourly cache life, one copy shared by all pages). Pages are prerendered and revalidated in the background, so a visitor never waits on source feeds.
 - **Outputs:** day headings ("Sunday, 22 November"; days are UTC), rows of headline, source name, lane label, time (UTC in the HTML, rewritten in the browser to a relative time such as "3h ago" with the local date as a tooltip), optional HN points link, optional excerpt. A line under the tabs says when the feed was last refreshed and how many sources answered.
 - **Edge cases:**
   - One source down: it drops out, the Sources page shows "no response at last refresh".
