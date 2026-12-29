@@ -85,3 +85,9 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] `docs/MONETIZATION.md`
 - [x] `docs/LAUNCH.md` with live URL, DNS records, what to do next, content roadmap
 - [x] Final commit pushed; Git-triggered deployment confirmed
+
+## M9 · MCP server (2026-12-29)
+- [x] `/mcp`: `get_ai_news` and `list_news_sources`, reading the cached feed; tests for both protocol generations
+- [x] `/connect` page; footer, side panel, sitemap and `/llms.txt` entries; Terms mention it
+- [x] Checked against a local production build with the official MCP client, Claude Code and `site_check.py`
+- [ ] Checked on agifans.com after deployment (LAUNCH.md, "Not measured yet")

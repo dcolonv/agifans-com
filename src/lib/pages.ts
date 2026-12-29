@@ -89,6 +89,14 @@ export const HAND_PAGES = {
       "Short, plain definitions of the AI terms that appear in the news: AGI, LLM, token, context window, RAG, MCP, open weights, quantization, alignment and more.",
     section: "reference",
   },
+  "/connect": {
+    title: "MCP server: AI news for your assistant or agent",
+    name: "Connect an AI assistant (MCP server)",
+    description:
+      "Give Claude, ChatGPT, Codex or any MCP client this AI news feed: a free, read-only MCP server with no account or key. The address, set-up steps and tools.",
+    section: "reference",
+    updated: "2026-12-29",
+  },
   "/about": {
     title: `About ${site.name}: an independent AI news feed`,
     absoluteTitle: true,
@@ -126,6 +134,7 @@ export const HAND_PAGES = {
     description:
       "The terms for using AGI Fans: what the site provides, who owns the headlines it links to, how you may use its feeds, and the limits of its responsibility.",
     section: "site",
+    updated: "2026-12-29",
   },
   "/disclosure": {
     title: `Disclosure: how ${site.name} makes money`,
@@ -195,6 +204,7 @@ export function sitePages(): SitePage[] {
       }),
     ),
     hand("/glossary"),
+    hand("/connect"),
     hand("/about"),
     hand("/how-it-works"),
     hand("/contact"),

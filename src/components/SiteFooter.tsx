@@ -20,6 +20,7 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "About", href: "/about" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Sources", href: "/sources" },
+      { label: "Connect an assistant", href: "/connect" },
       { label: "Advertise", href: "/advertise" },
       { label: "Contact", href: "/contact" },
     ],

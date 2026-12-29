@@ -85,6 +85,12 @@ export function Sidebar({ items }: { items: FeedItem[] }) {
             <span className="text-muted">for your own reader</span>
           </li>
           <li>
+            <Link href="/connect" className="text-link">
+              Connect your AI assistant
+            </Link>{" "}
+            <span className="text-muted">over MCP</span>
+          </li>
+          <li>
             <Link href="/sources" className="text-link">
               The full source list
             </Link>

@@ -47,6 +47,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    // The MCP server is public and has no login, so an agent running in a browser may call it from any site.
+    return [
+      {
+        source: "/mcp",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Access-Control-Allow-Methods", value: "POST, OPTIONS" },
+          { key: "Access-Control-Allow-Headers", value: "*" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return OLD_SITE_PATHS.map((source) => ({ source, destination: "/sierra-agi", permanent: true }));
   },

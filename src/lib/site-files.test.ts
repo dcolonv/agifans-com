@@ -17,6 +17,7 @@ const llms = buildLlmsTxt(pages, {
   publisher: "an independent publisher",
   sourceCount: 75,
   lanes: ["Official", "Research", "Press", "Analysis", "Releases", "Community"],
+  mcp: "https://agifans.com/mcp",
   abs: absoluteUrl,
 });
 
@@ -74,6 +75,11 @@ describe("llms.txt", () => {
       const target = `](${absoluteUrl(page.path)})`;
       expect(llms.split(target).length - 1, page.path).toBe(1);
     }
+  });
+
+  it("gives the MCP server's address as text, not as a link to open", () => {
+    expect(llms).toContain("`https://agifans.com/mcp`");
+    expect(llms).not.toContain("](https://agifans.com/mcp)");
   });
 
   it("links nothing that is not a page or one of the site's own files", () => {

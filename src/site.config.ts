@@ -46,6 +46,9 @@ export const site = {
     { label: "Sources", href: "/sources" },
   ],
 
+  /** The button at the end of the menu bar. */
+  navAction: { label: "Try with AI", href: "/connect" },
+
   monetization: {
     /** Amazon Associates tracking ID, e.g. "agifans-20". Adds ?tag= to Amazon links and shows Amazon's required statement. */
     amazonTag: "",

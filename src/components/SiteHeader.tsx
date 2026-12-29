@@ -2,7 +2,7 @@ import Link from "next/link";
 import { lanes } from "@/data/lanes";
 import { site } from "@/site.config";
 import { FanMark } from "./FanMark";
-import { NavLinks } from "./NavLinks";
+import { NavAction, NavLinks } from "./NavLinks";
 
 const feedPaths = lanes.map((lane) => `/${lane.id}`);
 
@@ -19,13 +19,17 @@ export function SiteHeader() {
           </Link>
           <p className="label hidden pb-1 text-muted sm:block">{site.tagline}</p>
         </div>
-        {/* The side padding is on the list, not the scrolling nav: padding on a scroll
-            container is not added after overflowing content, so the last link would
-            end flush against the screen edge. */}
-        <nav aria-label="Main" className="no-scrollbar -mx-4 overflow-x-auto border-y border-rule sm:mx-0">
-          <ul className="flex w-max gap-6 px-4 whitespace-nowrap sm:gap-8 sm:px-0">
-            <NavLinks items={site.nav} feedPaths={feedPaths} />
-          </ul>
+        {/* Only the links scroll sideways on a phone; the button stays in view beside them.
+            The side padding is on the list, not on the scrolling box: padding on a scroll
+            container is not added after overflowing content, so the last link would end
+            flush against the edge. */}
+        <nav aria-label="Main" className="-mx-4 flex items-center gap-3 border-y border-rule pr-4 sm:mx-0 sm:pr-0">
+          <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto">
+            <ul className="flex w-max gap-4 px-4 whitespace-nowrap sm:gap-8 sm:px-0">
+              <NavLinks items={site.nav} feedPaths={feedPaths} />
+            </ul>
+          </div>
+          <NavAction item={site.navAction} />
         </nav>
       </div>
     </header>

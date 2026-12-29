@@ -18,6 +18,8 @@ type Facts = {
   publisher: string;
   sourceCount: number;
   lanes: string[];
+  /** Address of the MCP server. */
+  mcp: string;
   /** Absolute URL for a path. */
   abs: (path: string) => string;
 };
@@ -50,6 +52,7 @@ export function buildLlmsTxt(pages: SitePage[], facts: Facts): string {
       "- The site's own writing is the guides and the glossary. Each specific claim in a guide links to a primary source, and each guide shows the date it was last updated.",
       "- The feed refreshes about once an hour. The front page covers the last seven days; lane, lab and topic pages cover the last 30 days.",
       '- Items are filed under labs and topics by keyword rules, not by a language model. The rules and the rest of the method are on the "How it works" page listed below.',
+      `- An assistant or agent can read the feed through the site's MCP server at \`${facts.mcp}\` (Streamable HTTP, read-only, no key). The "Connect an AI assistant" page listed below describes its tools.`,
       `- ${facts.name} is not affiliated with any AI lab or publication it lists.`,
     ].join("\n"),
   ];

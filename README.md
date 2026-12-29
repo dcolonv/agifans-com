@@ -50,9 +50,15 @@ Pushing to `main` deploys to Vercel.
 3. `src/lib/feed.ts` caches the result for about an hour (the `feed` profile in `next.config.ts`). The aggregation is held once for all pages in the remote cache (`'use cache: remote'`), so the sources are read at most once an hour however many pages refresh. Every feed page is prerendered and refreshed in the background.
 4. The site shows headline, source, time and link. Official, Research and Analysis items may show up to 200 characters of the publisher's own summary. Article text is never stored or shown.
 
+## For AI assistants
+
+`https://agifans.com/mcp` is a public, read-only MCP server with two tools, `get_ai_news` and `list_news_sources`. It reads the same cached feed as the pages. The tools are in `src/lib/mcp.ts`; set-up steps for people are at `/connect`.
+
+To try it locally: `pnpm dev`, then `claude mcp add --transport http agifans-local http://localhost:3000/mcp`.
+
 ## Stack
 
-Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, deployed on Vercel. Dependencies beyond the scaffold: `fast-xml-parser`, `gray-matter`, `react-markdown`, `remark-gfm`, `@vercel/analytics`, and `vitest` for tests. No database, no login, no paid services.
+Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, deployed on Vercel. Dependencies beyond the scaffold: `fast-xml-parser`, `gray-matter`, `react-markdown`, `remark-gfm`, `@vercel/analytics`, `@modelcontextprotocol/server`, `zod`, and `vitest` for tests. No database, no login, no paid services.
 
 Conventions for anyone (or any agent) working on the code are in [CLAUDE.md](CLAUDE.md).
 

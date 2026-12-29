@@ -19,6 +19,7 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 - `src/data/glossary.ts`, `affiliates.ts`, `sponsors.ts`: glossary terms, the only registry of commercial links, sponsor entries.
 - `src/lib/`: pure feed logic (`parse`, `text`, `url`, `tagging`, `aggregate`, `select`, `xml`) with tests in `feed-logic.test.ts`. `feed.ts` is the cached entry point pages use.
 - `src/lib/pages.ts`: the one list of every indexable page. `sitemap.xml` and `/llms.txt` (`src/lib/llms.ts`) are both generated from it, and hub and trust pages take their title and description from its `HAND_PAGES`. Tests in `site-files.test.ts`.
+- `src/lib/mcp.ts`: the MCP server (its tools, their schemas and the HTTP handler), served by `src/app/mcp/route.ts` and explained on `/connect`. Tests in `mcp.test.ts`. A tool must return items through `toNewsItem()`, never a raw `FeedItem`, because the feed holds press excerpts the site may not show. The endpoint's address appears as text, never as a link: it answers `POST` only.
 - `src/data/crawlers.ts`: the AI crawlers named in `/robots.txt`, with the vendor page each name was read from. `allowAiTraining` in `src/site.config.ts` decides whether the training crawlers stay allowed.
 - `content/guides/*.md`: guides. The file name is the slug. Frontmatter: title, description, summary, category, order, published, updated, affiliates, faq.
 - `src/app/`: routes. Each lane has a small route file that renders `components/LanePage`.

@@ -31,6 +31,8 @@ Every URL the site launches with.
 | `/guides/[slug]` | Guide | One article | static |
 | `/glossary` | Glossary | About 45 terms, each two or three sentences, linked to guides | static |
 | `/about` `/how-it-works` `/contact` `/privacy` `/terms` `/disclosure` | Trust pages | `/how-it-works` is the editorial policy: how the feed is assembled and tagged, how guides are written, corrections | static |
+| `/connect` | Connect an assistant | The MCP server's address, set-up steps for the common AI clients (each linked to the vendor's own page), the tools, and what to expect | static |
+| `/mcp` | MCP server | The feed as tools for AI assistants (section 3). Answers `POST` only; a browser that opens it is sent to `/connect` | on request, feed data cached 1 hour |
 | `/advertise` | Sponsorship | Audience, placements, contact | static |
 | `/sierra-agi` | Note on the old site | What agifans.com used to be and where that work lives now; target of the old-URL redirects | static |
 | `/feed.xml` | Combined RSS | The front page as an RSS 2.0 feed (headline, link, source) | generated, cached 1 hour |
@@ -38,9 +40,9 @@ Every URL the site launches with.
 | `/guides/feed.xml` | Guides RSS | The site's own articles | generated, static |
 | `/sitemap.xml` `/robots.txt` `/llms.txt` `/ads.txt` | Machine-readable | `sitemap.xml` and `llms.txt` (a plain-text summary of the site for AI assistants) are generated from one list of pages. `robots.txt` allows every crawler and names the AI ones. `ads.txt` answers 404 until an ad ID is set | generated |
 
-**Navigation:** Feed · Labs · Topics · Guides · Glossary · Sources. Feed pages add a row of lane tabs (All, Official, Press, Research, Analysis, Releases, Community) that scrolls sideways on a phone.
+**Navigation:** Feed · Labs · Topics · Guides · Glossary · Sources, and a “Try with AI” button to `/connect` that stays in view on a phone while the links scroll. Feed pages add a row of lane tabs (All, Official, Press, Research, Analysis, Releases, Community) that scrolls sideways on a phone.
 
-**Footer:** Feed (the lanes) · Learn (Guides, Glossary, Labs, Topics) · Site (About, How it works, Sources, Advertise, Contact) · Legal (Privacy, Terms, Disclosure) · feed links · a line stating that headlines belong to their publishers and that the site is independent of every lab.
+**Footer:** Feed (the lanes) · Learn (Guides, Glossary, Labs, Topics) · Site (About, How it works, Sources, Connect an assistant, Advertise, Contact) · Legal (Privacy, Terms, Disclosure) · feed links · a line stating that headlines belong to their publishers and that the site is independent of every lab.
 
 ## 3. The core feature
 
@@ -82,6 +84,7 @@ The feed.
   8. Merge: two entries titled "Introducing Gemma 4" from two Google sources with different URLs → one item (the earlier). A Hacker News story with 412 points whose URL equals an existing item's → no new item; the existing item shows "412 points on HN".
   9. Host check: an entry from the community-built Anthropic feed linking to `https://www.anthropic.com/news/x` is kept; one linking to `https://example.org/x` is dropped.
   10. Day grouping: items at `2026-11-22T01:00Z` and `2026-11-21T23:00Z` → two groups, `2026-11-22` then `2026-11-21`.
+- **For AI assistants:** an MCP server at `/mcp` (Streamable HTTP, stateless, no key) with two read-only tools. `get_ai_news` takes `lane`, `lab`, `own_posts`, `topic`, `source`, `query`, `since`, `limit` (25, at most 100) and `offset`; with no filter it returns the front page, with any filter every match from the last 30 days without the per-source cap. `own_posts` uses the same rule as "From the lab" on the lab pages. `list_news_sources` returns the source ids and whether each answered. Both read the same cached feed as the pages, and excerpts follow the same rule: never for Press, Releases or Community. Guides and glossary are not offered.
 - **State and sharing:** `?q=<filter text>` on feed pages. The last-visit time is kept in the browser's local storage (`agifans:lastSeen`) and never sent anywhere.
 
 ## 4. Data
@@ -158,7 +161,7 @@ Plus the glossary (about 45 terms), twelve lab profiles, seven topic description
 ## 8. Technical
 
 - **Stack:** Next.js (App Router, TypeScript, Tailwind) on Vercel, as scaffolded by `create-next-app`. Version-specific rules come from `node_modules/next/dist/docs/`.
-- **Dependencies beyond the scaffold:** `fast-xml-parser` (parses the feed entries), `gray-matter` (guide frontmatter), `react-markdown` and `remark-gfm` (render guides, with tables, into React so commercial links go through `AffiliateLink`), `@vercel/analytics`, `vitest` (tests).
+- **Dependencies beyond the scaffold:** `fast-xml-parser` (parses the feed entries), `gray-matter` (guide frontmatter), `react-markdown` and `remark-gfm` (render guides, with tables, into React so commercial links go through `AffiliateLink`), `@vercel/analytics`, `@modelcontextprotocol/server` (the MCP server) and `zod` (its input and output schemas), `vitest` (tests).
 - **Rendering and caching:** everything is prerendered. The aggregation function is the only thing that fetches; it is cached for an hour and shared by every feed page, the combined RSS and the Sources status. Guides, glossary and trust pages are fully static. In the browser: the headline filter, relative times, the "new since last visit" marker, the mobile menu.
 - **Tests:** URL canonicalisation, text cleaning and excerpts, RSS and Atom entry parsing from fixtures (CDATA, entities, missing dates, relative links), host check, AI filter, tagging rules, de-duplication and HN merge, caps and windows, day grouping, OPML and RSS output. The ten worked examples above are among them.
 - **No database, no login, no paid services, no secrets needed to build.**

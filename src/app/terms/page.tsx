@@ -38,8 +38,9 @@ export default function TermsPage() {
 
       <h2>Using the feeds</h2>
       <p>
-        The combined RSS feed and the OPML file of sources are there to be used: subscribe to them, import them into a feed reader, share them. The
-        list of sources is a set of public addresses and you are free to reuse it. Automated access is welcome at a reasonable rate; the data only
+        The combined RSS feed, the OPML file of sources and the <Link href="/connect">MCP server</Link> for AI assistants are there to be used:
+        subscribe to them, import them into a feed reader, connect an assistant, share them. The list of sources is a set of public addresses and
+        you are free to reuse it. Automated access is welcome at a reasonable rate; the data only
         changes about once an hour, so there is nothing to gain from asking more often.
       </p>
 
