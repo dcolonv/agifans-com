@@ -6,8 +6,10 @@ import { sources } from "@/data/sources";
 import { topics } from "@/data/topics";
 import type { FeedData, FeedItem } from "@/lib/aggregate";
 import type { Feed } from "@/lib/feed";
-import { DEFAULT_LIMIT, findNews, MAX_LIMIT, newsMcpHandler, toNewsItem } from "@/lib/mcp";
+import { DEFAULT_LIMIT, findNews, MAX_LIMIT, MCP_PATH, newsMcpHandler, toNewsItem } from "@/lib/mcp";
 import { frontPage, labItems } from "@/lib/select";
+import { absoluteUrl, site } from "@/site.config";
+import registryEntry from "../../server.json";
 
 /** The MCP server: which items a call returns, and the HTTP endpoint as a client sees it. */
 
@@ -254,6 +256,17 @@ describe("the endpoint", () => {
     const text = await response.text();
     expect(text).toContain(`"protocolVersion":"${LEGACY}"`);
     expect(text).toContain("Cite and link the publisher");
+  });
+
+  it("is what server.json, its entry in the public MCP registry, describes", async () => {
+    // The registry only accepts names under a domain the publisher controls, written backwards.
+    expect(registryEntry.name.split("/")[0]).toBe(site.domain.split(".").reverse().join("."));
+    expect(registryEntry.remotes).toEqual([{ type: "streamable-http", url: absoluteUrl(MCP_PATH) }]);
+    expect(registryEntry.websiteUrl).toBe(absoluteUrl("/connect"));
+    expect(registryEntry.description.length).toBeLessThanOrEqual(100);
+
+    const { result } = await rpc("server/discover");
+    expect(JSON.stringify(result)).toContain(`"version":"${registryEntry.version}"`);
   });
 
   it("does not open a stream for subscriptions", async () => {

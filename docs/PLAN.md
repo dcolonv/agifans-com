@@ -90,4 +90,7 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] `/mcp`: `get_ai_news` and `list_news_sources`, reading the cached feed; tests for both protocol generations
 - [x] `/connect` page; footer, side panel, sitemap and `/llms.txt` entries; Terms mention it
 - [x] Checked against a local production build with the official MCP client, Claude Code and `site_check.py`
-- [ ] Checked on agifans.com after deployment (LAUNCH.md, "Not measured yet")
+- [x] Checked on agifans.com after deployment with the official MCP client and Claude Code
+- [ ] Tried in claude.ai and ChatGPT (LAUNCH.md, "Not measured yet")
+- [x] Entry for the public MCP registry: `server.json` and the ownership file
+- [ ] Entry published (LAUNCH.md, section 9)

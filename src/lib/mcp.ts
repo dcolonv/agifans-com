@@ -184,6 +184,7 @@ function newsServer(loadFeed: () => Promise<Feed>): McpServer {
   // These lists change only with a deployment, so clients may keep them for an hour.
   const cacheable = { ttlMs: HOUR_MS, cacheScope: "public" as const };
   const server = new McpServer(
+    // The version is also in server.json, the entry in the public MCP registry. Change both together.
     { name: "agifans", title: site.name, version: "1.0.0", websiteUrl: absoluteUrl("/connect") },
     { instructions: INSTRUCTIONS, cacheHints: { "tools/list": cacheable, "server/discover": cacheable } },
   );

@@ -168,7 +168,7 @@ All nine are allowed, and nothing else is blocked either. Whether to keep the tr
 
 A new site has no data for most of what an audit asks. These are not passes; they are tasks for after DNS is pointed and the changes are deployed.
 
-- [ ] **The MCP server on the real domain** (added 2026-12-29, tested only against a local production build). After the deployment: `claude mcp add --transport http agifans https://agifans.com/mcp`, ask for today's AI news, and check that the refresh time matches the front page's. Then add the address in claude.ai and in ChatGPT, which need a public address and so could not be tried before; correct the steps on `/connect` if a screen differs.
+- [ ] **The MCP server in claude.ai and ChatGPT.** Add `https://agifans.com/mcp` in each, following `/connect`, and correct the steps there if a screen differs. Both need your login. On 2026-12-29 the live server was checked with Claude Code and the official MCP client only.
 - [ ] **Deploy, then repeat the checks on agifans.com:** `python3 <skill-dir>/scripts/site_check.py https://agifans.com --external`, and Lighthouse's SEO category on the front page and one guide.
 - [ ] **Crawler access on the real domain.** `curl -s -o /dev/null -w '%{http_code}\n' -A "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)" https://agifans.com/` should print 200. All nine names got 200 and the full HTML on the `vercel.app` address on 2026-11-25. That test fakes the name from one machine; it cannot see a rule that checks where a crawler comes from. If Vercel's firewall or bot protection is ever switched on for the project, check that it does not block these crawlers, because a firewall overrides `robots.txt`.
 - [ ] **Google Search Console** (after adding the site, section 4): submit the sitemap, then request indexing once for the front page and three or four guides. Asking again does not speed it up.
@@ -230,3 +230,28 @@ Also: grow the glossary toward 100 terms, and add labs (Perplexity, Cohere, Alib
 - **Shared feed cache** with `'use cache: remote'`, if traffic makes per-page refreshes wasteful.
 - **Consent banner**, required before ads are shown to visitors in the EU, UK or Switzerland.
 - **A light/dark switch.** The site follows the system setting today.
+
+## 9. Listing in the MCP registry
+
+The public registry (https://registry.modelcontextprotocol.io) is where some AI apps and directories look for MCP servers. The entry is ready in `server.json`; **it has not been published**.
+
+- **The name `com.agifans/ai-news` is proven through the domain.** `public/.well-known/mcp-registry-auth` holds the public half of a key; the private half is on the Mac that made it, in `~/.config/mcp-publisher/agifans.com.pem`. Never commit that one. If it is lost, make a new pair and replace the public file.
+- **Publishing cannot be undone.** A published version cannot be edited, its text is released into the public domain (CC0), and a deleted entry is hidden from the default list but can still be read through the registry's API.
+- **The entry does not link the GitHub repository**, because the site does not either. To add it: `"repository": { "url": "https://github.com/dcolonv/agifans-com", "source": "github" }`.
+
+To publish, from the repository, once the public key file is live on agifans.com (if the login answers 401 although the first command below prints 200, check whether Vercel's firewall or bot protection turns away requests from Google Cloud, where the registry runs):
+
+```bash
+brew install mcp-publisher
+
+# has to print the "v=MCPv1; ..." line, then 200
+curl -s -w '%{http_code}\n' -H 'Accept: text/plain' -A 'mcp-registry/1.0' https://agifans.com/.well-known/mcp-registry-auth
+
+# the login lasts five minutes
+MCP_PRIVATE_KEY="$(openssl pkey -in ~/.config/mcp-publisher/agifans.com.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n')" \
+  mcp-publisher login http --domain agifans.com
+mcp-publisher validate server.json --online
+mcp-publisher publish server.json
+```
+
+To change the entry later, raise `version` in `server.json` and in `src/lib/mcp.ts` (a test compares them), deploy, then log in and publish again.

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.agifans/ai-news",
+  "title": "AGI Fans: AI news",
+  "description": "Latest AI and LLM headlines from labs, press and researchers. Filter by lab or topic. No key needed.",
+  "version": "1.0.0",
+  "websiteUrl": "https://agifans.com/connect",
+  "icons": [
+    { "src": "https://agifans.com/apple-icon", "mimeType": "image/png", "sizes": ["180x180"] },
+    { "src": "https://agifans.com/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://agifans.com/mcp" }
+  ]
+}
