@@ -2,7 +2,7 @@
 
 **https://agifans.com** · Every AI lab, one feed.
 
-An hourly AI and LLM news feed. It gathers what the labs publish themselves, what the press reports, new research, independent analysis, open-source releases and what developers are discussing, from 75 sources, and links every headline straight to the original. Around the feed: a page per lab, topic pages, a glossary and 13 plain-language guides.
+An hourly AI and LLM news feed. It gathers what the labs publish themselves, what the press reports, new research, independent analysis, open-source releases, new models from Chinese labs and what developers are discussing, from 91 sources, and links every headline straight to the original. Around the feed: a page per lab, topic pages, a glossary and 13 plain-language guides.
 
 - Why it exists and what else was considered: [docs/IDEA.md](docs/IDEA.md)
 - Exactly what was built: [docs/SPEC.md](docs/SPEC.md)

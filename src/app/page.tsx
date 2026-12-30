@@ -21,7 +21,7 @@ const feedCount = sources.filter((s) => s.kind === "rss").length;
 const ABOUT: FaqItem[] = [
   {
     q: `What is ${site.name}?`,
-    a: `${site.name} is a text-only front page for AI news. It gathers headlines from ${sources.length} sources (the AI labs’ own blogs, the technology press, research groups, independent writers, open-source release notes and Hacker News) into one feed, newest first, and links every headline to the original article. There are no accounts and nothing is ranked by popularity.`,
+    a: `${site.name} is a text-only front page for AI news. It gathers headlines from ${sources.length} sources (the AI labs’ own blogs, the technology press, research groups, independent writers, open-source release notes, new models on Hugging Face and Hacker News) into one feed, newest first, and links every headline to the original article. There are no accounts and nothing is ranked by popularity.`,
   },
   {
     q: "How often is the feed updated?",
@@ -29,7 +29,7 @@ const ABOUT: FaqItem[] = [
   },
   {
     q: "Where do the headlines come from?",
-    a: `From ${feedCount} public RSS and Atom feeds and the public Hacker News search API. Sources are added by hand, after their feed has been fetched and read. What they publish then appears automatically, sorted by time.`,
+    a: `From ${feedCount} public RSS and Atom feeds, and from the public APIs of Hugging Face and Hacker News. Sources are added by hand, after they have been fetched and read. What they publish then appears automatically, sorted by time.`,
   },
   {
     q: `Does ${site.name} write or summarise the news?`,

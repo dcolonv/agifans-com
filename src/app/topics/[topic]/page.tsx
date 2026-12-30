@@ -4,11 +4,11 @@ import { AdSlot } from "@/components/AdSlot";
 import { FeedList, RefreshLine } from "@/components/Feed";
 import { GuideLinks } from "@/components/GuideLinks";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHeader, Panel, Wide } from "@/components/Page";
+import { PageHeader, Panel, SectionTitle, Wide } from "@/components/Page";
 import { topicById, topics } from "@/data/topics";
 import { getFeed } from "@/lib/feed";
 import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
-import { topicItems } from "@/lib/select";
+import { topicItems, topicModelsAndNews } from "@/lib/select";
 
 // Every topic is listed in generateStaticParams and unknown slugs are rewritten to a
 // 404 in next.config.ts, so waiting on `params` here never blocks a visitor.
@@ -29,7 +29,9 @@ export default async function TopicPage({ params }: PageProps<"/topics/[topic]">
   if (!topic) notFound();
 
   const feed = await getFeed();
-  const items = topicItems(feed.items, topic.id);
+  const { models, news } = topic.modelsFirst
+    ? topicModelsAndNews(feed.items, topic.id)
+    : { models: [], news: topicItems(feed.items, topic.id) };
   const others = topics.filter((t) => t.id !== topic.id);
 
   return (
@@ -54,10 +56,27 @@ export default async function TopicPage({ params }: PageProps<"/topics/[topic]">
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0">
           <RefreshLine feed={feed} />
+          {topic.modelsFirst ? (
+            <>
+              <section aria-labelledby="models" className="mt-6 mb-12">
+                <SectionTitle id="models">New models</SectionTitle>
+                <p className="mt-1 text-[0.9375rem] text-muted">Published by the labs on Hugging Face in the last 30 days, newest first.</p>
+                <FeedList
+                  feed={feed}
+                  items={models}
+                  tools={false}
+                  headingLevel={3}
+                  emptyText="No new models from these labs in the last 30 days."
+                />
+              </section>
+              <SectionTitle id="headlines">Headlines</SectionTitle>
+            </>
+          ) : null}
           <FeedList
             feed={feed}
-            items={items}
+            items={news}
             excerpts
+            headingLevel={topic.modelsFirst ? 3 : 2}
             midSlot={<AdSlot name="feed-mid" />}
             emptyText="Nothing under this topic in the last 30 days."
           />
@@ -73,6 +92,21 @@ export default async function TopicPage({ params }: PageProps<"/topics/[topic]">
               </Link>
             </p>
           </Panel>
+
+          {topic.launchLists ? (
+            <Panel title="Launch dates from the labs">
+              <ul className="space-y-3">
+                {topic.launchLists.map((list) => (
+                  <li key={list.url}>
+                    <a href={list.url} target="_blank" rel="noopener" className="text-link text-[0.9375rem]">
+                      {list.name}
+                    </a>
+                    <p className="mt-0.5 text-sm leading-snug text-muted">{list.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          ) : null}
 
           <GuideLinks slugs={topic.guides} />
 

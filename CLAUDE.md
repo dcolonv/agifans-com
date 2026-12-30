@@ -15,6 +15,7 @@ An hourly AI and LLM news feed with guides. What it is and why: `docs/IDEA.md`. 
 
 - `src/site.config.ts`: name, domain, contact, nav and every monetization ID. Empty ID means that stream is off. All absolute URLs come from `site.url`.
 - `src/data/sources.ts`: the feed sources. Add one, run `pnpm sources:check <id>`, then `pnpm snapshot`.
+  A source is an RSS/Atom feed (`kind: "rss"`), Hacker News (`"hn"`) or one organisation's models on Hugging Face (`"hf"`, added with the `hf()` helper). Text that says where items come from is on `/how-it-works`, `/sources` and the front page.
 - `src/data/lanes.ts`, `topics.ts`, `labs.ts`, `terms.ts`: lane texts, topic and lab keyword rules, the AI term list.
 - `src/data/glossary.ts`, `affiliates.ts`, `sponsors.ts`: glossary terms, the only registry of commercial links, sponsor entries.
 - `src/lib/`: pure feed logic (`parse`, `text`, `url`, `tagging`, `aggregate`, `select`, `xml`) with tests in `feed-logic.test.ts`. `feed.ts` is the cached entry point pages use.

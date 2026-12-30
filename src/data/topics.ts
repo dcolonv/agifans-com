@@ -6,7 +6,7 @@
  * `exact` patterns are case-sensitive, `loose` patterns are not. `allOf` lists
  * groups that must each match (used where one word alone is too vague).
  */
-export type TopicId = "models" | "agents" | "open-source" | "safety" | "policy" | "compute" | "business";
+export type TopicId = "models" | "chinese-ai" | "agents" | "open-source" | "safety" | "policy" | "compute" | "business";
 
 export type Topic = {
   id: TopicId;
@@ -19,6 +19,10 @@ export type Topic = {
   exact?: string[];
   loose?: string[];
   allOf?: string[][];
+  /** List the models read from Hugging Face on their own, above the headlines. */
+  modelsFirst?: boolean;
+  /** Pages where the companies list their launches themselves. Linked for the exact dates, never read by the feed. */
+  launchLists?: { name: string; url: string; note: string }[];
   /** Slugs of guides that explain this topic. */
   guides: string[];
 };
@@ -34,9 +38,9 @@ export const topics: Topic[] = [
       "Model launches are the heartbeat of AI news. This page collects announcements of new and updated models, the benchmark claims made for them, and the coverage and independent testing that follow in the days after.",
       "A launch post is written by the people selling the model. Before taking a headline number at face value, it helps to know what the benchmark measures and what the post leaves out.",
     ],
-    rule: "Tagged when a headline names a model family with a version (for example GPT-5, Claude 4, Gemini 3, Llama 4), mentions benchmarks, leaderboards, model cards or context windows, or pairs the word “model” or “LLM” with a release word such as launches, releases, introduces or unveils.",
+    rule: "Tagged when a headline names a model family with a version (for example GPT-5, Claude 4, Gemini 3, Qwen3 or GLM-5), mentions benchmarks, leaderboards, model cards or context windows, or pairs the word “model” or “LLM” with a release word such as launches, releases, introduces or unveils. New models on the Hugging Face pages this site reads are included.",
     exact: [
-      "(?:GPT|Claude|Gemini|Gemma|Llama|Qwen|Grok|Phi|Nova|Mistral|DeepSeek|Sonnet|Opus|Haiku|Codestral|Kimi|Veo|Sora|Imagen)[- ]?(?:\\d|[A-Z]\\d)",
+      "(?:GPT|Claude|Gemini|Gemma|Llama|Qwen|Grok|Phi|Nova|Mistral|DeepSeek|Sonnet|Opus|Haiku|Codestral|Kimi|GLM|MiniMax|Hunyuan|Hy|ERNIE|Doubao|MiMo|Veo|Sora|Imagen)[- ]?(?:\\d|[A-Z]\\d)",
     ],
     loose: ["benchmarks?", "leaderboards?", "model cards?", "system cards?", "context windows?", "state[- ]of[- ]the[- ]art"],
     allOf: [
@@ -58,6 +62,48 @@ export const topics: Topic[] = [
       ],
     ],
     guides: ["how-to-read-a-model-release", "ai-benchmarks-explained", "tokens-and-context-windows"],
+  },
+  {
+    id: "chinese-ai",
+    name: "Chinese AI models",
+    title: "Chinese AI models: launches and news",
+    description:
+      "New models from China’s AI labs as they come out: DeepSeek, Qwen, Kimi, GLM, MiniMax, Hunyuan, ERNIE and others, with press coverage and analysis.",
+    about: [
+      "What China’s AI labs are launching, and when. New open-weight models come from the labs’ own pages on Hugging Face, where they publish them. Models offered only through an app or an API are not there, so those show up through press coverage.",
+      "A model’s date is the day its Hugging Face page was created, which is not always launch day. We compared 21 models with the dates their labs give: 17 were within a week, and the other four ranged from 33 days early to 22 days late. A page created more than 30 days before launch is missed here, and the model then appears only in the headlines. Converted copies are left out, and a model is listed once 100 people have liked it.",
+    ],
+    rule: "Tagged when a headline names a Chinese lab or its models (DeepSeek, Alibaba and Qwen, Moonshot AI and Kimi, Z.ai or Zhipu and GLM, MiniMax, Tencent and Hunyuan, ByteDance, Doubao and Seedance, Baidu and ERNIE, StepFun, Xiaomi’s MiMo, SenseTime), or says “Chinese” next to AI, models or labs. Every model read from a Chinese lab’s Hugging Face page is included.",
+    exact: [
+      "Qwen[\\w.]*",
+      "Alibaba",
+      "Moonshot AI",
+      "Kimi K\\d[\\w.]*",
+      "Zhipu",
+      "Z\\.ai",
+      "GLM[- ]?\\d[\\w.]*",
+      "MiniMax",
+      "Tencent",
+      "Hunyuan",
+      "ByteDance",
+      "Doubao",
+      "Seedance",
+      "Baidu",
+      "ERNIE",
+      "StepFun",
+      "MiMo",
+      "SenseTime",
+      "SenseNova",
+    ],
+    modelsFirst: true,
+    launchLists: [
+      { name: "Kimi: research blog", url: "https://www.kimi.com/en/blog/", note: "Moonshot AI’s models, each with its launch day." },
+      { name: "Kimi: platform changelog", url: "https://platform.kimi.ai/docs/platform-changelog", note: "Models and API changes, by month." },
+      { name: "MiniMax: model releases", url: "https://platform.minimax.io/docs/release-notes/models", note: "Text, video, image and audio models, by date." },
+      { name: "DeepSeek: change log", url: "https://api-docs.deepseek.com/updates/", note: "Model and API updates, by date." },
+    ],
+    loose: ["deepseek", "chinese (?:AI|LLMs?|models?|labs?|open[- ](?:weights?|source|models?))"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release", "run-an-llm-locally"],
   },
   {
     id: "agents",

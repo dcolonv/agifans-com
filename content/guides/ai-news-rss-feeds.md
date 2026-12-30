@@ -5,7 +5,7 @@ summary: "Feed addresses that work, the labs that publish none and what to do ab
 category: "Start here"
 order: 4
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-12-30
 faq:
   - q: "Does Anthropic have an RSS feed?"
     a: "Not an official one. When checked on 22 November 2026, the usual feed addresses on anthropic.com returned “not found”. A community project generates feeds from Anthropic’s news, research and engineering pages, and Anthropic’s GitHub repositories have release feeds."
@@ -88,7 +88,7 @@ If you have never used one: install it, import the OPML file, and delete what yo
 
 1. Download [agifans-sources.opml](/sources.opml).
 2. In your reader, find **Import** (usually under settings or the File menu) and choose the file.
-3. The feeds arrive in six folders matching this site's lanes: Official, Research, Press, Analysis, Releases and Community. Hacker News is read through an API, not a feed, so it is not in the file; use the hnrss address above instead.
+3. The feeds arrive in six folders matching this site's lanes: Official, Research, Press, Analysis, Releases and Community. Hacker News and the new models on Hugging Face are read through an API, not a feed, so they are not in the file; for Hacker News, use the hnrss address above instead.
 4. Prune. Seventy-odd feeds is a lot. Keep the labs you care about, two or three press outlets and a handful of writers.
 
 ## Keeping a feed list healthy

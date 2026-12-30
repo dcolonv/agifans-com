@@ -212,17 +212,17 @@ export const labs: Lab[] = [
     name: "DeepSeek",
     title: "DeepSeek news",
     description:
-      "DeepSeek news in one place: press coverage and analysis of the Chinese lab’s open-weight models. Refreshed hourly.",
+      "DeepSeek news in one place: the Chinese lab’s new open-weight models next to press coverage and analysis of them. Refreshed hourly.",
     profile: [
       "DeepSeek is a Chinese AI lab based in Hangzhou. Its open-weight models, in particular the R1 reasoning model released in January 2025, drew worldwide attention for strong results at low cost.",
       "It matters to the wider story for two reasons. Its releases showed that a lab outside the United States could match much of what the leading closed models did, which sharpened the argument over export controls on AI chips. And because its weights are free to download under a permissive licence, they are widely used as a base for other people’s models and for running AI locally.",
-      "DeepSeek publishes weights on Hugging Face and code on GitHub rather than running a news blog, so the items here are coverage from other sources.",
+      "DeepSeek publishes weights on Hugging Face and code on GitHub rather than running a news blog, so its new models are listed here from its Hugging Face page, next to coverage from other sources.",
     ],
     publishes: [
       { label: "DeepSeek on Hugging Face", url: "https://huggingface.co/deepseek-ai" },
       { label: "DeepSeek on GitHub", url: "https://github.com/deepseek-ai" },
     ],
-    howWeFollow: "DeepSeek has no news feed, so this page lists coverage that mentions it.",
+    howWeFollow: "DeepSeek has no news feed. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
     loose: ["deepseek"],
     guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
   },

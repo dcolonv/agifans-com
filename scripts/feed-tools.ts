@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { sources } from "../src/data/sources.ts";
-import { aggregate, fetchHnHits, fetchRssEntries, normalizeEntries, normalizeHnHits } from "../src/lib/aggregate.ts";
+import { aggregate, fetchHfModels, fetchHnHits, fetchRssEntries, hfEntries, normalizeEntries, normalizeHnHits } from "../src/lib/aggregate.ts";
 import { site } from "../src/site.config.ts";
 
 const options = { userAgent: site.feedUserAgent, timeoutMs: 15000 };
@@ -28,13 +28,15 @@ async function check() {
           line = `ok    ${source.id.padEnd(28)} hits=${hits.length} kept=${items.length} oldestHit=${hits.at(-1)?.created_at?.slice(0, 10)}`;
           if (only) for (const i of items) console.log(`      ${i.published.slice(0, 16)} ${i.hn?.points} ${i.title}`);
         } else {
-          const raw = await fetchRssEntries(source, options);
+          const raw = source.kind === "hf" ? hfEntries(await fetchHfModels(source, options)) : await fetchRssEntries(source, options);
           const items = normalizeEntries(source, raw, now);
           const withDate = raw.filter((r) => r.date).length;
           const withLink = raw.filter((r) => r.link).length;
           const excerpts = items.filter((i) => i.excerpt).length;
-          const flag = items.length === 0 ? "EMPTY" : "ok   ";
-          if (items.length === 0) failed++;
+          // A lab can go a month without a new model; a publication with nothing in a month has probably moved its feed.
+          const quiet = items.length === 0 && source.kind === "hf";
+          const flag = quiet ? "quiet" : items.length === 0 ? "EMPTY" : "ok   ";
+          if (items.length === 0 && !quiet) failed++;
           line = `${flag} ${source.id.padEnd(28)} raw=${String(raw.length).padStart(2)} dated=${String(withDate).padStart(2)} linked=${String(withLink).padStart(2)} kept=${String(items.length).padStart(2)} excerpts=${String(excerpts).padStart(2)} newest=${items[0]?.published.slice(0, 10) ?? "-"} | ${items[0]?.title.slice(0, 70) ?? raw[0]?.link ?? ""}`;
           if (only) {
             for (const i of items) console.log(`      ${i.published.slice(0, 16)} [${i.topics.join(",")}] {${i.labs.join(",")}} ${i.title}\n          ${i.url}\n          ${i.excerpt ?? "(no excerpt)"}`);

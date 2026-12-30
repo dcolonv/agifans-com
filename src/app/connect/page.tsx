@@ -137,7 +137,7 @@ export default function ConnectPage() {
                 <code>own_posts</code>
               </td>
               <td>
-                <code>true</code> for only the posts on a lab’s own site, without the coverage by others
+                <code>true</code> for only what a lab published itself, without the coverage by others
               </td>
             </tr>
             <tr>

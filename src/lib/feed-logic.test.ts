@@ -3,9 +3,9 @@ import type { Source } from "../data/sources.ts";
 import { sources } from "../data/sources.ts";
 import { isAiRelated } from "../data/terms.ts";
 import type { FeedItem } from "./aggregate.ts";
-import { mergeItems, normalizeEntries, normalizeHnHits, withPrefix } from "./aggregate.ts";
+import { HF_MIN_LIKES, hfEntries, mergeItems, normalizeEntries, normalizeHnHits, withPrefix } from "./aggregate.ts";
 import { extractBlocks, parseBlock, parseFeed, trimHeavyFields } from "./parse.ts";
-import { capPerSource, dayLabel, frontPage, groupByDay, labItems, laneItems, topicItems } from "./select.ts";
+import { capPerSource, dayLabel, frontPage, groupByDay, labItems, laneItems, topicItems, topicModelsAndNews } from "./select.ts";
 import { tagLabs, tagTopics } from "./tagging.ts";
 import { cleanText, cleanTitle, escapeXml, makeExcerpt, normalizeTitle, parseDate } from "./text.ts";
 import { canonicalUrl, hostAllowed, resolveUrl } from "./url.ts";
@@ -336,6 +336,65 @@ describe("select", () => {
   });
 });
 
+// ── New models from Hugging Face ────────────────────────────────────────────
+
+describe("Hugging Face models", () => {
+  const tencent = sources.find((s) => s.id === "hf-tencent")!;
+  const model = (name: string, likes = 500, createdAt = "2026-11-20T12:27:00.000Z") => ({ id: `tencent/${name}`, likes, createdAt });
+  const listed = (...models: ReturnType<typeof model>[]) => normalizeEntries(tencent, hfEntries(models), NOW);
+
+  it("lists a model under its maker's name, linked to its own page and filed as a Chinese model", () => {
+    const [item] = listed(model("Hy4.1-flash"));
+    expect(item).toMatchObject({
+      title: "Tencent Hy4.1-flash",
+      url: "https://huggingface.co/tencent/Hy4.1-flash",
+      published: "2026-11-20T12:27:00.000Z",
+      lane: "releases",
+    });
+    expect(item.topics).toEqual(expect.arrayContaining(["models", "chinese-ai", "open-source"]));
+    expect(new Set(item.topics).size).toBe(item.topics.length);
+  });
+
+  it("leaves out converted copies and models few people have liked", () => {
+    const copies = ["GGUF", "INT4", "FP8", "BF16", "AWQ", "GPTQ-Int8", "MLX-4bit", "Base", "DSpine2-b8"].map((v) => model(`Hy4.1-flash-${v}`));
+    expect(listed(...copies)).toEqual([]);
+    expect(listed(model("Hy4.1-flash", HF_MIN_LIKES - 1))).toEqual([]);
+    expect(listed(model("Hy4.1-flash", HF_MIN_LIKES))).toHaveLength(1);
+  });
+
+  it("are listed apart from the headlines on their topic page, without a cap", () => {
+    const models = listed(...["A", "B", "C", "D", "E", "F"].map((name) => model(`Hy4-${name}`)));
+    const headline = item({ topics: ["chinese-ai"], title: "Tencent releases Hy4" });
+    const split = topicModelsAndNews([...models, headline, item({ url: "https://example.com/b" })], "chinese-ai");
+    expect(split.models).toHaveLength(6);
+    expect(split.news).toEqual([headline]);
+  });
+
+  it("keeps real models whose names only resemble a converted copy", () => {
+    const names = ["Hy-MT3-30B-A3B", "Database-7B", "Step-5", "WeMM-Video-35BA3B"];
+    expect(listed(...names.map((name) => model(name)))).toHaveLength(names.length);
+  });
+});
+
+describe("names of Chinese models", () => {
+  it.each(["Zhipu's GLM-5.4 tops a coding leaderboard", "MiniMax M4 is out", "Kimi K3.2 Flash", "Qwen4 Max", "Tencent releases Hy4.1 flash model", "ERNIE 5.5"])(
+    "files %j as a Chinese model release",
+    (title) => {
+      expect(tagTopics(title)).toEqual(expect.arrayContaining(["models", "chinese-ai"]));
+    },
+  );
+
+  it.each(["Qwen4 is here", "GLM 5.4 on a laptop", "MiniMax M4", "Kimi K3 thinking"])("keeps %j from a general source", (title) => {
+    expect(isAiRelated(title)).toBe(true);
+  });
+
+  it("does not mistake other uses of the same words", () => {
+    expect(isAiRelated("Kimi Räikkönen returns to rallying")).toBe(false);
+    expect(tagTopics("Chinese New Year travel sets a record")).toEqual([]);
+    expect(tagTopics("OpenAI releases GPT-5.5")).not.toContain("chinese-ai");
+  });
+});
+
 // ── Source list sanity ──────────────────────────────────────────────────────
 
 describe("sources", () => {
@@ -347,7 +406,7 @@ describe("sources", () => {
       expect(() => new URL(s.site)).not.toThrow();
       expect(s.description.length).toBeGreaterThan(20);
       if (s.exclude) expect(() => new RegExp(s.exclude!, "i")).not.toThrow();
-      if (s.kind === "rss") expect(s.hosts.length).toBeGreaterThan(0);
+      if (s.kind !== "hn") expect(s.hosts.length).toBeGreaterThan(0);
     }
   });
 });

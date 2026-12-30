@@ -103,7 +103,7 @@ const newsInput = z.object({
     .boolean()
     .optional()
     .describe(
-      `Only posts from a lab's own site, not coverage by others: announcements, research and engineering. Combine with lab for one lab; the official lane is not the same, since companies there also write about each other. New versions of a lab's open-source tools are in the releases lane instead.${
+      `Only what a lab published itself, not coverage by others: announcements, research and engineering posts, and for DeepSeek its new models on Hugging Face. Combine with lab for one lab; the official lane is not the same, since companies there also write about each other. New versions of a lab's open-source tools are in the releases lane instead.${
         labsWithoutSource.length > 0 ? ` The feed has no source of its own for: ${labsWithoutSource.map((l) => l.id).join(", ")}.` : ""
       }`,
     ),
@@ -166,7 +166,7 @@ const sourcesOutput = z.object({
 });
 
 const INSTRUCTIONS = [
-  `${site.name} (${site.url}) gathers AI and LLM headlines from ${sources.length} sources: the AI labs themselves, the press, research groups, independent writers, open-source releases and Hacker News.`,
+  `${site.name} (${site.url}) gathers AI and LLM headlines from ${sources.length} sources: the AI labs themselves, the press, research groups, independent writers, open-source releases, new models from Chinese labs on Hugging Face, and Hacker News.`,
   "The feed covers the last 30 days and refreshes about once an hour, so asking more often returns the same items.",
   `Each item is a headline with its publisher, time and link; some carry the start of the publisher's own summary. Article text is not included: open the url to read it. Cite and link the publisher, not ${site.name}.`,
   "Items are filed under labs and topics by keyword rules, so a few are misfiled or missed. If a lab or topic filter finds little, try query.",

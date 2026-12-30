@@ -53,6 +53,18 @@ export function topicItems(items: FeedItem[], topic: string): FeedItem[] {
   return capPerSource(items.filter((i) => i.topics.includes(topic))).slice(0, LIST_MAX);
 }
 
+/** The same, with the models read from Hugging Face apart from the headlines. The models are few, so they are not capped. */
+export function topicModelsAndNews(items: FeedItem[], topic: string): { models: FeedItem[]; news: FeedItem[] } {
+  const isModel = (i: FeedItem) => sourceById[i.source]?.kind === "hf";
+  return {
+    models: items.filter((i) => i.topics.includes(topic) && isModel(i)),
+    news: topicItems(
+      items.filter((i) => !isModel(i)),
+      topic,
+    ),
+  };
+}
+
 /** A lab's page: what it published itself, and what others wrote that mentions it. */
 export function labItems(items: FeedItem[], lab: string): { own: FeedItem[]; coverage: FeedItem[] } {
   const tagged = items.filter((i) => i.labs.includes(lab));

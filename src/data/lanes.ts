@@ -89,17 +89,18 @@ export const lanes: Lane[] = [
   {
     id: "releases",
     name: "Releases",
-    title: "Open-source AI tool releases",
+    title: "Open-source AI tool and model releases",
     description:
-      "New versions of the open-source tools people use to run and build with LLMs: Ollama, Transformers, vLLM, Open WebUI, MLX, LangChain, coding agents and more.",
+      "New versions of open-source AI tools such as Ollama, Transformers, vLLM and LangChain, and new open-weight models from DeepSeek, Qwen and other Chinese labs.",
     intro: [
       "Release notes from the open-source projects that people actually run: local model runners, inference servers, training libraries, agent frameworks and the command-line coding agents from the big labs.",
       "A new version here is often the first practical sign of a new model: support for it lands in these tools within days of the announcement.",
+      "New open-weight models from China’s AI labs are listed here too, read from the labs’ own pages on Hugging Face.",
     ],
-    weigh: "Facts about software that shipped. The headline is the version; the detail is on GitHub.",
+    weigh: "Facts about software and models that shipped. The headline is the version or the model’s name; the detail is on the project’s own page.",
     showExcerpts: false,
     guides: ["run-an-llm-locally", "open-weights-vs-open-source"],
-    topics: ["open-source", "agents"],
+    topics: ["open-source", "chinese-ai", "agents"],
   },
   {
     id: "community",

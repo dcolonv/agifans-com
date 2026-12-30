@@ -28,7 +28,15 @@ export const AI_TERMS_EXACT = [
   "Copilot",
   "Sora",
   "Codex",
-  "Qwen",
+  "Qwen[\\w.]*",
+  "Kimi K\\d[\\w.]*",
+  "GLM[- ]?\\d[\\w.]*",
+  "MiniMax",
+  "Hunyuan",
+  "Doubao",
+  "ERNIE",
+  "Zhipu",
+  "Moonshot AI",
   "NotebookLM",
 ];
 

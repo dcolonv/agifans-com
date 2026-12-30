@@ -1,4 +1,5 @@
 import type { LaneId } from "./lanes.ts";
+import type { TopicId } from "./topics.ts";
 
 /**
  * Every source the feed reads. To add one: append an entry, run `pnpm sources:check`
@@ -8,6 +9,7 @@ import type { LaneId } from "./lanes.ts";
  * - `filter: "ai"`: for general publications; keeps only items matching the AI terms in terms.ts.
  * - `cap`: most items from this source in merged views (front page, topic and lab pages). Default 8.
  * - `lab`: every item from this source is tagged with this lab.
+ * - `topics`: every item from this source is filed under these topics, on top of the keyword rules.
  * - `titlePrefix`: put in front of bare titles such as "v0.12.3" (release feeds).
  * - `exclude`: skip items whose title matches (used to drop nightly and pre-release builds).
  * - `generated`: the publisher has no feed; this one is built by a third-party project.
@@ -19,13 +21,15 @@ export type Source = {
   lane: LaneId;
   site: string;
   feed: string;
-  kind: "rss" | "hn";
+  /** `hn` is the Hacker News search API; `hf` is Hugging Face's list of one organisation's models. */
+  kind: "rss" | "hn" | "hf";
   hosts: string[];
   description: string;
   verified: string;
   filter?: "ai";
   cap?: number;
   lab?: string;
+  topics?: TopicId[];
   titlePrefix?: string;
   /** Regular expression (case-insensitive); items whose title matches are skipped. */
   exclude?: string;
@@ -52,6 +56,33 @@ const gh = (repo: string, name: string, description: string, cap = 2): Source =>
   cap,
   titlePrefix: name,
   exclude: PRERELEASE,
+});
+
+const V2 = "2026-12-30";
+
+/** Copies of a model converted to another format or precision, and unfinished base versions. */
+const VARIANT = "[-_.](?:gguf|awq|gptq|mlx|onnx|nvfp4|b?fp?\\d+|int\\d+|w\\d+a\\d+|q\\d|\\d+bit|quant\\w*|base|dspark|dspine\\w*)(?![a-z0-9])";
+
+/**
+ * A Chinese lab's new models, from its own Hugging Face page. None of these labs has a
+ * working feed for its blog, and this is where they publish their open weights themselves.
+ * Models offered only through an API never appear here; the press sources cover those.
+ */
+const hf = (org: string, maker: string, description: string, over: Partial<Source> = {}): Source => ({
+  id: `hf-${org.toLowerCase()}`,
+  name: `${maker} on Hugging Face`,
+  lane: "releases",
+  site: `https://huggingface.co/${org}`,
+  feed: `https://huggingface.co/api/models?author=${org}&sort=createdAt&direction=-1&limit=50&expand[]=createdAt&expand[]=likes`,
+  kind: "hf",
+  hosts: ["huggingface.co"],
+  description,
+  verified: V2,
+  cap: 4,
+  topics: ["models", "chinese-ai"],
+  titlePrefix: maker,
+  exclude: VARIANT,
+  ...over,
 });
 
 export const sources: Source[] = [
@@ -564,6 +595,32 @@ export const sources: Source[] = [
     verified: V,
     filter: "ai",
   },
+  {
+    id: "pandaily",
+    name: "Pandaily",
+    lane: "press",
+    site: "https://pandaily.com/",
+    feed: "https://pandaily.com/feed",
+    kind: "rss",
+    hosts: ["pandaily.com"],
+    description: "English-language news on China’s technology companies, filtered here to stories about AI.",
+    verified: V2,
+    filter: "ai",
+    cap: 4,
+  },
+  {
+    id: "technode-ai",
+    name: "TechNode: AI",
+    lane: "press",
+    site: "https://technode.com/tag/ai/",
+    feed: "https://technode.com/tag/ai/feed/",
+    kind: "rss",
+    hosts: ["technode.com"],
+    description: "TechNode’s English-language reporting on AI in China, filtered here to stories that name it.",
+    verified: V2,
+    filter: "ai",
+    cap: 5,
+  },
 
   // ───────────────────────── Analysis: independent writers and newsletters
   {
@@ -725,6 +782,17 @@ export const sources: Source[] = [
     verified: V,
   },
   {
+    id: "recode-china-ai",
+    name: "Recode China AI",
+    lane: "analysis",
+    site: "https://www.recodechinaai.com/",
+    feed: "https://www.recodechinaai.com/feed",
+    kind: "rss",
+    hosts: ["recodechinaai.com", "recodechinaai.substack.com"],
+    description: "A weekly newsletter on China’s AI labs, their models and the chips they run on.",
+    verified: V2,
+  },
+  {
     id: "ai-safety-newsletter",
     name: "AI Safety Newsletter",
     lane: "analysis",
@@ -799,6 +867,21 @@ export const sources: Source[] = [
   gh("huggingface/diffusers", "Diffusers", "Hugging Face’s library for image, video and audio diffusion models."),
   gh("unslothai/unsloth", "Unsloth", "Faster, lower-memory fine-tuning of open models."),
   gh("openai/openai-agents-python", "OpenAI Agents SDK", "OpenAI’s Python framework for building multi-agent workflows."),
+
+  // ───────────────────────── Releases: new models from Chinese labs
+  hf("deepseek-ai", "DeepSeek", "New open-weight models from DeepSeek, the lab in Hangzhou.", { lab: "deepseek" }),
+  hf("Qwen", "Qwen", "New open-weight models from Qwen, Alibaba’s model family."),
+  hf("moonshotai", "Moonshot AI", "New open-weight models from Moonshot AI, the maker of Kimi."),
+  hf("zai-org", "Z.ai", "New open-weight models from Z.ai, formerly Zhipu AI, the maker of GLM."),
+  hf("MiniMaxAI", "MiniMax", "New open-weight models from MiniMax."),
+  hf("tencent", "Tencent", "New open-weight models from Tencent, including the Hunyuan (Hy) family."),
+  hf("baidu", "Baidu", "New open-weight models from Baidu, the maker of ERNIE."),
+  hf("ByteDance-Seed", "ByteDance", "New open-weight models from Seed, ByteDance’s AI research team."),
+  hf("stepfun-ai", "StepFun", "New open-weight models from StepFun, the maker of the Step models."),
+  hf("XiaomiMiMo", "Xiaomi", "New open-weight models from Xiaomi’s MiMo family."),
+  hf("inclusionAI", "Ant Group", "New open-weight models from inclusionAI, Ant Group’s open-source AI project."),
+  hf("sensenova", "SenseTime", "New open-weight models from SenseTime’s SenseNova family."),
+  hf("openbmb", "OpenBMB", "New open-weight models from OpenBMB, the group behind the small MiniCPM models."),
 
   // ───────────────────────── Community
   {

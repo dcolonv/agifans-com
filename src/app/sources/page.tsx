@@ -8,7 +8,6 @@ import { getFeed } from "@/lib/feed";
 import { formatDate } from "@/lib/guides";
 import { HAND_PAGES } from "@/lib/pages";
 import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
-import { displayHost } from "@/lib/url";
 
 const { title, description } = HAND_PAGES["/sources"];
 
@@ -24,10 +23,19 @@ function statusText(source: Source, status: SourceStatus | undefined): { text: s
   return { text: `${status.count} ${status.count === 1 ? "item" : "items"} in the last 30 days${latest}`, ok: true };
 }
 
+/** The address without its scheme; for an API also without the sorting and field options, which say nothing to a reader. */
+function shortAddress(source: Source): string {
+  const address = source.feed.replace(/^https?:\/\//, "");
+  if (source.kind === "hn") return address.split("?")[0];
+  if (source.kind === "hf") return address.split("&")[0];
+  return address;
+}
+
 export default async function SourcesPage() {
   const feed = await getFeed();
   const statusById = Object.fromEntries(feed.status.map((s) => [s.id, s]));
   const rssCount = sources.filter((s) => s.kind === "rss").length;
+  const hfCount = sources.filter((s) => s.kind === "hf").length;
 
   return (
     <Wide>
@@ -38,8 +46,8 @@ export default async function SourcesPage() {
         intro={
           <>
             <p>
-              Everything on this site comes from the {sources.length} sources below: {rssCount} public RSS and Atom feeds and the Hacker News search
-              API. Each feed address was fetched and read before it was added, and each line shows what the source returned at the last hourly
+              Everything on this site comes from the {sources.length} sources below: {rssCount} public RSS and Atom feeds, the Hugging Face
+              pages of {hfCount} Chinese AI labs, and the Hacker News search API. Each address was fetched and read before it was added, and each line shows what the source returned at the last hourly
               refresh.
             </p>
             <p>
@@ -107,9 +115,9 @@ export default async function SourcesPage() {
                     </div>
                     <div className="text-sm">
                       <p className="break-all">
-                        <span className="label mr-2 text-muted">{source.kind === "hn" ? "API" : "Feed"}</span>
+                        <span className="label mr-2 text-muted">{source.kind === "rss" ? "Feed" : "API"}</span>
                         <a href={source.feed} rel="noopener nofollow" className="quiet-link font-mono text-[0.8125rem] text-ink">
-                          {source.kind === "hn" ? `${displayHost(source.feed)}/api/v1/search_by_date` : source.feed.replace(/^https?:\/\//, "")}
+                          {shortAddress(source)}
                         </a>
                       </p>
                       <p className={`label mt-1.5 ${status.ok ? "text-muted" : "text-accent"}`}>{status.text}</p>
@@ -124,7 +132,7 @@ export default async function SourcesPage() {
       <section className="mt-14 max-w-3xl space-y-3 text-[0.9375rem] leading-relaxed text-muted" aria-labelledby="notes-title">
         <SectionTitle id="notes-title">Notes</SectionTitle>
         <p>
-          Feed addresses were last checked by hand on {formatDate(sources[0].verified)}. A source that stops answering simply drops out of the pages
+          Feed addresses were last checked by hand on {formatDate(sources[0].verified)}, or on the day they were added if that is later. A source that stops answering simply drops out of the pages
           until it comes back.
         </p>
         <p>
@@ -133,7 +141,7 @@ export default async function SourcesPage() {
             Olshansk/rss-feeds
           </a>
           , and only links that point to anthropic.com are accepted from it. Meta’s AI blog and xAI have no working feed, so those labs appear
-          here through other sources’ coverage.
+          here through other sources’ coverage. The Chinese labs have none either; their new open-weight models are read from Hugging Face.
         </p>
         <p>
           Run a publication listed here and want it changed or removed? Or know a source that belongs here?{" "}

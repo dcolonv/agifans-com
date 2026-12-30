@@ -93,4 +93,8 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 - [x] Checked on agifans.com after deployment with the official MCP client and Claude Code
 - [ ] Tried in claude.ai and ChatGPT (LAUNCH.md, "Not measured yet")
 - [x] Entry for the public MCP registry: `server.json` and the ownership file
-- [ ] Entry published (LAUNCH.md, section 9)
+- [x] Entry published, version 1.0.0, 2026-12-30 (LAUNCH.md, section 9)
+
+## M10 · Chinese AI models (2026-12-30)
+- [x] New models from 13 labs through the Hugging Face API, three publications (Pandaily, TechNode AI, Recode China AI), the topic page `/topics/chinese-ai` and links to the labs' own launch lists. Limits of the dates: `docs/LAUNCH.md`; sources tried and left out: `docs/SPEC.md`.
+- [ ] Deployed, and the 13 Hugging Face sources checked on the live `/sources` page

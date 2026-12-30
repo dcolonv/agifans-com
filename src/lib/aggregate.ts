@@ -56,8 +56,18 @@ export type HnHit = {
   created_at?: string;
 };
 
+/** A model as Hugging Face's public API lists it. */
+export type HfModel = {
+  id: string;
+  likes?: number;
+  /** When the repository was created, usually within a week of the launch but sometimes a month off. The API gives no launch time. */
+  createdAt?: string;
+};
+
 export const MAX_AGE_DAYS = 30;
 export const ENTRIES_PER_SOURCE = 25;
+/** Labs also upload converters, test runs and side projects. A model is listed once this many people have liked it. */
+export const HF_MIN_LIKES = 100;
 const DAY_MS = 86_400_000;
 const FUTURE_TOLERANCE_MS = 3_600_000;
 const MAX_BODY_BYTES = 1_500_000;
@@ -93,7 +103,7 @@ export function normalizeEntries(source: Source, entries: RawEntry[], now: Date)
 
     const labs = tagLabs(haystack);
     if (source.lab && !labs.includes(source.lab)) labs.unshift(source.lab);
-    const topics = tagTopics(haystack);
+    const topics = [...new Set([...tagTopics(haystack), ...(source.topics ?? [])])];
     if (source.lane === "releases" && !topics.includes("open-source")) topics.push("open-source");
 
     items.push({
@@ -126,6 +136,13 @@ export function withPrefix(title: string, prefix: string): string {
     if (lower.startsWith(tail)) return `${words.slice(0, skip).join(" ")} ${title}`;
   }
   return `${prefix} ${title}`;
+}
+
+/** Hugging Face models as feed entries, titled with the model's own name; normalizeEntries() does the rest. */
+export function hfEntries(models: HfModel[]): RawEntry[] {
+  return models
+    .filter((model) => (model.likes ?? 0) >= HF_MIN_LIKES)
+    .map((model) => ({ title: model.id.split("/").pop(), link: `https://huggingface.co/${model.id}`, date: model.createdAt }));
 }
 
 /** Hacker News hits as Community items: AI filter on the title, link to the story itself. */
@@ -279,8 +296,7 @@ export async function fetchRssEntries(source: Source, options: FetchOptions): Pr
   return entries;
 }
 
-/** Fetch recent popular stories from the public Hacker News Search API. */
-export async function fetchHnHits(source: Source, options: FetchOptions): Promise<HnHit[]> {
+async function fetchJson(source: Source, options: FetchOptions): Promise<unknown> {
   const response = await fetch(source.feed, {
     headers: { "User-Agent": options.userAgent, Accept: "application/json" },
     signal: AbortSignal.timeout(options.timeoutMs ?? 8000),
@@ -289,9 +305,32 @@ export async function fetchHnHits(source: Source, options: FetchOptions): Promis
     response.body?.cancel().catch(() => {});
     throw new Error(`HTTP ${response.status}`);
   }
-  const data = (await response.json()) as { hits?: HnHit[] };
+  return response.json();
+}
+
+/** Fetch recent popular stories from the public Hacker News Search API. */
+export async function fetchHnHits(source: Source, options: FetchOptions): Promise<HnHit[]> {
+  const data = (await fetchJson(source, options)) as { hits?: HnHit[] };
   if (!Array.isArray(data.hits)) throw new Error("unexpected response");
   return data.hits;
+}
+
+/** Fetch an organisation's newest models from the public Hugging Face API. */
+export async function fetchHfModels(source: Source, options: FetchOptions): Promise<HfModel[]> {
+  const data = await fetchJson(source, options);
+  if (!Array.isArray(data)) throw new Error("unexpected response");
+  return data as HfModel[];
+}
+
+async function readSource(source: Source, options: FetchOptions, now: Date): Promise<FeedItem[]> {
+  switch (source.kind) {
+    case "hn":
+      return normalizeHnHits(source, await fetchHnHits(source, options), now);
+    case "hf":
+      return normalizeEntries(source, hfEntries(await fetchHfModels(source, options)), now);
+    case "rss":
+      return normalizeEntries(source, await fetchRssEntries(source, options), now);
+  }
 }
 
 function errorMessage(error: unknown): string {
@@ -310,10 +349,7 @@ export async function aggregate(sources: Source[], options: FetchOptions, now: D
   const results = await Promise.all(
     sources.map(async (source): Promise<{ status: SourceStatus; items: FeedItem[] }> => {
       try {
-        const items =
-          source.kind === "hn"
-            ? normalizeHnHits(source, await fetchHnHits(source, options), now)
-            : normalizeEntries(source, await fetchRssEntries(source, options), now);
+        const items = await readSource(source, options, now);
         return { status: { id: source.id, ok: true, count: items.length, latest: items[0]?.published }, items };
       } catch (error) {
         return { status: { id: source.id, ok: false, count: 0, error: errorMessage(error) }, items: [] };

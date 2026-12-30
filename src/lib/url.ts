@@ -51,12 +51,3 @@ export function hostAllowed(link: string, hosts: string[]): boolean {
   }
   return hosts.some((h) => host === h || host.endsWith(`.${h}`));
 }
-
-/** Host for display, without "www.". */
-export function displayHost(link: string): string {
-  try {
-    return new URL(link).hostname.replace(/^www\./, "");
-  } catch {
-    return link;
-  }
-}
