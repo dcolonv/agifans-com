@@ -1,6 +1,6 @@
 import type { LaneId } from "../data/lanes.ts";
 import { sourceById } from "../data/sources.ts";
-import type { FeedItem } from "./aggregate.ts";
+import type { FeedData, FeedItem } from "./aggregate.ts";
 
 /**
  * Choosing which items a page shows. Pure functions over the aggregated list,
@@ -63,6 +63,16 @@ export function topicModelsAndNews(items: FeedItem[], topic: string): { models: 
       topic,
     ),
   };
+}
+
+/**
+ * A lab's page with its one-year model list, for labs read from Hugging Face. Recent
+ * models are in that list already, so they are taken out of the lab's own posts.
+ */
+export function labPage(feed: Pick<FeedData, "items" | "models">, lab: string) {
+  const { own, coverage } = labItems(feed.items, lab);
+  const models = feed.models.filter((m) => m.lab === lab);
+  return { models, own: models.length > 0 ? own.filter((i) => sourceById[i.source]?.kind !== "hf") : own, coverage };
 }
 
 /** A lab's page: what it published itself, and what others wrote that mentions it. */

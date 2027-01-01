@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Wide } from "@/components/Page";
-import { labs } from "@/data/labs";
+import { labLabel, labs } from "@/data/labs";
 import { getFeed } from "@/lib/feed";
 import { HAND_PAGES } from "@/lib/pages";
 import { breadcrumbLd, collectionLd, handMeta } from "@/lib/seo";
@@ -50,7 +50,7 @@ export default async function LabsPage() {
             <li key={lab.id} className="flex flex-col rounded-md border border-rule bg-card p-4">
               <h2 className="font-serif text-2xl leading-tight font-semibold">
                 <Link href={`/labs/${lab.id}`} className="quiet-link text-ink">
-                  {lab.name}
+                  {labLabel(lab)}
                 </Link>
               </h2>
               <p className="mt-2 text-[0.9375rem] leading-snug text-muted">{firstSentence(lab.profile[0])}</p>

@@ -97,4 +97,9 @@ Built from [SPEC.md](SPEC.md). Each milestone ends with the site building, a com
 
 ## M10 · Chinese AI models (2026-12-30)
 - [x] New models from 13 labs through the Hugging Face API, three publications (Pandaily, TechNode AI, Recode China AI), the topic page `/topics/chinese-ai` and links to the labs' own launch lists. Limits of the dates: `docs/LAUNCH.md`; sources tried and left out: `docs/SPEC.md`.
-- [ ] Deployed, and the 13 Hugging Face sources checked on the live `/sources` page
+- [x] Deployed 2026-12-30; all 13 Hugging Face sources answered on the live `/sources` page
+
+## M11 · Pages for the Chinese labs (2026-12-30)
+- [x] Twelve lab pages: Alibaba (Qwen), Moonshot AI (Kimi), Z.ai (GLM), MiniMax, Tencent, Baidu, ByteDance, StepFun, Xiaomi, Ant Group, SenseTime, OpenBMB
+- [x] One-year model list on every lab page read from Hugging Face, DeepSeek included, kept apart from the 30-day feed
+- [x] Two official feeds found while checking the labs' sites and added: Qwen Research and the inclusionAI blog

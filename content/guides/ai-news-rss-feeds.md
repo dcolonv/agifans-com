@@ -35,6 +35,10 @@ These are official feeds, published by the organisations themselves.
 | Apple Machine Learning Research | `https://machinelearning.apple.com/rss.xml` |
 | AWS Machine Learning | `https://aws.amazon.com/blogs/machine-learning/feed/` |
 | Ollama | `https://ollama.com/blog/rss.xml` |
+| Qwen (Alibaba) | `https://qwen.ai/research/rss` |
+| inclusionAI (Ant Group) | `https://www.inclusion-ai.org/blog/rss.xml` |
+
+The last two were added and read on 30 December 2026.
 
 The press, the independent writers and the research institutes are on the [sources page](/sources), each with its feed address and whether it answered at the last hourly check. There are more than seventy feeds in all.
 
@@ -45,6 +49,8 @@ Three major labs publish no RSS feed that could be found. On the date above, the
 - **Anthropic.** No feed for its news, research or engineering pages.
 - **Meta AI.** No feed for the blog at ai.meta.com. Meta's separate engineering blog does have one.
 - **xAI.** No feed for its news page.
+
+Most Chinese labs are in the same position. On 30 December 2026 we found no feed for DeepSeek, MiniMax, ByteDance's Seed team, Baidu's ERNIE blog or StepFun, and none for the Kimi research blog; Qwen and Ant Group's inclusionAI, in the table above, are the exceptions. Their open-weight models can be followed on Hugging Face instead, which is what the [Chinese AI models](/topics/chinese-ai) page does.
 
 Microsoft also retired the feed of its dedicated AI blog, which now answers "gone"; its main company blog feed still works and carries the AI posts.
 

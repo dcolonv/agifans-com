@@ -22,13 +22,13 @@ Both names are already attached to the Vercel project and verified. No extra ver
 
 ## 2. What was built
 
-AGI Fans is a front page for people who follow AI: one text-only feed that gathers what the labs publish themselves, what the press reports, new research, independent analysis, open-source releases and what developers are discussing. It reads 75 sources, refreshes about once an hour, and links every headline straight to the original. In the browser it filters headlines as you type and marks what is new since your last visit. Around the feed are 13 guides, a 49-term glossary, and a full list of sources that anyone can download as an OPML file.
+AGI Fans is a front page for people who follow AI: one text-only feed that gathers what the labs publish themselves, what the press reports, new research, independent analysis, open-source releases and what developers are discussing. It reads 93 sources, refreshes about once an hour, and links every headline straight to the original. In the browser it filters headlines as you type and marks what is new since your last visit. Around the feed are 13 guides, a 49-term glossary, and a full list of sources that anyone can download as an OPML file.
 
 | Section | Pages |
 |---|---|
 | Feed | `/` and six lanes: `/official` `/research` `/press` `/analysis` `/releases` `/community` |
-| Labs | `/labs` and 12 lab pages (`/labs/openai`, `/labs/anthropic`, `/labs/google`, …) |
-| Topics | `/topics` and 7 topic pages (`/topics/models`, `/topics/agents`, …) |
+| Labs | `/labs` and 24 lab pages (`/labs/openai`, `/labs/anthropic`, `/labs/alibaba` for Qwen, `/labs/moonshot` for Kimi, …) |
+| Topics | `/topics` and 8 topic pages (`/topics/models`, `/topics/chinese-ai`, …) |
 | Sources | `/sources`, `/sources.opml`, `/feed.xml` |
 | For AI assistants | `/mcp` (MCP server, added 2026-12-29), explained at `/connect` |
 | For crawlers | `/sitemap.xml`, `/robots.txt`, `/llms.txt` |
@@ -83,7 +83,7 @@ AGI Fans is a front page for people who follow AI: one text-only feed that gathe
 - **The feed reader identifies itself generically** (`feedUserAgent` in `src/site.config.ts`). If a publisher asks who is fetching, put the site's name and address there.
 - **Hacker News titles are filtered for a short list of profanities** to keep the page suitable for ad networks. The list is in the last entry of `src/data/sources.ts`.
 
-- **Dates of Chinese models are approximate.** They come from Hugging Face, which gives the day a model's page was created, not the day it was launched. Compared on 2026-12-30 for 21 models from Moonshot AI, MiniMax, Z.ai and DeepSeek whose launch day the lab gives, 17 were within a week. The rest: Kimi K3 33 days early, Kimi K2.5 26 days early, Kimi K3.1 Pro 9 days late, MiniMax M2.7 22 days late. A page created more than 30 days before launch falls outside the feed's window, so Kimi K3 would never have been listed as a new model. Models that are not on Hugging Face appear only through the press: on that day Kimi K3.2 Flash, and MiniMax M4, which MiniMax calls open-weight but had not put there.
+- **Dates of Chinese models are approximate.** They come from Hugging Face, which gives the day a model's page was created, not the day it was launched. Compared on 2026-12-30 for 21 models from Moonshot AI, MiniMax, Z.ai and DeepSeek whose launch day the lab gives, 17 were within a week. The rest: Kimi K3 33 days early, Kimi K2.5 26 days early, Kimi K3.1 Pro 9 days late, MiniMax M2.7 22 days late. A page created more than 30 days before launch falls outside the feed's window, so Kimi K3 would never have been listed as a new model; the lab's own page lists it, because that list reaches back a year. Models that are not on Hugging Face appear only through the press, or through the lab's blog for Qwen and Ant Group: on that day Kimi K3.2 Flash, and MiniMax M4, which MiniMax calls open-weight but had not put there.
 - **Hugging Face limits anonymous reads** to 500 in five minutes per address; the feed makes 13 an hour. Vercel's addresses are shared, so if the labs show "No response" on `/sources`, that is the first thing to suspect.
 
 **About the build**
@@ -219,7 +219,7 @@ The next guides worth writing, in order of expected value. All follow the rules 
 | 17 | Who forecasts what about AGI | Which named forecasts exist, and what did each actually say? | Fits the name of the site; attribute everything, predict nothing |
 | 18 | The independent AI writers worth reading | Who is in the Analysis lane, and what is each one's point of view? | Built from the source list; gives the writers a reason to link back |
 
-Also: grow the glossary toward 100 terms, and add labs (Perplexity, Cohere, and the Chinese labs that so far share the "Chinese AI models" topic page: Alibaba's Qwen team, Moonshot AI, Z.ai, MiniMax, Tencent) as entries in `src/data/labs.ts`.
+Also: grow the glossary toward 100 terms, and add labs (Perplexity, Cohere and others) as entries in `src/data/labs.ts`.
 
 ## 8. Feature roadmap
 

@@ -41,10 +41,21 @@ export type SourceStatus = {
   error?: string;
 };
 
+/** A model in a lab's one-year list, shown on the lab's page only. */
+export type LabModel = {
+  lab: string;
+  name: string;
+  url: string;
+  /** Day its Hugging Face page was created (YYYY-MM-DD), which is not always launch day. */
+  created: string;
+};
+
 export type FeedData = {
   /** When the aggregation ran, ISO 8601. */
   fetchedAt: string;
   items: FeedItem[];
+  /** The newest models of each lab read from Hugging Face. Kept out of `items`, which holds 30 days only. */
+  models: LabModel[];
   status: SourceStatus[];
 };
 
@@ -68,6 +79,9 @@ export const MAX_AGE_DAYS = 30;
 export const ENTRIES_PER_SOURCE = 25;
 /** Labs also upload converters, test runs and side projects. A model is listed once this many people have liked it. */
 export const HF_MIN_LIKES = 100;
+/** How far back a lab's own list of models goes, and how many it holds. */
+export const MODEL_LIST_DAYS = 365;
+export const MODELS_PER_LAB = 12;
 const DAY_MS = 86_400_000;
 const FUTURE_TOLERANCE_MS = 3_600_000;
 const MAX_BODY_BYTES = 1_500_000;
@@ -75,10 +89,10 @@ const MAX_BODY_BYTES = 1_500_000;
 // ───────────────────────────────────────────────────────────── pure functions
 
 /** Turn a source's raw entries into feed items: clean, check the link host, filter, tag. Newest first. */
-export function normalizeEntries(source: Source, entries: RawEntry[], now: Date): FeedItem[] {
+export function normalizeEntries(source: Source, entries: RawEntry[], now: Date, maxAgeDays = MAX_AGE_DAYS): FeedItem[] {
   const items: FeedItem[] = [];
   const seen = new Set<string>();
-  const oldest = now.getTime() - MAX_AGE_DAYS * DAY_MS;
+  const oldest = now.getTime() - maxAgeDays * DAY_MS;
   const newest = now.getTime() + FUTURE_TOLERANCE_MS;
   const exclude = source.exclude ? new RegExp(source.exclude, "i") : undefined;
 
@@ -143,6 +157,15 @@ export function hfEntries(models: HfModel[]): RawEntry[] {
   return models
     .filter((model) => (model.likes ?? 0) >= HF_MIN_LIKES)
     .map((model) => ({ title: model.id.split("/").pop(), link: `https://huggingface.co/${model.id}`, date: model.createdAt }));
+}
+
+/** The lab's newest models from the past year, newest first, under their own names. Same likes and name rules as the feed. */
+export function labModels(source: Source, models: HfModel[], now: Date): LabModel[] {
+  if (!source.lab) return [];
+  const lab = source.lab;
+  return normalizeEntries({ ...source, titlePrefix: undefined }, hfEntries(models), now, MODEL_LIST_DAYS)
+    .slice(0, MODELS_PER_LAB)
+    .map((item) => ({ lab, name: item.title, url: item.url, created: item.published.slice(0, 10) }));
 }
 
 /** Hacker News hits as Community items: AI filter on the title, link to the story itself. */
@@ -322,14 +345,16 @@ export async function fetchHfModels(source: Source, options: FetchOptions): Prom
   return data as HfModel[];
 }
 
-async function readSource(source: Source, options: FetchOptions, now: Date): Promise<FeedItem[]> {
+async function readSource(source: Source, options: FetchOptions, now: Date): Promise<{ items: FeedItem[]; models?: LabModel[] }> {
   switch (source.kind) {
     case "hn":
-      return normalizeHnHits(source, await fetchHnHits(source, options), now);
-    case "hf":
-      return normalizeEntries(source, hfEntries(await fetchHfModels(source, options)), now);
+      return { items: normalizeHnHits(source, await fetchHnHits(source, options), now) };
+    case "hf": {
+      const models = await fetchHfModels(source, options);
+      return { items: normalizeEntries(source, hfEntries(models), now), models: labModels(source, models, now) };
+    }
     case "rss":
-      return normalizeEntries(source, await fetchRssEntries(source, options), now);
+      return { items: normalizeEntries(source, await fetchRssEntries(source, options), now) };
   }
 }
 
@@ -347,10 +372,10 @@ function errorMessage(error: unknown): string {
  */
 export async function aggregate(sources: Source[], options: FetchOptions, now: Date = new Date()): Promise<FeedData> {
   const results = await Promise.all(
-    sources.map(async (source): Promise<{ status: SourceStatus; items: FeedItem[] }> => {
+    sources.map(async (source): Promise<{ status: SourceStatus; items: FeedItem[]; models?: LabModel[] }> => {
       try {
-        const items = await readSource(source, options, now);
-        return { status: { id: source.id, ok: true, count: items.length, latest: items[0]?.published }, items };
+        const { items, models } = await readSource(source, options, now);
+        return { status: { id: source.id, ok: true, count: items.length, latest: items[0]?.published }, items, models };
       } catch (error) {
         return { status: { id: source.id, ok: false, count: 0, error: errorMessage(error) }, items: [] };
       }
@@ -359,6 +384,7 @@ export async function aggregate(sources: Source[], options: FetchOptions, now: D
   return {
     fetchedAt: now.toISOString(),
     items: mergeItems(results.flatMap((r) => r.items)),
+    models: results.flatMap((r) => r.models ?? []),
     status: results.map((r) => r.status),
   };
 }

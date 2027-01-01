@@ -5,6 +5,8 @@ import { FeedList, RefreshLine } from "@/components/Feed";
 import { GuideLinks } from "@/components/GuideLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Panel, SectionTitle, Wide } from "@/components/Page";
+import { labLabel, labs } from "@/data/labs";
+import { sources } from "@/data/sources";
 import { topicById, topics } from "@/data/topics";
 import { getFeed } from "@/lib/feed";
 import { breadcrumbLd, collectionLd, pageMeta } from "@/lib/seo";
@@ -23,6 +25,9 @@ export async function generateMetadata({ params }: PageProps<"/topics/[topic]">)
   if (!topic) return {};
   return pageMeta({ title: topic.title, description: topic.description, path: `/topics/${topic.id}` });
 }
+
+/** The labs whose models are read from Hugging Face. */
+const modelLabs = labs.filter((lab) => sources.some((s) => s.kind === "hf" && s.lab === lab.id));
 
 export default async function TopicPage({ params }: PageProps<"/topics/[topic]">) {
   const topic = topicById[(await params).topic];
@@ -92,6 +97,21 @@ export default async function TopicPage({ params }: PageProps<"/topics/[topic]">
               </Link>
             </p>
           </Panel>
+
+          {topic.modelsFirst ? (
+            <Panel title="Lab by lab">
+              <ul className="space-y-2 text-[0.9375rem]">
+                {modelLabs.map((lab) => (
+                  <li key={lab.id}>
+                    <Link href={`/labs/${lab.id}`} className="quiet-link text-ink">
+                      {labLabel(lab)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 border-t border-rule pt-3 text-sm leading-snug text-muted">Each page lists the lab’s models from the past year.</p>
+            </Panel>
+          ) : null}
 
           {topic.launchLists ? (
             <Panel title="Launch dates from the labs">

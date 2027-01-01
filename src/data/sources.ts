@@ -64,16 +64,17 @@ const V2 = "2026-12-30";
 const VARIANT = "[-_.](?:gguf|awq|gptq|mlx|onnx|nvfp4|b?fp?\\d+|int\\d+|w\\d+a\\d+|q\\d|\\d+bit|quant\\w*|base|dspark|dspine\\w*)(?![a-z0-9])";
 
 /**
- * A Chinese lab's new models, from its own Hugging Face page. None of these labs has a
- * working feed for its blog, and this is where they publish their open weights themselves.
- * Models offered only through an API never appear here; the press sources cover those.
+ * A Chinese lab's new models, from its own Hugging Face page, where it publishes its open
+ * weights itself. Most of these labs have no feed for their blog. Models offered only through
+ * an API never appear here; the press, and the lab's blog where it has a feed, cover those.
+ * The list is long because some labs upload several copies of a model every day.
  */
-const hf = (org: string, maker: string, description: string, over: Partial<Source> = {}): Source => ({
+const hf = (org: string, maker: string, lab: string, description: string): Source => ({
   id: `hf-${org.toLowerCase()}`,
   name: `${maker} on Hugging Face`,
   lane: "releases",
   site: `https://huggingface.co/${org}`,
-  feed: `https://huggingface.co/api/models?author=${org}&sort=createdAt&direction=-1&limit=50&expand[]=createdAt&expand[]=likes`,
+  feed: `https://huggingface.co/api/models?author=${org}&sort=createdAt&direction=-1&limit=300&expand[]=createdAt&expand[]=likes`,
   kind: "hf",
   hosts: ["huggingface.co"],
   description,
@@ -82,7 +83,7 @@ const hf = (org: string, maker: string, description: string, over: Partial<Sourc
   topics: ["models", "chinese-ai"],
   titlePrefix: maker,
   exclude: VARIANT,
-  ...over,
+  lab,
 });
 
 export const sources: Source[] = [
@@ -240,6 +241,32 @@ export const sources: Source[] = [
     verified: V,
     lab: "amazon",
     cap: 3,
+  },
+  {
+    id: "qwen-research",
+    name: "Qwen Research",
+    lane: "official",
+    site: "https://qwen.ai/research",
+    feed: "https://qwen.ai/research/rss",
+    kind: "rss",
+    hosts: ["qwen.ai"],
+    description: "The blog of Alibaba’s Qwen team: new models, including those offered only through an API, and research.",
+    verified: V2,
+    lab: "alibaba",
+    topics: ["chinese-ai"],
+  },
+  {
+    id: "inclusion-ai",
+    name: "inclusionAI Blog",
+    lane: "official",
+    site: "https://www.inclusion-ai.org/blog",
+    feed: "https://www.inclusion-ai.org/blog/rss.xml",
+    kind: "rss",
+    hosts: ["inclusion-ai.org"],
+    description: "The blog of inclusionAI, Ant Group’s open-source AI project: models, agents and notes on the open-source landscape.",
+    verified: V2,
+    lab: "ant-group",
+    topics: ["chinese-ai"],
   },
   {
     id: "together",
@@ -869,19 +896,19 @@ export const sources: Source[] = [
   gh("openai/openai-agents-python", "OpenAI Agents SDK", "OpenAI’s Python framework for building multi-agent workflows."),
 
   // ───────────────────────── Releases: new models from Chinese labs
-  hf("deepseek-ai", "DeepSeek", "New open-weight models from DeepSeek, the lab in Hangzhou.", { lab: "deepseek" }),
-  hf("Qwen", "Qwen", "New open-weight models from Qwen, Alibaba’s model family."),
-  hf("moonshotai", "Moonshot AI", "New open-weight models from Moonshot AI, the maker of Kimi."),
-  hf("zai-org", "Z.ai", "New open-weight models from Z.ai, formerly Zhipu AI, the maker of GLM."),
-  hf("MiniMaxAI", "MiniMax", "New open-weight models from MiniMax."),
-  hf("tencent", "Tencent", "New open-weight models from Tencent, including the Hunyuan (Hy) family."),
-  hf("baidu", "Baidu", "New open-weight models from Baidu, the maker of ERNIE."),
-  hf("ByteDance-Seed", "ByteDance", "New open-weight models from Seed, ByteDance’s AI research team."),
-  hf("stepfun-ai", "StepFun", "New open-weight models from StepFun, the maker of the Step models."),
-  hf("XiaomiMiMo", "Xiaomi", "New open-weight models from Xiaomi’s MiMo family."),
-  hf("inclusionAI", "Ant Group", "New open-weight models from inclusionAI, Ant Group’s open-source AI project."),
-  hf("sensenova", "SenseTime", "New open-weight models from SenseTime’s SenseNova family."),
-  hf("openbmb", "OpenBMB", "New open-weight models from OpenBMB, the group behind the small MiniCPM models."),
+  hf("deepseek-ai", "DeepSeek", "deepseek", "New open-weight models from DeepSeek, the lab in Hangzhou."),
+  hf("Qwen", "Qwen", "alibaba", "New open-weight models from Qwen, Alibaba’s model family."),
+  hf("moonshotai", "Moonshot AI", "moonshot", "New open-weight models from Moonshot AI, the maker of Kimi."),
+  hf("zai-org", "Z.ai", "zai", "New open-weight models from Z.ai, formerly Zhipu AI, the maker of GLM."),
+  hf("MiniMaxAI", "MiniMax", "minimax", "New open-weight models from MiniMax."),
+  hf("tencent", "Tencent", "tencent", "New open-weight models from Tencent, including the Hunyuan (Hy) family."),
+  hf("baidu", "Baidu", "baidu", "New open-weight models from Baidu, the maker of ERNIE."),
+  hf("ByteDance-Seed", "ByteDance", "bytedance", "New open-weight models from Seed, ByteDance’s AI research team."),
+  hf("stepfun-ai", "StepFun", "stepfun", "New open-weight models from StepFun, the maker of the Step models."),
+  hf("XiaomiMiMo", "Xiaomi", "xiaomi", "New open-weight models from Xiaomi’s MiMo family."),
+  hf("inclusionAI", "Ant Group", "ant-group", "New open-weight models from inclusionAI, Ant Group’s open-source AI project."),
+  hf("sensenova", "SenseTime", "sensetime", "New open-weight models from SenseTime’s SenseNova family."),
+  hf("openbmb", "OpenBMB", "openbmb", "New open-weight models from OpenBMB, the group behind the small MiniCPM models."),
 
   // ───────────────────────── Community
   {

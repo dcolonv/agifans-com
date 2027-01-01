@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { labs } from "@/data/labs";
+import { labLabel, labs } from "@/data/labs";
 import { topics } from "@/data/topics";
 import type { FeedItem } from "@/lib/aggregate";
 import { guides } from "@/lib/guides";
@@ -23,7 +23,7 @@ export function Sidebar({ items }: { items: FeedItem[] }) {
           {labs.map((lab) => (
             <li key={lab.id} className="flex items-baseline justify-between gap-2">
               <Link href={`/labs/${lab.id}`} className="quiet-link text-ink">
-                {lab.name}
+                {labLabel(lab)}
               </Link>
               <span className="font-mono text-xs text-muted tabular-nums" title={`${labCounts[lab.id] ?? 0} headlines on this page`}>
                 {labCounts[lab.id] ?? 0}

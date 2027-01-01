@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "../data/sources.ts";
+import { labById } from "../data/labs.ts";
 import { sources } from "../data/sources.ts";
 import { isAiRelated } from "../data/terms.ts";
 import type { FeedItem } from "./aggregate.ts";
-import { HF_MIN_LIKES, hfEntries, mergeItems, normalizeEntries, normalizeHnHits, withPrefix } from "./aggregate.ts";
+import { HF_MIN_LIKES, hfEntries, labModels, mergeItems, MODELS_PER_LAB, normalizeEntries, normalizeHnHits, withPrefix } from "./aggregate.ts";
 import { extractBlocks, parseBlock, parseFeed, trimHeavyFields } from "./parse.ts";
-import { capPerSource, dayLabel, frontPage, groupByDay, labItems, laneItems, topicItems, topicModelsAndNews } from "./select.ts";
+import { capPerSource, dayLabel, frontPage, groupByDay, labItems, labPage, laneItems, topicItems, topicModelsAndNews } from "./select.ts";
 import { tagLabs, tagTopics } from "./tagging.ts";
 import { cleanText, cleanTitle, escapeXml, makeExcerpt, normalizeTitle, parseDate } from "./text.ts";
 import { canonicalUrl, hostAllowed, resolveUrl } from "./url.ts";
@@ -373,6 +374,68 @@ describe("Hugging Face models", () => {
   it("keeps real models whose names only resemble a converted copy", () => {
     const names = ["Hy-MT3-30B-A3B", "Database-7B", "Step-5", "WeMM-Video-35BA3B"];
     expect(listed(...names.map((name) => model(name)))).toHaveLength(names.length);
+  });
+});
+
+describe("a lab's models from the past year", () => {
+  const moonshot = sources.find((s) => s.id === "hf-moonshotai")!;
+  const model = (name: string, createdAt: string, likes = 500) => ({ id: `moonshotai/${name}`, likes, createdAt });
+
+  it("reaches back a year, under the models' own names, while the feed keeps to 30 days", () => {
+    const models = [model("Kimi-K3.2", "2026-11-10T08:00:00Z"), model("Kimi-K3", "2026-06-13T08:00:00Z"), model("Kimi-K2", "2025-07-11T08:00:00Z")];
+    expect(labModels(moonshot, models, NOW)).toEqual([
+      { lab: "moonshot", name: "Kimi-K3.2", url: "https://huggingface.co/moonshotai/Kimi-K3.2", created: "2026-11-10" },
+      { lab: "moonshot", name: "Kimi-K3", url: "https://huggingface.co/moonshotai/Kimi-K3", created: "2026-06-13" },
+    ]);
+    expect(normalizeEntries(moonshot, hfEntries(models), NOW).map((i) => i.title)).toEqual(["Moonshot AI Kimi-K3.2"]);
+  });
+
+  it("applies the same likes and name rules, and stops at the limit", () => {
+    const day = (n: number) => new Date(NOW.getTime() - n * 86_400_000).toISOString();
+    expect(labModels(moonshot, [model("Kimi-K3-GGUF", day(1)), model("Kimi-K3", day(1), HF_MIN_LIKES - 1)], NOW)).toEqual([]);
+    expect(labModels(moonshot, Array.from({ length: 20 }, (_, n) => model(`Kimi-${n}`, day(n + 1))), NOW)).toHaveLength(MODELS_PER_LAB);
+  });
+
+  it("does not list a recent model twice on the lab's page", () => {
+    const recent = item({ source: "hf-qwen", lane: "releases", labs: ["alibaba"], url: "https://huggingface.co/Qwen/Qwen4" });
+    const post = item({ source: "qwen-research", labs: ["alibaba"], url: "https://qwen.ai/blog?id=qwen4" });
+    const press = item({ source: "wired-ai", labs: ["alibaba"], url: "https://example.com/qwen" });
+    const models = [{ lab: "alibaba", name: "Qwen4", url: recent.url, created: "2026-11-20" }];
+    expect(labPage({ items: [recent, post, press], models }, "alibaba")).toEqual({ models, own: [post], coverage: [press] });
+    // Without the list (an old saved copy, say) the recent model still shows, as one of the lab's own items.
+    expect(labPage({ items: [recent, post], models: [] }, "alibaba").own).toEqual([recent, post]);
+  });
+
+  it("has a lab page for every organisation read from Hugging Face", () => {
+    for (const s of sources.filter((s) => s.kind === "hf")) expect(labById[s.lab ?? ""], s.id).toBeDefined();
+  });
+});
+
+describe("lab names in headlines", () => {
+  it.each([
+    ["Qwen4-Max: Your New Teammate Has Arrived", ["alibaba"]],
+    ["Moonshot launches Kimi K3.2 Flash", ["moonshot"]],
+    ["GLM-5.4 is now available", ["zai"]],
+    ["Tencent open-sources Hy4 for translation", ["tencent"]],
+    ["Baidu, Tencent, Alibaba and ByteDance pull back", ["alibaba", "tencent", "baidu", "bytedance"]],
+    ["StepFun Step 5 API", ["stepfun"]],
+    ["Xiaomi's MiMo learns to talk", ["xiaomi"]],
+    ["Ant Group's Ling-3.3 is out", ["ant-group"]],
+    ["SenseTime updates SenseNova", ["sensetime"]],
+    ["MiniCPM5-2B runs on a phone", ["openbmb"]],
+  ])("files %j under %j", (title, labs) => {
+    expect(tagLabs(title)).toEqual(labs);
+  });
+
+  it.each([
+    "Kimi Räikkönen returns to rallying",
+    "A moonshot project for cheaper chips",
+    "The minimax algorithm explained",
+    "Step 5: seed the database",
+    "Ernie and Bert walk into a lab",
+    "Ant colony optimisation, revisited",
+  ])("files %j under no lab", (title) => {
+    expect(tagLabs(title)).toEqual([]);
   });
 });
 

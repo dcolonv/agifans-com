@@ -11,14 +11,18 @@
 export type Lab = {
   id: string;
   name: string;
+  /** The lab's best-known model family, added in lists of labs when readers know it better than the company. */
+  knownFor?: string;
   /** Page title: "<name> news". */
   title: string;
   description: string;
   profile: string[];
   /** Where the lab publishes. `feed: true` means the address has a working RSS/Atom feed. */
   publishes: { label: string; url: string; feed?: boolean; note?: string }[];
-  /** One sentence on how this site gets the lab's own posts. */
+  /** How this site gets the lab's own posts. The page puts it after "Yes.", "Partly." or "No." to the question whether the lab has an RSS feed. */
   howWeFollow: string;
+  /** The lab has a feed that this site does not read, so the page must not say it has none. */
+  unreadFeed?: boolean;
   exact?: string[];
   loose?: string[];
   guides: string[];
@@ -227,6 +231,249 @@ export const labs: Lab[] = [
     guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
   },
   {
+    id: "alibaba",
+    name: "Alibaba",
+    knownFor: "Qwen",
+    title: "Qwen and Alibaba AI news",
+    description:
+      "Qwen news in one place: new models and posts from Alibaba’s Qwen team next to press coverage and analysis of them. Refreshed hourly.",
+    profile: [
+      "Qwen is the family of general-purpose AI models made by Alibaba, the Chinese technology company. It covers language models, models that also read images and video, speech recognition and image generation.",
+      "Many Qwen models are published with open weights, in sizes from small enough for a laptop to very large; others are offered only through Alibaba’s own services. Because the weights are easy to get, other developers often build on them, so the name also turns up in releases by other people.",
+    ],
+    publishes: [
+      { label: "Qwen Research", url: "https://qwen.ai/research", feed: true },
+      { label: "Qwen on Hugging Face", url: "https://huggingface.co/Qwen" },
+      { label: "Qwen on GitHub", url: "https://github.com/QwenLM" },
+    ],
+    howWeFollow: "The Qwen team’s blog has an official RSS feed, which this page reads directly. Its open-weight models come from its Hugging Face page.",
+    exact: ["Qwen[\\w.]*", "Alibaba", "Tongyi"],
+    guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
+  },
+  {
+    id: "moonshot",
+    name: "Moonshot AI",
+    knownFor: "Kimi",
+    title: "Kimi and Moonshot AI news",
+    description:
+      "Kimi news in one place: Moonshot AI’s open-weight models from the past year next to press coverage and analysis of them. Refreshed hourly.",
+    profile: [
+      "Moonshot AI is the Chinese company behind Kimi, which is both an AI assistant and the family of models it runs on. It also makes the Kimi Code coding agent and sells access to its models through an API.",
+      "It describes its mission as seeking “the optimal conversion from energy to intelligence”. It publishes the weights of many Kimi models on Hugging Face; some models are offered only through its app and API, and those reach this page through press coverage.",
+    ],
+    publishes: [
+      { label: "Kimi research blog", url: "https://www.kimi.com/en/blog/", note: "no RSS feed" },
+      { label: "Kimi platform changelog", url: "https://platform.kimi.ai/docs/platform-changelog" },
+      { label: "Moonshot AI on Hugging Face", url: "https://huggingface.co/moonshotai" },
+      { label: "Moonshot AI on GitHub", url: "https://github.com/MoonshotAI" },
+    ],
+    unreadFeed: true,
+    howWeFollow:
+      "We found no RSS feed for the Kimi research blog. The changelog of its developer platform has one, but it holds a single entry per month without launch days, so this page does not read it. New models come from Moonshot AI’s Hugging Face page.",
+    exact: ["Moonshot AI", "Kimi K\\d[\\w.]*", "Kimi (?:Code|Work|Researcher|Linear|Audio|VL)"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release"],
+  },
+  {
+    id: "zai",
+    name: "Z.ai",
+    knownFor: "GLM",
+    title: "GLM and Z.ai news",
+    description:
+      "GLM news in one place: open-weight models from Z.ai, also known as Zhipu AI, next to press coverage and analysis of them. Refreshed hourly.",
+    profile: [
+      "Z.ai, also known as Zhipu AI, is the Chinese company that makes the GLM models. Its earlier ChatGLM models carry the same name.",
+      "Besides language models it has published models for images, video, speech and reading documents, and the CodeGeeX models for programming. The weights are on Hugging Face, and the same models are sold through its API and a coding plan.",
+    ],
+    publishes: [
+      { label: "Z.ai release notes", url: "https://docs.z.ai/release-notes/new-released" },
+      { label: "Z.ai on Hugging Face", url: "https://huggingface.co/zai-org" },
+      { label: "Z.ai on GitHub", url: "https://github.com/zai-org" },
+    ],
+    unreadFeed: true,
+    howWeFollow:
+      "Z.ai’s developer release notes have an RSS feed, but when we checked on 30 December 2026 its newest entry was from August, so this page does not read it. New models come from Z.ai’s Hugging Face page.",
+    exact: ["Z\\.ai", "Zhipu", "GLM[- ]?\\d[\\w.]*", "ChatGLM[\\w.-]*", "CodeGeeX"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release"],
+  },
+  {
+    id: "minimax",
+    name: "MiniMax",
+    title: "MiniMax AI news",
+    description:
+      "MiniMax news in one place: the Chinese company’s open-weight models from the past year next to press coverage and analysis. Refreshed hourly.",
+    profile: [
+      "MiniMax is a Chinese AI company that makes its own models for text, video, images, speech and music, including the Hailuo video models. It states its mission as “Intelligence with Everyone”.",
+      "It offers them through its own apps and an API for developers, and publishes the weights of some of them on Hugging Face.",
+    ],
+    publishes: [
+      { label: "MiniMax Research", url: "https://www.minimax.io/blog", note: "no RSS feed" },
+      { label: "MiniMax model releases", url: "https://platform.minimax.io/docs/release-notes/models", note: "no RSS feed" },
+      { label: "MiniMax on Hugging Face", url: "https://huggingface.co/MiniMaxAI" },
+      { label: "MiniMax on GitHub", url: "https://github.com/MiniMax-AI" },
+    ],
+    howWeFollow: "We found no RSS feed on MiniMax’s site. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["MiniMax", "Hailuo"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release"],
+  },
+  {
+    id: "tencent",
+    name: "Tencent",
+    knownFor: "Hunyuan",
+    title: "Tencent AI and Hunyuan news",
+    description:
+      "Tencent AI news in one place: the Hunyuan (Hy) models and other open-weight releases next to press coverage and analysis. Refreshed hourly.",
+    profile: [
+      "Tencent is the Chinese technology company behind the messaging app WeChat. It was founded in 1998 and has its headquarters in Shenzhen.",
+      "Its main family of AI models is called Hunyuan, often shortened to Hy. Several teams inside the company publish on the same Hugging Face page, so the list also holds models for translation, video, documents and other tasks.",
+    ],
+    publishes: [
+      { label: "Tencent on Hugging Face", url: "https://huggingface.co/tencent" },
+      { label: "Tencent Hunyuan on GitHub", url: "https://github.com/Tencent-Hunyuan" },
+    ],
+    howWeFollow: "We found no RSS feed for Tencent’s AI work. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["Tencent", "Hunyuan", "Hy\\d(?:\\.\\d)?"],
+    guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
+  },
+  {
+    id: "baidu",
+    name: "Baidu",
+    knownFor: "ERNIE",
+    title: "Baidu AI and ERNIE news",
+    description:
+      "Baidu AI news in one place: the ERNIE models and other open-weight releases next to press coverage and analysis of the company. Refreshed hourly.",
+    profile: [
+      "Baidu is the Chinese technology company that makes the ERNIE models, which work with text, images, audio and video. It also maintains PaddlePaddle, an open-source framework for training and running models.",
+      "It publishes the weights of some ERNIE models on Hugging Face, along with smaller models for jobs such as reading documents and making images.",
+    ],
+    publishes: [
+      { label: "ERNIE blog", url: "https://ernie.baidu.com/blog/", note: "no RSS feed" },
+      { label: "Baidu on Hugging Face", url: "https://huggingface.co/baidu" },
+      { label: "ERNIE on GitHub", url: "https://github.com/PaddlePaddle/ERNIE" },
+    ],
+    howWeFollow: "We found no RSS feed on the ERNIE blog. This page reads Baidu’s new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["Baidu", "ERNIE", "Kunlunxin", "PaddlePaddle", "PaddleOCR"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release"],
+  },
+  {
+    id: "bytedance",
+    name: "ByteDance",
+    knownFor: "Seed",
+    title: "ByteDance AI and Seed news",
+    description:
+      "ByteDance AI news in one place: Seed, Seedance and Doubao in press coverage and analysis, plus the open models from its research team. Refreshed hourly.",
+    profile: [
+      "ByteDance is the Chinese technology company behind TikTok. Its AI research team, Seed, was established in 2023 and works in China, Singapore, the United States and other places.",
+      "Seed makes language models, the Seedance video models, the Seedream image models, and models for audio and 3D. Few of them are published as open weights, so most ByteDance news on this page is coverage by others.",
+    ],
+    publishes: [
+      { label: "ByteDance Seed blog", url: "https://seed.bytedance.com/en/blog", note: "no RSS feed" },
+      { label: "ByteDance Seed on Hugging Face", url: "https://huggingface.co/ByteDance-Seed" },
+      { label: "ByteDance Seed on GitHub", url: "https://github.com/ByteDance-Seed" },
+    ],
+    howWeFollow: "We found no RSS feed on the Seed team’s site. This page reads its open models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["ByteDance", "Doubao", "Seedance", "Seedream"],
+    guides: ["how-to-read-a-model-release", "ai-benchmarks-explained"],
+  },
+  {
+    id: "stepfun",
+    name: "StepFun",
+    title: "StepFun AI news",
+    description:
+      "StepFun news in one place: the Chinese lab’s open-weight Step models from the past year next to coverage that mentions them. Refreshed hourly.",
+    profile: [
+      "StepFun is a Chinese AI company founded in April 2023. It trains its own models, named Step, for text, images and audio.",
+      "It publishes the weights of several Step models on Hugging Face and offers them to developers through an API. It gets less English-language coverage than the larger Chinese labs, so this page is often short.",
+    ],
+    publishes: [
+      { label: "StepFun", url: "https://www.stepfun.com/", note: "in Chinese, no RSS feed" },
+      { label: "StepFun on Hugging Face", url: "https://huggingface.co/stepfun-ai" },
+      { label: "StepFun on GitHub", url: "https://github.com/stepfun-ai" },
+    ],
+    howWeFollow: "We found no RSS feed on StepFun’s site. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["StepFun"],
+    guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
+  },
+  {
+    id: "xiaomi",
+    name: "Xiaomi",
+    knownFor: "MiMo",
+    title: "Xiaomi AI and MiMo news",
+    description:
+      "Xiaomi AI news in one place: the open-weight MiMo models from the past year next to press coverage of the company’s AI work. Refreshed hourly.",
+    profile: [
+      "Xiaomi is a Chinese maker of smartphones, electric cars and connected home devices, founded in 2010. Its family of AI models is called MiMo.",
+      "MiMo includes language models and models for speech, published with open weights on Hugging Face. Coverage of Xiaomi is mostly about its devices; this page lists what the AI press and technology press write about it.",
+    ],
+    publishes: [
+      { label: "Xiaomi MiMo", url: "https://mimo.xiaomi.com/", note: "no RSS feed" },
+      { label: "Xiaomi MiMo on Hugging Face", url: "https://huggingface.co/XiaomiMiMo" },
+      { label: "Xiaomi MiMo on GitHub", url: "https://github.com/XiaomiMiMo" },
+    ],
+    howWeFollow: "We found no RSS feed on the MiMo site. This page reads its new models from its Hugging Face page and lists coverage that mentions Xiaomi.",
+    exact: ["Xiaomi", "MiMo"],
+    guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
+  },
+  {
+    id: "ant-group",
+    name: "Ant Group",
+    knownFor: "Ling",
+    title: "Ant Group AI and Ling news",
+    description:
+      "Ant Group AI news in one place: posts and open models from its inclusionAI project, such as Ling and Ming, next to press coverage. Refreshed hourly.",
+    profile: [
+      "Ant Group is a Chinese technology company. It publishes its open AI work under the name inclusionAI, which it describes as the home of its artificial general intelligence (AGI) initiative.",
+      "The project’s model families include Ling, Ming and LLaDA, and it says all its models are released under the MIT or Apache licences. It publishes often, so its list of models fills up quickly.",
+    ],
+    publishes: [
+      { label: "inclusionAI blog", url: "https://www.inclusion-ai.org/blog", feed: true },
+      { label: "inclusionAI on Hugging Face", url: "https://huggingface.co/inclusionAI" },
+      { label: "inclusionAI on GitHub", url: "https://github.com/inclusionAI" },
+    ],
+    howWeFollow: "The inclusionAI blog has an official RSS feed, which this page reads directly. New models come from its Hugging Face page.",
+    exact: ["Ant Group", "Ant Digital", "Ant Ling", "inclusionAI", "LLaDA[\\w.]*", "Ling-\\d[\\w.]*"],
+    guides: ["open-weights-vs-open-source", "ai-agents-and-mcp"],
+  },
+  {
+    id: "sensetime",
+    name: "SenseTime",
+    knownFor: "SenseNova",
+    title: "SenseTime and SenseNova news",
+    description:
+      "SenseTime news in one place: the company’s open-weight SenseNova models from the past year next to coverage that mentions them. Refreshed hourly.",
+    profile: [
+      "SenseTime is a Chinese AI software company founded in 2014. Its business spans computer vision and generative AI, and its family of models is called SenseNova.",
+      "SenseNova includes models that both read and create images, and models for agents. It publishes the weights of several on Hugging Face and offers others through its own platform.",
+    ],
+    publishes: [
+      { label: "SenseTime news", url: "https://www.sensetime.com/en/news", note: "no RSS feed" },
+      { label: "SenseNova on Hugging Face", url: "https://huggingface.co/sensenova" },
+      { label: "SenseNova on GitHub", url: "https://github.com/OpenSenseNova" },
+    ],
+    howWeFollow: "We found no RSS feed on SenseTime’s site. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["SenseTime", "SenseNova"],
+    guides: ["open-weights-vs-open-source", "how-to-read-a-model-release"],
+  },
+  {
+    id: "openbmb",
+    name: "OpenBMB",
+    knownFor: "MiniCPM",
+    title: "OpenBMB and MiniCPM news",
+    description:
+      "OpenBMB news in one place: the open-weight MiniCPM models from the past year next to coverage that mentions them. Refreshed hourly.",
+    profile: [
+      "OpenBMB, short for Open Lab for Big Model Base, is a Chinese open-source community that builds AI models and the tools around them. It is best known for MiniCPM, a family of small models.",
+      "It describes its models as efficient ones “that run everywhere, from cloud to device”. Beside MiniCPM it publishes the VoxCPM speech models, the AgentCPM agent models and UltraRAG, a toolkit for retrieval.",
+    ],
+    publishes: [
+      { label: "OpenBMB", url: "https://openbmb.cn/en/", note: "no RSS feed" },
+      { label: "OpenBMB on Hugging Face", url: "https://huggingface.co/openbmb" },
+      { label: "OpenBMB on GitHub", url: "https://github.com/OpenBMB" },
+    ],
+    howWeFollow: "We found no RSS feed on OpenBMB’s site. This page reads its new models from its Hugging Face page and lists coverage that mentions it.",
+    exact: ["OpenBMB", "MiniCPM[\\w.-]*", "VoxCPM[\\w.-]*", "UltraRAG"],
+    guides: ["run-an-llm-locally", "open-weights-vs-open-source"],
+  },
+  {
     id: "hugging-face",
     name: "Hugging Face",
     title: "Hugging Face news",
@@ -245,6 +492,9 @@ export const labs: Lab[] = [
     guides: ["open-weights-vs-open-source", "run-an-llm-locally"],
   },
 ];
+
+/** "Moonshot AI (Kimi)": a lab's name in a list, where a reader may be looking for the model. */
+export const labLabel = (lab: Lab) => (lab.knownFor ? `${lab.name} (${lab.knownFor})` : lab.name);
 
 export const labIds = labs.map((l) => l.id);
 export const labById: Record<string, Lab> = Object.fromEntries(labs.map((l) => [l.id, l]));

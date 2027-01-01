@@ -1,6 +1,6 @@
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { labs } from "@/data/labs";
+import { labLabel, labs } from "@/data/labs";
 import { laneById, laneIds, lanes, type LaneId } from "@/data/lanes";
 import { sourceById, sources } from "@/data/sources";
 import { topics } from "@/data/topics";
@@ -98,12 +98,12 @@ const newsInput = z.object({
   lab: z
     .enum(labs.map((l) => l.id))
     .optional()
-    .describe(`Only items by or about this AI lab: ${listed(labs)}.`),
+    .describe(`Only items by or about this AI lab: ${listed(labs.map((l) => ({ id: l.id, name: labLabel(l) })))}.`),
   own_posts: z
     .boolean()
     .optional()
     .describe(
-      `Only what a lab published itself, not coverage by others: announcements, research and engineering posts, and for DeepSeek its new models on Hugging Face. Combine with lab for one lab; the official lane is not the same, since companies there also write about each other. New versions of a lab's open-source tools are in the releases lane instead.${
+      `Only what a lab published itself, not coverage by others: announcements, research and engineering posts, and, for the Chinese labs, new models on their Hugging Face pages. Combine with lab for one lab; the official lane is not the same, since companies there also write about each other. New versions of a lab's open-source tools are in the releases lane instead.${
         labsWithoutSource.length > 0 ? ` The feed has no source of its own for: ${labsWithoutSource.map((l) => l.id).join(", ")}.` : ""
       }`,
     ),

@@ -70,8 +70,8 @@ export const topics: Topic[] = [
     description:
       "New models from China’s AI labs as they come out: DeepSeek, Qwen, Kimi, GLM, MiniMax, Hunyuan, ERNIE and others, with press coverage and analysis.",
     about: [
-      "What China’s AI labs are launching, and when. New open-weight models come from the labs’ own pages on Hugging Face, where they publish them. Models offered only through an app or an API are not there, so those show up through press coverage.",
-      "A model’s date is the day its Hugging Face page was created, which is not always launch day. We compared 21 models with the dates their labs give: 17 were within a week, and the other four ranged from 33 days early to 22 days late. A page created more than 30 days before launch is missed here, and the model then appears only in the headlines. Converted copies are left out, and a model is listed once 100 people have liked it.",
+      "What China’s AI labs are launching, and when. New open-weight models come from the labs’ own pages on Hugging Face, where they publish them. Models offered only through an app or an API are not there; those show up in the headlines, through the press or the lab’s own blog where it has a feed.",
+      "A model’s date is the day its Hugging Face page was created, which is not always launch day. We compared 21 models with the dates their labs give: 17 were within a week, and the other four ranged from 33 days early to 22 days late. A page created more than 30 days before launch is missed here, but the lab’s own page still lists the model. Converted copies are left out, and a model is listed once 100 people have liked it.",
     ],
     rule: "Tagged when a headline names a Chinese lab or its models (DeepSeek, Alibaba and Qwen, Moonshot AI and Kimi, Z.ai or Zhipu and GLM, MiniMax, Tencent and Hunyuan, ByteDance, Doubao and Seedance, Baidu and ERNIE, StepFun, Xiaomi’s MiMo, SenseTime), or says “Chinese” next to AI, models or labs. Every model read from a Chinese lab’s Hugging Face page is included.",
     exact: [
@@ -97,6 +97,7 @@ export const topics: Topic[] = [
     ],
     modelsFirst: true,
     launchLists: [
+      { name: "Qwen: research blog", url: "https://qwen.ai/research", note: "Qwen’s models and papers, each with its date." },
       { name: "Kimi: research blog", url: "https://www.kimi.com/en/blog/", note: "Moonshot AI’s models, each with its launch day." },
       { name: "Kimi: platform changelog", url: "https://platform.kimi.ai/docs/platform-changelog", note: "Models and API changes, by month." },
       { name: "MiniMax: model releases", url: "https://platform.minimax.io/docs/release-notes/models", note: "Text, video, image and audio models, by date." },

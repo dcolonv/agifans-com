@@ -5,11 +5,12 @@ import { FeedList, RefreshLine } from "@/components/Feed";
 import { GuideLinks } from "@/components/GuideLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader, Panel, SectionTitle, Wide } from "@/components/Page";
-import { labById, labs, type Lab } from "@/data/labs";
+import { labById, labLabel, labs, type Lab } from "@/data/labs";
 import { sources } from "@/data/sources";
 import { getFeed } from "@/lib/feed";
+import { formatDate } from "@/lib/guides";
 import { breadcrumbLd, collectionLd, faqLd, pageMeta, type FaqItem } from "@/lib/seo";
-import { labItems } from "@/lib/select";
+import { labPage } from "@/lib/select";
 
 // Every lab is listed in generateStaticParams and unknown slugs are rewritten to a
 // 404 in next.config.ts, so waiting on `params` here never blocks a visitor.
@@ -38,7 +39,13 @@ function labFaq(lab: Lab): FaqItem[] {
       : "";
   // "Partly" is for a lab with an official feed for one of its sites and none for another.
   const someWithout = lab.publishes.some((place) => place.note === "no RSS feed");
-  const short = officialFeeds.length === 0 ? "No." : someWithout ? "Partly." : "Yes.";
+  const short = lab.unreadFeed ? "Partly." : officialFeeds.length === 0 ? "No." : someWithout ? "Partly." : "Yes.";
+  const hasModels = ownSources.some((s) => s.kind === "hf");
+  const hasPosts = ownSources.some((s) => s.kind !== "hf");
+  const ownKind = [
+    hasModels ? "models from the lab’s own Hugging Face page, from the past year" : "",
+    hasPosts ? `${lab.name}’s own posts` : "",
+  ].filter(Boolean);
   const coverage = `headlines from every other source whose title or summary names ${lab.name} or one of its products, from the last 30 days`;
   return [
     {
@@ -49,7 +56,7 @@ function labFaq(lab: Lab): FaqItem[] {
       q: `What counts as ${lab.name} news on this page?`,
       a:
         ownSources.length > 0
-          ? `Two kinds of item: ${lab.name}’s own posts, listed first, and ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`
+          ? `${ownKind.length + 1 === 3 ? "Three" : "Two"} kinds of item: ${ownKind.join("; ")}; and ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`
           : `Coverage only: ${coverage}. The match is by keyword, not by judgement, so an unrelated headline can slip in.`,
     },
   ];
@@ -60,7 +67,7 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
   if (!lab) notFound();
 
   const feed = await getFeed();
-  const { own, coverage } = labItems(feed.items, lab.id);
+  const { models, own, coverage } = labPage(feed, lab.id);
   const others = labs.filter((l) => l.id !== lab.id);
   const faq = labFaq(lab);
 
@@ -90,6 +97,28 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0 space-y-12">
           <RefreshLine feed={feed} />
+
+          {models.length > 0 ? (
+            <section aria-labelledby="models">
+              <SectionTitle id="models">Models from {lab.name}</SectionTitle>
+              <p className="mt-1 text-[0.9375rem] text-muted">
+                The newest on its Hugging Face page from the past year. The date is the day the model’s page was created, which is usually within a week
+                of the launch but can be a month off.
+              </p>
+              <ul className="mt-4 border-t border-rule">
+                {models.map((model) => (
+                  <li key={model.url} className="flex flex-col gap-x-6 border-b border-rule py-2.5 sm:flex-row sm:items-baseline">
+                    <time dateTime={model.created} className="label shrink-0 text-muted sm:w-40">
+                      {formatDate(model.created)}
+                    </time>
+                    <a href={model.url} target="_blank" rel="noopener" className="headline min-w-0 text-[1.0625rem] leading-snug break-words">
+                      {model.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {own.length > 0 ? (
             <section aria-labelledby="own">
@@ -156,7 +185,7 @@ export default async function LabPage({ params }: PageProps<"/labs/[lab]">) {
               {others.map((other) => (
                 <li key={other.id}>
                   <Link href={`/labs/${other.id}`} className="quiet-link text-ink">
-                    {other.name}
+                    {labLabel(other)}
                   </Link>
                 </li>
               ))}

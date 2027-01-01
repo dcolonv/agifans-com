@@ -141,7 +141,7 @@ export default async function SourcesPage() {
             Olshansk/rss-feeds
           </a>
           , and only links that point to anthropic.com are accepted from it. Meta’s AI blog and xAI have no working feed, so those labs appear
-          here through other sources’ coverage. The Chinese labs have none either; their new open-weight models are read from Hugging Face.
+          here through other sources’ coverage. Most of the Chinese labs have none either; their new open-weight models are read from Hugging Face.
         </p>
         <p>
           Run a publication listed here and want it changed or removed? Or know a source that belongs here?{" "}
